@@ -47,7 +47,7 @@ const WhatsAppButton = () => {
             initial="hidden"
             animate="visible"
             exit="exit"
-            className="fixed bottom-40 md:bottom-24 right-6 w-80 md:w-96 bg-white rounded-xl shadow-2xl p-0 overflow-hidden z-[1000]"
+            className="fixed bottom-40 md:bottom-24 right-6 w-80 md:w-96 bg-white rounded-xl shadow-2xl p-0 overflow-hidden z-[1000] cursor-pointer"
           >
             <div className="bg-green-500 text-white p-4">
               <div className="flex items-center mb-2">

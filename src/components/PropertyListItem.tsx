@@ -2,6 +2,8 @@ import Link from 'next/link';
 import { DestProperty } from '@/utils/propertyUtils';
 import HeartIcon from '@/app/components/HeartIcon';
 
+import { generateSlug } from '@/utils/textUtils';
+
 interface PropertyListItemProps {
   property: DestProperty;
   isFavorite?: boolean;
@@ -25,11 +27,9 @@ export default function PropertyListItem({ property, isFavorite, onToggleFavorit
     moneda_alquiler,
   } = property;
 
-  const slug = `${titulo
-    .toLowerCase()
-    .replace(/[^\w\s-]/g, '')
-    .replace(/\s+/g, '-')
-    .replace(/-+/g, '-')}-${codigo_unico}`;
+  const titleSlug = generateSlug(titulo);
+  const slug = `${titleSlug}-${codigo_unico}`;
+
 
   const formatPrice = (price: number, currency: string) => {
     if (!price) return '';

@@ -5,10 +5,11 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronLeftIcon, ChevronRightIcon } from '@heroicons/react/24/outline';
-import { getWasiProperties } from '@/services/wasi';
-import type { WasiProperty, WasiApiResponse } from '@/services/wasi';
+import type { WasiProperty } from '@/services/wasi';
+
 import HLoader from '@/app/components/HLoader';
 import HeartIcon from '@/app/components/HeartIcon';
+import { generateSlug } from '@/utils/textUtils';
 import Script from 'next/script';
 
 interface WasiPropertiesListProps {
@@ -26,6 +27,7 @@ interface WasiPropertiesListProps {
 }
 
 interface ApiResponse {
+  error: string;
   success: boolean;
   data: {
     total: number;
@@ -112,13 +114,8 @@ const PropertyCard = ({ property, isFavorite, onToggleFavorite }: {
 
   // Crear slug para la URL
   const createSlug = (title: string, id: number) => {
-    const slug = title
-      .toLowerCase()
-      .replace(/[^\w\s-]/g, '')
-      .replace(/\s+/g, '-')
-      .replace(/-+/g, '-')
-      .trim();
-    return `${slug}-${id}`;
+    const titleSlug = generateSlug(title);
+    return `${titleSlug}-${id}`;
   };
 
   const propertySlug = createSlug(property.title, property.id_property);
@@ -449,12 +446,8 @@ export default function WasiPropertiesList({ filters = {}, className = '' }: Was
             '@context': 'https://schema.org',
             '@type': 'ItemList',
             itemListElement: properties.map((p, i) => {
-              const slug = (p.title || '')
-                .toLowerCase()
-                .replace(/[^\w\s-]/g, '')
-                .replace(/\s+/g, '-')
-                .replace(/-+/g, '-')
-                .trim() + `-${p.id_property}`;
+              const titleSlug = generateSlug(p.title || '');
+              const slug = `${titleSlug}-${p.id_property}`;
               return {
                 '@type': 'ListItem',
                 position: i + 1,

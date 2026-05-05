@@ -10,7 +10,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import type { WasiProperty } from '@/services/wasi';
 import { cleanDescription } from '@/utils/textUtils';
 import Script from 'next/script';
-import { FaCheckCircle, FaWhatsapp, FaShare, FaHeart, FaMapMarkerAlt, FaBed, FaBath, FaRulerCombined, FaCar, FaWifi, FaTv, FaUtensils, FaTshirt, FaShieldAlt, FaUserFriends, FaRegHeart, FaArrowLeft } from 'react-icons/fa';
+import { FaCheckCircle, FaWhatsapp, FaShare, FaHeart, FaMapMarkerAlt, FaBed, FaBath, FaRulerCombined, FaCar, FaWifi, FaTv, FaUtensils, FaTshirt, FaShieldAlt, FaUserFriends, FaRegHeart, FaArrowLeft, FaCalendar, FaUsers } from 'react-icons/fa';
 import PropertySafetyAndPolicy from '@/app/components/PropertySafetyAndPolicy';
 
 // Hook para manejar favoritos optimizado
@@ -70,6 +70,12 @@ export default function PropertyView({ property }: PropertyViewProps) {
   const [showFullDescription, setShowFullDescription] = useState(false);
   const [showAllFeatures, setShowAllFeatures] = useState(false);
   const { favorites, toggleFavorite } = useFavorites();
+
+  // State for booking dates and guests
+  const [checkIn, setCheckIn] = useState<Date | undefined>(new Date());
+  const [checkOut, setCheckOut] = useState<Date | undefined>(new Date(Date.now() + 5 * 24 * 60 * 60 * 1000));
+  const [guests, setGuests] = useState(1);
+  const [showDatePicker, setShowDatePicker] = useState(false);
 
   const [clientSideValues, setClientSideValues] = useState({
     rating: '4.87',
@@ -131,7 +137,7 @@ export default function PropertyView({ property }: PropertyViewProps) {
       '@type': 'RealEstateListing',
       name: property.title,
       url: `https://hospelia.co/propiedad/${buildSlug(property.title, property.id_property)}`,
-      description: cleanDescription(property.description || ''),
+      description: cleanDescription(property.observations || property.description || ''),
       image: allImages.map(img => img.url),
       address: {
         '@type': 'PostalAddress',
@@ -167,9 +173,39 @@ export default function PropertyView({ property }: PropertyViewProps) {
   };
 
   const handleContactClick = () => {
-    const message = `Hola, estoy interesado en la propiedad "${property.title}" (ID: ${property.id_property}). ¿Podrían darme más información?`;
+    // If dates are selected, include them in the message
+    const datesInfo = checkIn && checkOut 
+      ? ` del ${checkIn.toLocaleDateString('es-CO')} al ${checkOut.toLocaleDateString('es-CO')}`
+      : '';
+    const guestsInfo = guests > 1 ? ` para ${guests} huéspedes` : '';
+    
+    const message = `Hola, estoy interesado en la propiedad "${property.title}" (ID: ${property.id_property})${datesInfo}${guestsInfo}. ¿Podrían darme más información?`;
     const whatsappUrl = `https://wa.me/573017546634?text=${encodeURIComponent(message)}`;
     window.open(whatsappUrl, '_blank');
+  };
+
+  const handleBookingClick = () => {
+    // Show date picker if not already shown
+    if (!showDatePicker) {
+      setShowDatePicker(true);
+    } else {
+      // Proceed with booking if dates are selected
+      if (checkIn && checkOut) {
+        const datesInfo = ` del ${checkIn.toLocaleDateString('es-CO')} al ${checkOut.toLocaleDateString('es-CO')}`;
+        const guestsInfo = guests > 1 ? ` para ${guests} huéspedes` : '';
+        const message = `Hola, quiero reservar la propiedad "${property.title}" (ID: ${property.id_property})${datesInfo}${guestsInfo}. ¿Cuál es el siguiente paso?`;
+        const whatsappUrl = `https://wa.me/573017546634?text=${encodeURIComponent(message)}`;
+        window.open(whatsappUrl, '_blank');
+      }
+    }
+  };
+
+  const formatDate = (date: Date) => {
+    return date.toLocaleDateString('es-CO', { 
+      day: 'numeric', 
+      month: 'short', 
+      year: 'numeric' 
+    });
   };
 
   const handleImageError = (
@@ -179,6 +215,106 @@ export default function PropertyView({ property }: PropertyViewProps) {
     if (!event.currentTarget.src.includes(fallbackSrc)) {
       event.currentTarget.src = fallbackSrc;
     }
+  };
+
+  const DatePickerModal = () => {
+    if (!showDatePicker) return null;
+
+    return (
+      <AnimatePresence>
+        <motion.div
+          className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          onClick={() => setShowDatePicker(false)}
+        >
+          <motion.div
+            className="bg-white rounded-2xl p-6 max-w-md w-full mx-4"
+            initial={{ scale: 0.9, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            exit={{ scale: 0.9, opacity: 0 }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between mb-6">
+              <h3 className="text-xl font-bold text-gray-900">Seleccionar Fechas</h3>
+              <button
+                onClick={() => setShowDatePicker(false)}
+                className="p-2 hover:bg-gray-100 rounded-full transition-colors"
+              >
+                <svg className="w-5 h-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              </button>
+            </div>
+
+            <div className="space-y-4">
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-2">Fecha de llegada</label>
+                <input
+                  type="date"
+                  value={checkIn ? checkIn.toISOString().split('T')[0] : ''}
+                  onChange={(e) => setCheckIn(new Date(e.target.value))}
+                  min={new Date().toISOString().split('T')[0]}
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                />
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-2">Fecha de salida</label>
+                <input
+                  type="date"
+                  value={checkOut ? checkOut.toISOString().split('T')[0] : ''}
+                  onChange={(e) => setCheckOut(new Date(e.target.value))}
+                  min={checkIn ? checkIn.toISOString().split('T')[0] : new Date().toISOString().split('T')[0]}
+                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                />
+              </div>
+
+              <div>
+                <label className="block text-sm font-medium text-gray-700 mb-2">Número de huéspedes</label>
+                <div className="flex items-center gap-4">
+                  <button
+                    onClick={() => setGuests(Math.max(1, guests - 1))}
+                    className="w-10 h-10 rounded-lg border border-gray-300 flex items-center justify-center hover:bg-gray-50"
+                  >
+                    -
+                  </button>
+                  <span className="text-lg font-semibold text-gray-900 w-12 text-center">{guests}</span>
+                  <button
+                    onClick={() => setGuests(guests + 1)}
+                    className="w-10 h-10 rounded-lg border border-gray-300 flex items-center justify-center hover:bg-gray-50"
+                  >
+                    +
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div className="flex gap-3 mt-6">
+              <button
+                onClick={() => setShowDatePicker(false)}
+                className="flex-1 px-4 py-3 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50"
+              >
+                Cancelar
+              </button>
+              <button
+                onClick={() => {
+                  if (checkIn && checkOut) {
+                    setShowDatePicker(false);
+                    handleBookingClick();
+                  }
+                }}
+                disabled={!checkIn || !checkOut}
+                className="flex-1 px-4 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:bg-gray-300 disabled:cursor-not-allowed"
+              >
+                Confirmar
+              </button>
+            </div>
+          </motion.div>
+        </motion.div>
+      </AnimatePresence>
+    );
   };
 
   const PhotoGalleryModal = () => {
@@ -283,12 +419,6 @@ export default function PropertyView({ property }: PropertyViewProps) {
   return (
     <div className="min-h-screen bg-white font-sans text-gray-900">
       <Header />
-      <Script
-        id="schema-realestate-property"
-        type="application/ld+json"
-        strategy="afterInteractive"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
-      />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-24 sm:pt-28 pb-8">
         {/* Back Button */}
@@ -602,19 +732,32 @@ export default function PropertyView({ property }: PropertyViewProps) {
                 {/* Booking Form Inputs */}
                 <div className="border border-gray-300 rounded-lg overflow-hidden mb-4">
                   <div className="grid grid-cols-2 border-b border-gray-300">
-                    <div className="p-3 border-r border-gray-300 cursor-pointer hover:bg-gray-50">
+                    <div 
+                      className="p-3 border-r border-gray-300 cursor-pointer hover:bg-gray-50"
+                      onClick={() => setShowDatePicker(true)}
+                    >
                       <div className="text-[10px] font-bold uppercase text-gray-800">Llegada</div>
-                      <div className="text-gray-500 text-sm">Agregar fecha</div>
+                      <div className="text-gray-900 text-sm">
+                        {checkIn ? formatDate(checkIn) : 'Seleccionar fecha'}
+                      </div>
                     </div>
-                    <div className="p-3 cursor-pointer hover:bg-gray-50">
+                    <div 
+                      className="p-3 cursor-pointer hover:bg-gray-50"
+                      onClick={() => setShowDatePicker(true)}
+                    >
                       <div className="text-[10px] font-bold uppercase text-gray-800">Salida</div>
-                      <div className="text-gray-500 text-sm">Agregar fecha</div>
+                      <div className="text-gray-900 text-sm">
+                        {checkOut ? formatDate(checkOut) : 'Seleccionar fecha'}
+                      </div>
                     </div>
                   </div>
-                  <div className="p-3 cursor-pointer hover:bg-gray-50 flex justify-between items-center">
+                  <div 
+                    className="p-3 cursor-pointer hover:bg-gray-50 flex justify-between items-center"
+                    onClick={() => setShowDatePicker(true)}
+                  >
                     <div>
                       <div className="text-[10px] font-bold uppercase text-gray-800">Huéspedes</div>
-                      <div className="text-gray-900 text-sm">1 huésped</div>
+                      <div className="text-gray-900 text-sm">{guests} {guests === 1 ? 'huésped' : 'huéspedes'}</div>
                     </div>
                     <FaUserFriends className="text-gray-400"/>
                   </div>
@@ -622,10 +765,10 @@ export default function PropertyView({ property }: PropertyViewProps) {
 
                 {/* Primary CTA */}
                 <button
-                  onClick={handleContactClick}
+                  onClick={handleBookingClick}
                   className="w-full bg-blue-600 hover:bg-blue-700 text-white py-3.5 rounded-lg font-bold text-lg mb-4 transition-colors shadow-sm cursor-pointer"
                 >
-                  Reserva ahora
+                  {checkIn && checkOut ? 'Confirmar reserva' : 'Seleccionar fechas'}
                 </button>
 
                 {/* Secondary Actions */}
@@ -686,6 +829,14 @@ export default function PropertyView({ property }: PropertyViewProps) {
       <PhotoGalleryModal />
       <Footer />
       <Chatbot />
+      
+      {/* Structured Data Script */}
+      <Script
+        id="schema-realestate-property"
+        type="application/ld+json"
+        strategy="afterInteractive"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+      />
     </div>
   );
 }

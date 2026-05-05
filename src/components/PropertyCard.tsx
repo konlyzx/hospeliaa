@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import VisitCounter from '@/app/components/VisitCounter';
 import { DestProperty } from '@/utils/propertyUtils';
+import { generateSlug } from '@/utils/textUtils';
 import HeartIcon from '@/app/components/HeartIcon';
 
 interface PropertyCardProps {
@@ -26,11 +27,9 @@ export default function PropertyCard({ property, isFavorite, onToggleFavorite }:
     moneda_alquiler,
   } = property;
 
-  const slug = `${titulo
-    .toLowerCase()
-    .replace(/[^\w\s-]/g, '')
-    .replace(/\s+/g, '-')
-    .replace(/-+/g, '-')}-${codigo_unico}`;
+  const titleSlug = generateSlug(titulo);
+  const slug = `${titleSlug}-${codigo_unico}`;
+
 
   const formatPrice = (price: number, currency: string) => {
     if (!price) return '';

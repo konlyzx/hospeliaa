@@ -93,4 +93,23 @@ export const formatNumber = (num: number | string, locale: string = 'es-CO'): st
   if (isNaN(number)) return '0';
   
   return new Intl.NumberFormat(locale).format(number);
-}; 
+};
+
+/**
+ * Genera un slug a partir de un texto, normalizando caracteres y eliminando acentos
+ * @param text - Texto a convertir en slug
+ * @returns Slug normalizado
+ */
+export const generateSlug = (text: string): string => {
+  if (!text) return '';
+  
+  return text
+    .toLowerCase()
+    .normalize('NFD') // Separar caracteres de sus acentos
+    .replace(/[\u0300-\u036f]/g, '') // Eliminar los acentos
+    .replace(/[^\w\s-]/g, '') // Eliminar caracteres especiales
+    .replace(/\s+/g, '-') // Reemplazar espacios por guiones
+    .replace(/-+/g, '-') // Eliminar guiones múltiples
+    .trim();
+};
+ 

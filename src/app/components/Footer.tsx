@@ -34,7 +34,6 @@ export default function Footer() {
       links: [
         { name: t('footer.lodgings'), href: "/alojamientos" },
         { name: "Blog", href: "/blog" },
-        { name: t('footer.experiences'), href: "/experiencias" },
       ],
     },
     {
@@ -56,7 +55,7 @@ export default function Footer() {
       title: t('footer.hosts'),
       links: [
         { name: "Convertirse en anfitrión de propiedades en Cali", href: "/hazte-anfitrion" },
-        { name: t('footer.resources'), href: "/recursos-anfitrion" },
+        { name: t('footer.resources'), href: "/recursos-anfitriones" },
         { name: t('footer.community'), href: "/comunidad" },
         { name: t('footer.help_center'), href: "/centro-ayuda" },
       ],
@@ -171,9 +170,8 @@ export default function Footer() {
         {/* Bottom Bar */}
         <div className="pt-8 border-t border-gray-200 flex flex-col md:flex-row justify-between items-center gap-4">
           <p className="text-gray-500 text-sm text-center md:text-left">
-            &copy; {currentYear} <span className="font-semibold text-gray-700">Hospelia</span>. {t('footer.rights_reserved') || 'Todos los derechos reservados.'}
+            &copy; {currentYear} <span className="font-semibold text-gray-700">Hospelia</span> Todos los derechos reservados.
           </p>
-          
           <div className="flex flex-wrap justify-center gap-6">
             <Link 
               href="/terminos" 

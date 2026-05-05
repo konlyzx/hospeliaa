@@ -2,8 +2,8 @@ import { Metadata } from 'next';
 import LandingPageTemplate from '@/components/LandingPageTemplate';
 
 export const metadata: Metadata = {
-  title: 'Apartamentos Amoblados en Cali | Hospelia',
-  description: 'Encuentra la mayor variedad de apartamentos amoblados en Cali. Listos para habitar, con todos los servicios incluidos.',
+  title: 'Alquiler de Apartamentos Amoblados en Cali - Comodidad y Estilo',
+  description: 'Encuentra los mejores apartamentos amoblados en Cali, equipados y listos para habitar. Disfruta de la comodidad y el estilo en las zonas más exclusivas de la ciudad. ¡Reserva hoy mismo!',
   keywords: 'apartamentos amoblados cali, alquiler amoblado cali, vivienda amoblada cali',
 };
 

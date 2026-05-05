@@ -95,8 +95,40 @@ const nextConfig = {
         destination: '/propiedades',
         permanent: true,
       },
+      {
+        source: '/contacto',
+        destination: '/ayuda',
+        permanent: true,
+      },
+      {
+        source: '/experiencias',
+        destination: '/alojamientos',
+        permanent: true,
+      },
+      {
+        source: '/recursos-anfitrion',
+        destination: '/recursos-anfitriones',
+        permanent: true,
+      },
+      // Broken Blog Links
+      {
+        source: '/blog/como-elegir-apartamento-cali',
+        destination: '/blog/alojamientos-en-cali-guia-completa',
+        permanent: true,
+      },
+      {
+        source: '/blog/que-esperar-llegada-cali',
+        destination: '/blog',
+        permanent: true,
+      },
+      {
+        source: '/blog/reservas-seguras-cali',
+        destination: '/blog',
+        permanent: true,
+      }
     ];
   },
+
 };
 
 export default nextConfig;

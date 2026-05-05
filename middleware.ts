@@ -60,6 +60,29 @@ export function middleware(request: NextRequest) {
     }
   }
   
+  // Catch-all: Si la ruta no es conocida y no es un recurso estático, mostrar el home (200 status)
+  // para evitar errores 404 y mejorar SEO/UX según solicitud del usuario.
+  const isImage = pathname.match(/\.(jpg|jpeg|png|gif|webp|svg|ico)$/i);
+  const isNextInternal = pathname.startsWith('/_next');
+  const isApi = pathname.startsWith('/api');
+  
+  const knownRoutes = [
+    '/', '/blog', '/alojamientos', '/propiedad', '/propiedades',
+    '/hazte-anfitrion', '/sobre-nosotros', '/ayuda', '/favoritos',
+    '/comunidad', '/empleo', '/recursos-anfitriones', '/centro-ayuda',
+    '/compania', '/prensa', '/destinos', '/accesibilidad', '/terminos',
+    '/privacidad', '/cookies', '/gracias', '/mapa-del-sitio'
+  ];
+  
+  const isKnownRoute = knownRoutes.some(route => 
+    pathname === route || pathname.startsWith(route + '/')
+  );
+
+  if (!isKnownRoute && !isImage && !isNextInternal && !isApi && pathname !== '/') {
+    console.log(`🌀 Rewriting unknown route ${pathname} to /`);
+    return NextResponse.rewrite(new URL('/', request.url));
+  }
+
   // Headers de seguridad optimizados
   response.headers.set('X-Frame-Options', 'SAMEORIGIN');
   response.headers.set('X-Content-Type-Options', 'nosniff');

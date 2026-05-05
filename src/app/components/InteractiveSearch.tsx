@@ -19,13 +19,9 @@ const POPULAR_ZONES = [
   "Cali - El Peñón",
   "Cali - Granada",
   "Cali - San Fernando"
-];
+};
 
-const SUGGESTIONS = [
-  { label: "Centrado en el centro", value: "Centro" },
-  { label: "Cerca de la universidad", value: "Zona Sur" },
-  { label: "Zona gastronómica", value: "Granada" },
-];
+
 
 export default function InteractiveSearch({ filters, handleFilterChange, onSearch }: InteractiveSearchProps) {
   const [activeField, setActiveField] = useState<string | null>(null);

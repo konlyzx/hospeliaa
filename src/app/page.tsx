@@ -23,13 +23,12 @@ import { useRecommendations } from '@/contexts/RecommendationContext';
 import PropertyCard from "@/components/PropertyCard";
 import PropertyListItem from "@/components/PropertyListItem";
 import { toDestProperty } from "@/utils/propertyUtils";
-import NeighborhoodGuide from "./components/NeighborhoodGuide";
 import TravelGuides from "./components/TravelGuides";
 import MockPropertyGrid from "./components/MockPropertyGrid";
 import TrustedBy from "./components/TrustedBy";
 import HeroCarousel from "./components/HeroCarousel";
-import InteractiveSearch from "./components/InteractiveSearch";
 import StickyCTA from "./components/StickyCTA";
+import SimpleSearch from "./components/SimpleSearch";
 
 // Lazy loading para componentes no críticos
 const BlogSection = lazy(() => import("./components/BlogSection"));
@@ -153,7 +152,7 @@ export default function Home() {
   const toggleFavorite = (propertyId: number) => {
     const wasFavorite = favorites.has(propertyId);
     basToggleFavorite(propertyId);
-    
+
     if (!wasFavorite) {
       // Solo trackear cuando se agrega a favoritos
       trackActivity({
@@ -179,7 +178,7 @@ export default function Home() {
     setError(null);
 
     try {
-      
+
       // Construir parámetros para la API
       const params = new URLSearchParams({
         city: "132", // ID de Cali
@@ -251,18 +250,18 @@ export default function Home() {
             }
             return 0;
           };
-          
+
           const priceA = getPriceValue(a);
           const priceB = getPriceValue(b);
-          
+
           // Si ambos precios son 0, mantener orden original
           if (priceA === 0 && priceB === 0) return 0;
           // Si uno es 0, ponerlo al final
           if (priceA === 0) return 1;
           if (priceB === 0) return -1;
-          
+
           return priceA - priceB;
-          
+
         case "price_desc":
           const getPriceValueDesc = (property: WasiProperty) => {
             if (property.for_rent === "true" && property.rent_price && property.rent_price !== "0") {
@@ -273,31 +272,31 @@ export default function Home() {
             }
             return 0;
           };
-          
+
           const priceA2 = getPriceValueDesc(a);
           const priceB2 = getPriceValueDesc(b);
-          
+
           // Si ambos precios son 0, mantener orden original
           if (priceA2 === 0 && priceB2 === 0) return 0;
           // Si uno es 0, ponerlo al final
           if (priceA2 === 0) return 1;
           if (priceB2 === 0) return -1;
-          
+
           return priceB2 - priceA2;
-          
+
         case "date_desc":
         default:
           // Ordenar por fecha de creación, más recientes primero
           const dateA = new Date(a.created_at || '').getTime();
           const dateB = new Date(b.created_at || '').getTime();
-          
+
           // Si no hay fechas válidas, usar ID como fallback (ID más alto = más reciente)
           if (!dateA && !dateB) {
             return b.id_property - a.id_property;
           }
           if (!dateA) return 1;
           if (!dateB) return -1;
-          
+
           return dateB - dateA;
       }
     });
@@ -313,7 +312,7 @@ export default function Home() {
     } else if (filters.for_sale && !filters.for_rent) {
       filtered = filtered.filter(property => property.for_sale === "true");
     } else if (filters.for_rent && filters.for_sale) {
-      filtered = filtered.filter(property => 
+      filtered = filtered.filter(property =>
         property.for_rent === "true" || property.for_sale === "true"
       );
     }
@@ -330,7 +329,7 @@ export default function Home() {
     if (filters.min_price || filters.max_price) {
       filtered = filtered.filter(property => {
         let price = 0;
-        
+
         // Obtener el precio principal
         if (property.for_rent === "true" && property.rent_price && property.rent_price !== "0") {
           price = parseInt(property.rent_price);
@@ -342,7 +341,7 @@ export default function Home() {
 
         const meetsMin = !filters.min_price || price >= filters.min_price;
         const meetsMax = !filters.max_price || price <= filters.max_price;
-        
+
         return meetsMin && meetsMax;
       });
     }
@@ -388,10 +387,10 @@ export default function Home() {
         <HeroCarousel />
 
         <div className="relative z-10 max-w-5xl mx-auto flex flex-col items-center w-full">
-          
-          <motion.div 
-            initial={{ opacity: 0, y: 30 }} 
-            animate={{ opacity: 1, y: 0 }} 
+
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
             className="flex flex-col items-center w-full"
           >
@@ -402,7 +401,7 @@ export default function Home() {
               </span>
               #1 en Alojamientos Corporativos en Cali
             </div>
-            
+
             <h1 className="text-4xl sm:text-6xl lg:text-7xl font-bold text-white leading-tight mb-8 tracking-tight drop-shadow-lg">
               Encuentra tu alojamiento en Cali <br className="hidden md:block" />
               <span className="text-blue-400">con verificación y reservas seguras</span>
@@ -411,26 +410,26 @@ export default function Home() {
             <p className="text-lg sm:text-xl text-blue-50 mb-12 max-w-2xl leading-relaxed drop-shadow-md">
               Descubre apartamentos amoblados en las mejores zonas de Cali, todos equipados y listos para habitar.
             </p>
-            
-            <div className="w-full mb-12">
-               <InteractiveSearch 
-                  filters={filters} 
-                  handleFilterChange={handleFilterChange}
-                  onSearch={() => {
-                    const s = document.querySelector('[data-results-section]');
-                    if (s) s.scrollIntoView({ behavior: 'smooth' });
-                  }}
-               />
+
+            {/* Simple Search Component */}
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+              <SimpleSearch
+                onSearch={(searchFilters) => {
+                  // Handle search logic here
+                  console.log('Search filters:', searchFilters);
+                  // You can add navigation or filtering logic here
+                }}
+              />
             </div>
 
-             <motion.button
+            <motion.button
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               onClick={() => {
                 const s = document.querySelector('[data-results-section]');
                 if (s) s.scrollIntoView({ behavior: 'smooth' });
               }}
-              className="mt-4 bg-white/20 hover:bg-white/30 text-white font-semibold py-3 px-8 rounded-full backdrop-blur-md transition-colors border border-white/30"
+              className="mt-4 bg-white/20 hover:bg-white/30 text-white font-semibold py-3 px-8 rounded-full backdrop-blur-md transition-colors border border-white/30 cursor-pointer"
             >
               Ver todas las propiedades
             </motion.button>
@@ -438,6 +437,7 @@ export default function Home() {
           </motion.div>
         </div>
       </div>
+
 
       <div className="">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
@@ -460,11 +460,10 @@ export default function Home() {
                   handleFilterChange("for_rent", false);
                   handleFilterChange("for_sale", false);
                 }}
-                className={`flex items-center space-x-1 sm:space-x-2 px-3 sm:px-4 lg:px-6 py-2 sm:py-3 rounded-full border-2 transition-all duration-200 whitespace-nowrap text-sm ${
-                  !filters.for_rent && !filters.for_sale
+                className={`flex items-center space-x-1 sm:space-x-2 px-3 sm:px-4 lg:px-6 py-2 sm:py-3 rounded-full border-2 transition-all duration-200 whitespace-nowrap text-sm ${!filters.for_rent && !filters.for_sale
                     ? "bg-gray-900 border-gray-900 text-white"
                     : "border-gray-300 text-gray-700 hover:border-gray-400 hover:shadow-md"
-                }`}
+                  }`}
               >
                 <span className="font-medium">Todos</span>
               </button>
@@ -474,11 +473,10 @@ export default function Home() {
                   handleFilterChange("for_rent", true);
                   handleFilterChange("for_sale", false);
                 }}
-                className={`flex items-center space-x-1 sm:space-x-2 px-3 sm:px-4 lg:px-6 py-2 sm:py-3 rounded-full border-2 transition-all duration-200 whitespace-nowrap text-sm ${
-                  filters.for_rent && !filters.for_sale
+                className={`flex items-center space-x-1 sm:space-x-2 px-3 sm:px-4 lg:px-6 py-2 sm:py-3 rounded-full border-2 transition-all duration-200 whitespace-nowrap text-sm ${filters.for_rent && !filters.for_sale
                     ? "bg-gray-900 border-gray-900 text-white"
                     : "border-gray-300 text-gray-700 hover:border-gray-400 hover:shadow-md"
-                }`}
+                  }`}
               >
                 <svg
                   className="w-3 sm:w-4 h-3 sm:h-4"
@@ -502,11 +500,10 @@ export default function Home() {
                   handleFilterChange("for_sale", true);
                   handleFilterChange("for_rent", false);
                 }}
-                className={`flex items-center space-x-1 sm:space-x-2 px-3 sm:px-4 lg:px-6 py-2 sm:py-3 rounded-full border-2 transition-all duration-200 whitespace-nowrap text-sm ${
-                  filters.for_sale && !filters.for_rent
+                className={`flex items-center space-x-1 sm:space-x-2 px-3 sm:px-4 lg:px-6 py-2 sm:py-3 rounded-full border-2 transition-all duration-200 whitespace-nowrap text-sm ${filters.for_sale && !filters.for_rent
                     ? "bg-gray-900 border-gray-900 text-white"
                     : "border-gray-300 text-gray-700 hover:border-gray-400 hover:shadow-md"
-                }`}
+                  }`}
               >
                 <svg
                   className="w-3 sm:w-4 h-3 sm:h-4"
@@ -524,7 +521,7 @@ export default function Home() {
                 <span className="font-medium hidden sm:inline">En venta</span>
                 <span className="font-medium sm:hidden">Venta</span>
               </button>
-              
+
               {/* Botón para limpiar filtros principales */}
               {(filters.min_price || filters.max_price || filters.bedrooms || filters.for_rent || filters.for_sale) && (
                 <button
@@ -624,11 +621,10 @@ export default function Home() {
                             filters.bedrooms === num ? undefined : num
                           )
                         }
-                        className={`px-6 py-3 rounded-lg border-2 transition-all duration-200 font-medium ${
-                          filters.bedrooms === num
+                        className={`px-6 py-3 rounded-lg border-2 transition-all duration-200 font-medium ${filters.bedrooms === num
                             ? "bg-gray-900 border-gray-900 text-white"
                             : "border-gray-300 text-gray-700 hover:border-gray-400 hover:shadow-md"
-                        }`}
+                          }`}
                       >
                         {num}+ hab
                       </button>
@@ -693,11 +689,10 @@ export default function Home() {
                 <div className="flex items-center bg-gray-100 rounded-lg p-1">
                   <button
                     onClick={() => setViewMode('list')}
-                    className={`flex items-center px-3 py-2 rounded-md text-sm font-medium transition-all duration-200 ${
-                      viewMode === 'list'
+                    className={`flex items-center px-3 py-2 rounded-md text-sm font-medium transition-all duration-200 ${viewMode === 'list'
                         ? 'bg-white text-blue-600 shadow-sm'
                         : 'text-gray-600 hover:text-gray-900'
-                    }`}
+                      }`}
                   >
                     <svg className="w-4 h-4 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 10h16M4 14h16M4 18h16" />
@@ -706,11 +701,10 @@ export default function Home() {
                   </button>
                   <button
                     onClick={() => setViewMode('grid')}
-                    className={`flex items-center px-3 py-2 rounded-md text-sm font-medium transition-all duration-200 ${
-                      viewMode === 'grid'
+                    className={`flex items-center px-3 py-2 rounded-md text-sm font-medium transition-all duration-200 ${viewMode === 'grid'
                         ? 'bg-white text-blue-600 shadow-sm'
                         : 'text-gray-600 hover:text-gray-900'
-                    }`}
+                      }`}
                   >
                     <svg className="w-4 h-4 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z" />
@@ -788,13 +782,13 @@ export default function Home() {
                 </motion.div>
               </div>
             </div>
-            
+
             {/* Mock/Fallback Content */}
             <MockPropertyGrid />
           </div>
         )}
       </div>
-      
+
       {/* Guías de Viaje Educativas */}
       <TravelGuides />
 
@@ -808,21 +802,21 @@ export default function Home() {
         {/* Decorative Background Elements */}
         <div className="absolute top-0 right-0 -mr-20 -mt-20 w-[500px] h-[500px] bg-white/10 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute bottom-0 left-0 -ml-20 -mb-20 w-[500px] h-[500px] bg-blue-600/20 rounded-full blur-3xl pointer-events-none" />
-        
+
         <div className="max-w-7xl mx-auto px-6 relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-            
+
             {/* Left Content */}
             <div className="text-left">
               <div className="inline-flex items-center px-4 py-2 bg-white/10 border border-white/20 rounded-full text-white text-sm font-semibold mb-6">
                 <span className="w-2 h-2 bg-white rounded-full mr-2 animate-pulse"></span>
                 Servicio Concierge
               </div>
-              
+
               <h2 className="text-4xl md:text-5xl font-bold text-white mb-6 leading-tight">
                 ¿Buscas algo <span className="text-blue-100">único?</span>
               </h2>
-              
+
               <p className="text-lg text-blue-50 mb-8 leading-relaxed max-w-xl">
                 Nuestro equipo de expertos está listo para ayudarte a encontrar el hogar perfecto. Contáctanos y consigue exactamente lo que buscas.
               </p>
@@ -843,7 +837,7 @@ export default function Home() {
                   </svg>
                   Iniciar Chat
                 </a>
-                
+
                 <a
                   href="tel:+573017546634"
                   className="inline-flex items-center justify-center px-8 py-4 bg-transparent border border-white/30 text-white font-semibold rounded-xl hover:bg-white/10 transition-all duration-200"
@@ -869,7 +863,7 @@ export default function Home() {
               {/* Feature Card 2 */}
               <div className="bg-white/10 backdrop-blur-sm p-6 rounded-2xl border border-white/20 hover:bg-white/20 transition-colors duration-300">
                 <div className="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center mb-4 text-white">
-                   <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
                   </svg>
                 </div>
@@ -896,7 +890,7 @@ export default function Home() {
 
       {/* Footer */}
       <Footer />
-      
+
       {/* Chatbot flotante */}
       <Suspense fallback={null}>
         <Chatbot />

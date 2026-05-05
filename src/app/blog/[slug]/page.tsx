@@ -3,7 +3,7 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 import Script from 'next/script'
-import { notFound } from 'next/navigation'
+import { redirect } from 'next/navigation'
 import {
   FaFacebook,
   FaTwitter,
@@ -52,8 +52,24 @@ export async function generateMetadata({
 
   const canonical = `${baseUrl}/blog/${post.slug}`
 
+  // Optimize title length for SEO (max 65 characters)
+  const optimizeTitle = (postTitle: string) => {
+    const fullTitle = `${postTitle} | Hospelia`;
+    if (fullTitle.length <= 65) {
+      return fullTitle;
+    }
+    
+    // If title is too long, truncate the post title and add Hospelia
+    const maxPostTitleLength = 65 - 10; // Leave room for " | Hospelia"
+    if (postTitle.length > maxPostTitleLength) {
+      return `${postTitle.substring(0, maxPostTitleLength - 3)}... | Hospelia`;
+    }
+    
+    return fullTitle;
+  };
+
   return {
-    title: `${post.title} | Hospelia`,
+    title: optimizeTitle(post.title),
     description: post.excerpt,
     keywords: post.tags || [
       'apartamentos amoblados en Cali',
@@ -109,7 +125,7 @@ export default async function BlogPostPage({
   const { slug } = await params
   const post = posts.find((item) => item.slug === slug)
 
-  if (!post) notFound()
+  if (!post) redirect('/')
 
   const canonical = `${baseUrl}/blog/${post.slug}`
   const relatedPosts = getRelatedPosts(post.slug, post.category, post.tags)

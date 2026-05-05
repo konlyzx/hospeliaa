@@ -165,7 +165,7 @@ export default function Header() {
                   onClick={handleReservaClick}
                 >
                   <span className="hidden lg:inline">{t('Reserva Ahora')}</span>
-                  <span className="lg:hidden">Reservar</span>
+                  <span className="lg:hidden cursor-pointer">Reservar</span>
                 </motion.button>
                 
                 {/* Mobile Menu Toggle */}
@@ -265,14 +265,14 @@ export default function Header() {
                <div className="grid grid-cols-2 gap-4">
                   <button 
                     onClick={handleReservaClick}
-                    className="flex flex-col items-center justify-center p-4 bg-green-500 text-white rounded-2xl shadow-lg shadow-blue-200 active:scale-95 transition-all"
+                    className="flex flex-col items-center justify-center p-4 bg-green-500 text-white rounded-2xl shadow-lg shadow-blue-200 active:scale-95 transition-all cursor-pointer"
                   >
                     <FaWhatsapp size={24} className="mb-2" />
                     <span className="font-bold text-sm">{t('nav.bookNow')}</span>
                   </button>
                   <a 
                     href="tel:+573017546634"
-                    className="flex flex-col items-center justify-center p-4 bg-white border border-gray-200 text-gray-900 rounded-2xl shadow-sm active:bg-gray-50 transition-all"
+                    className="flex flex-col items-center justify-center p-4 bg-white border border-gray-200 text-gray-900 rounded-2xl shadow-sm active:bg-gray-50 transition-all cursor-pointer"
                   >
                     <FaPhone size={24} className="mb-2 text-gray-900" />
                     <span className="font-bold text-sm">Llamar</span>

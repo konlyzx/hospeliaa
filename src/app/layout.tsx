@@ -28,14 +28,14 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "Alojamientos en Cali | Alojamientos amoblados y hospedaje seguro | Hospelia.co",
+  title: "Apartamentos Amoblados en Cali | Hospelia",
   description:
-    "Encuentra alojamientos en Cali: apartamentos amoblados verificados, hospedaje céntrico y reservas seguras. Estancias cortas y largas facilísimas. Reserva ahora.",
+    "Encuentra los mejores apartamentos amoblados en Cali, equipados y listos para habitar. Disfruta de la comodidad y el estilo en las zonas más exclusivas de la ciudad. ¡Reserva hoy mismo!",
   keywords: "apartamentos, alojamientos, Cali, amoblados, hospedaje, estancias cortas, reservas",
   openGraph: {
-    title: "Alojamientos en Cali: Apartamentos Amoblados y Reservas Seguras",
+    title: "Apartamentos Amoblados en Cali | Hospelia",
     description:
-      "Alojamientos en Cali: apartamentos amoblados con reservas seguras, ideales para estancias cortas y largas.",
+      "Encuentra los mejores apartamentos amoblados en Cali, equipados y listos para habitar. Disfruta de la comodidad y el estilo en las zonas más exclusivas de la ciudad.",
     type: "website",
     locale: "es_CO",
     url: "https://hospelia.co/",
@@ -61,9 +61,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Alojamientos en Cali: Apartamentos Amoblados y Reservas Seguras",
+    title: "Alquiler de Apartamentos Amoblados en Cali - Comodidad y Estilo",
     description:
-      "Alojamientos en Cali: apartamentos amoblados con reservas seguras, ideales para estancias cortas y largas.",
+      "Encuentra los mejores apartamentos amoblados en Cali, equipados y listos para habitar. Disfruta de la comodidad y el estilo en las zonas más exclusivas de la ciudad.",
     images: ["https://hospelia.co/img/logo-hospelia.webp"],
     site: "@hospelia"
   }

@@ -8,38 +8,38 @@ import { FaBuilding, FaArrowRight } from 'react-icons/fa';
 const companies = [
   {
     name: 'Cruz Roja Colombiana',
-    logo: 'https://wp.hospelia.co/wp-content/uploads/2025/04/LOGO-ORG-VERTICAL.png',
+    logo: 'https://www.crc-2024.com/wp-content/uploads/2019/11/Emblema_Cruz-Roja-1-1.png-1.png',
     description: 'Alojamiento para brigadas de emergencia',
     useCase: 'Estancias de equipo (15-30 días)',
     url: 'https://www.cruzrojacolombiana.org/'
   },
   {
     name: 'DHL',
-    logo: 'https://wp.hospelia.co/wp-content/uploads/2025/04/dhl-logo.svg',
+    logo: 'https://www.dhl.com/content/dam/dhl/global/core/images/logos/dhl-logo.svg',
     description: 'Hospedaje para ejecutivos logísticos',
     useCase: 'Reubicación temporal',
-    url: 'https://www.dhl.com/co-es/home.html'
+    url: 'https://www.dhl.com/'
   },
   {
     name: 'Cantina La 15',
-    logo: 'https://wp.hospelia.co/wp-content/uploads/2025/04/Logo-original-600x117-1.png',
+    logo: 'https://www.cantinala15.com/wp-content/uploads/2022/08/Logo-original-300x58.png',
     description: 'Alojamiento para staff de apertura',
     useCase: 'Proyectos corporativos',
     url: 'https://www.cantinala15.com/'
   },
   {
     name: 'Belanova',
-    logo: 'https://wp.hospelia.co/wp-content/uploads/2025/04/309050360_619774439742027_3124979860421283267_n.png',
+    logo: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT2WN1PuMC9YINk15RwUUZPzsz6p4MlBlCoPw&s',
     description: 'Hospedaje para consultores de salud',
     useCase: 'Estancias médicas',
     url: 'https://belanovacare.com/'
   },
   {
     name: 'Industrias Pintumel',
-    logo: 'https://wp.hospelia.co/wp-content/uploads/2025/04/Captura-de-pantalla-2025-04-15-223041.png',
+    logo: 'https://get.palmaxlabs.site/assets/1741644438270.jpeg',
     description: 'Alojamiento para ingenieros de planta',
     useCase: 'Proyectos industriales',
-    url: 'https://www.pintumel.com/'
+    url: 'https://pintumel.com/'
   },
 ];
 
