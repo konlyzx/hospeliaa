@@ -146,6 +146,7 @@ export default function Home() {
   const [total, setTotal] = useState(0);
   const [isFilterOpen, setIsFilterOpen] = useState(false);
   const [viewMode, setViewMode] = useState<'list' | 'grid'>('list');
+  const [showDeferredSections, setShowDeferredSections] = useState(false);
   const { favorites, toggleFavorite: basToggleFavorite } = useFavorites();
 
   // Wrapper para toggleFavorite que incluye tracking
@@ -184,7 +185,7 @@ export default function Home() {
         city: "132", // ID de Cali
         availability: "1", // Disponibles
         scope: "3", // Scope público
-        take: "50", // Cantidad de propiedades
+        take: "24", // Cantidad inicial para reducir trabajo en render
         order: "desc",
         order_by: "created_at"
       });
@@ -225,6 +226,18 @@ export default function Home() {
   useEffect(() => {
     fetchProperties();
   }, [fetchProperties]);
+
+  useEffect(() => {
+    const schedule = () => setShowDeferredSections(true);
+
+    if (typeof window !== "undefined" && "requestIdleCallback" in window) {
+      const idleId = (window as any).requestIdleCallback(schedule, { timeout: 2000 });
+      return () => (window as any).cancelIdleCallback?.(idleId);
+    }
+
+    const timeoutId = window.setTimeout(schedule, 1500);
+    return () => window.clearTimeout(timeoutId);
+  }, []);
 
   // Funciones auxiliares definidas antes de los hooks memoizados
   const getActiveFiltersCount = () => {
@@ -789,13 +802,17 @@ export default function Home() {
         )}
       </div>
 
-      {/* Guías de Viaje Educativas */}
-      <TravelGuides />
+      {showDeferredSections && (
+        <>
+          {/* Guías de Viaje Educativas */}
+          <TravelGuides />
 
-      {/* Trusted By Section */}
-      <Suspense fallback={<LazyComponentLoader />}>
-        <TrustedBy />
-      </Suspense>
+          {/* Trusted By Section */}
+          <Suspense fallback={<LazyComponentLoader />}>
+            <TrustedBy />
+          </Suspense>
+        </>
+      )}
 
       {/* Concierge Section - Diseño Moderno y Humano */}
       <div className="relative py-24 bg-blue-500 overflow-hidden">
@@ -891,12 +908,16 @@ export default function Home() {
       {/* Footer */}
       <Footer />
 
-      {/* Chatbot flotante */}
-      <Suspense fallback={null}>
-        <Chatbot />
-      </Suspense>
+      {showDeferredSections && (
+        <>
+          {/* Chatbot flotante */}
+          <Suspense fallback={null}>
+            <Chatbot />
+          </Suspense>
 
-      <StickyCTA />
+          <StickyCTA />
+        </>
+      )}
     </div>
   );
 }

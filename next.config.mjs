@@ -9,7 +9,7 @@ const nextConfig = {
   // Optimización de imágenes
   images: {
     // Bypass Next image optimizer host validation for external dynamic sources (e.g. Wasi)
-    unoptimized: true,
+    unoptimized: false,
     // Keep broad remotePatterns for Wasi/CDN plus legacy domain allow-list for safety in Turbopack
     domains: ['image.wasi.co', 'images.wasi.co', 'hospelia.co', 'wp.hospelia.co', 'firebasestorage.googleapis.com', 'images.unsplash.com', 'lh3.googleusercontent.com'],
     remotePatterns: [

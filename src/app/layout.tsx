@@ -81,12 +81,6 @@ export default function RootLayout({
 
         <link rel="preconnect" href="https://www.googletagmanager.com" />
         <link rel="preconnect" href="https://www.google-analytics.com" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
         <link rel="dns-prefetch" href="https://wp.hospelia.co" />
 
         <meta charSet="utf-8" />
@@ -101,9 +95,9 @@ export default function RootLayout({
         {/* Google Tag (gtag.js) - Google Ads: AW-943201081 */}
         <Script
           src="https://www.googletagmanager.com/gtag/js?id=AW-943201081"
-          strategy="afterInteractive"
+          strategy="lazyOnload"
         />
-        <Script id="google-ads-init" strategy="afterInteractive">
+        <Script id="google-ads-init" strategy="lazyOnload">
           {`
             window.dataLayer = window.dataLayer || [];
             function gtag(){dataLayer.push(arguments);}
@@ -240,7 +234,7 @@ j=d.createElement(s),dl=l!='dataLayer'?"&l="+l:'';j.async=true;j.src=
         />
         <Script
           id="gtag-conversion"
-          strategy="afterInteractive"
+          strategy="lazyOnload"
           dangerouslySetInnerHTML={{
             __html: `
               function gtag_report_conversion(url) {
@@ -261,12 +255,12 @@ j=d.createElement(s),dl=l!='dataLayer'?"&l="+l:'';j.async=true;j.src=
 
         {/* Google tag (gtag.js) */}
         <Script
-          strategy="afterInteractive"
+          strategy="lazyOnload"
           src="https://www.googletagmanager.com/gtag/js?id=G-24KSR9DCWR"
         />
         <Script
           id="gtag-analytics"
-          strategy="afterInteractive"
+          strategy="lazyOnload"
           dangerouslySetInnerHTML={{
             __html: `
               window.dataLayer = window.dataLayer || [];
@@ -280,7 +274,7 @@ j=d.createElement(s),dl=l!='dataLayer'?"&l="+l:'';j.async=true;j.src=
         {/* Meta Pixel Code */}
         <Script
           id="meta-pixel"
-          strategy="afterInteractive"
+          strategy="lazyOnload"
           dangerouslySetInnerHTML={{
             __html: `
               !function(f,b,e,v,n,t,s)
@@ -312,7 +306,7 @@ j=d.createElement(s),dl=l!='dataLayer'?"&l="+l:'';j.async=true;j.src=
         {/* Facebook Conversions API - Función para enviar eventos */}
         <Script
           id="facebook-conversions-api"
-          strategy="afterInteractive"
+          strategy="lazyOnload"
           dangerouslySetInnerHTML={{
             __html: `
               // Función para enviar eventos de conversión a Facebook Conversions API

@@ -127,6 +127,8 @@ export default function Header() {
                 <img 
                   src="/img/logo-hospelia.webp" 
                   alt="Hospelia Logo" 
+                  width={128}
+                  height={40}
                   className={`w-full h-full object-contain object-left transition-all duration-500 ${!useDarkStyle ? 'brightness-0 invert' : ''}`} 
                   loading="eager"
                   decoding="async"
@@ -222,6 +224,8 @@ export default function Header() {
                   <img
                     src="/img/logo-hospelia.webp"
                     alt="Hospelia"
+                    width={112}
+                    height={32}
                     className="w-full h-full object-contain object-left"
                     loading="eager"
                     decoding="async"

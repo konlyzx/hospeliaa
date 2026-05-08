@@ -94,9 +94,6 @@ export function middleware(request: NextRequest) {
   const linkHeader = [
     '<https://wp.hospelia.co>; rel=preconnect',
     '<https://image.wasi.co>; rel=preconnect',
-    '<https://firebasestorage.googleapis.com>; rel=preconnect',
-    '<https://fonts.googleapis.com>; rel=preconnect; crossorigin',
-    '<https://fonts.gstatic.com>; rel=preconnect; crossorigin',
   ].join(', ');
   
   response.headers.set('Link', linkHeader);
