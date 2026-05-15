@@ -88,7 +88,7 @@ const WhatsAppButton = () => {
 
       <button
         onClick={() => setIsModalOpen(!isModalOpen)}
-        className="fixed bottom-24 md:bottom-6 right-6 bg-green-500 text-white p-4 rounded-full shadow-lg hover:bg-green-600 transition-all duration-300 ease-out z-[1001] focus:outline-none transform hover:scale-110 active:scale-100 hidden md:block"
+        className="fixed bottom-24 md:bottom-6 right-6 bg-green-500 text-white p-4 rounded-full shadow-lg hover:bg-green-600 transition-all duration-300 ease-out z-[1001] focus:outline-none transform hover:scale-110 active:scale-100"
         aria-label={isModalOpen ? "Cerrar modal de WhatsApp" : "Abrir chat de WhatsApp"}
       >
         <motion.div
