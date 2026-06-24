@@ -18,7 +18,6 @@ const categoryRoutes = categories.map((category) => ({
 }))
 
 const moneyPages = [
-  '/apartamentos-amoblados-en-cali',
   '/apartamentos-por-dias-en-cali',
   '/apartamentos-amoblados-economicos-cali',
   '/apartamentos-en-el-sur-de-cali',
@@ -28,6 +27,8 @@ const moneyPages = [
   '/alquiler-apartamentos-turisticos-cali',
   '/apartamentos-cerca-de-univalle',
   '/airbnb-en-cali',
+  '/apartamentos-amoblados-cali-sur',
+  '/apartamentos-amoblados-cali-norte',
 ]
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -98,6 +99,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: staticDate,
       changeFrequency: 'yearly',
       priority: 0.3,
+    },
+    {
+      url: `${baseUrl}/apartamentos-amoblados-en-cali`,
+      lastModified: staticDate,
+      changeFrequency: 'weekly' as const,
+      priority: 0.92,
     },
     ...moneyPages.map((path) => ({
       url: `${baseUrl}${path}`,

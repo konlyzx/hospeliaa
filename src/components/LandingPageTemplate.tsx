@@ -7,12 +7,29 @@ import Footer from '@/app/components/Footer';
 import { toDestProperty } from '@/utils/propertyUtils';
 import PropertyCard from '@/components/PropertyCard';
 
+interface SeoFaq {
+  name: string;
+  acceptedAnswer: { text: string };
+}
+
+interface SeoNeighborhood {
+  name: string;
+  desc: string;
+}
+
+interface SeoContent {
+  intro?: string;
+  neighborhoods?: SeoNeighborhood[];
+  faqs?: SeoFaq[];
+}
+
 interface LandingPageProps {
   title: string;
   subtitle: string;
   query: string;
   searchParams?: { page?: string; order?: string };
   basePath: string;
+  seoContent?: SeoContent;
 }
 
 export default async function LandingPageTemplate({
@@ -21,6 +38,7 @@ export default async function LandingPageTemplate({
   query,
   searchParams,
   basePath,
+  seoContent,
 }: LandingPageProps) {
   const page = parseInt(String(searchParams?.page || '1'), 10) || 1;
   const take = 12;
@@ -93,6 +111,53 @@ export default async function LandingPageTemplate({
             <PaginationControls page={page} hasNext={items.length >= take} order={order} basePath={basePath} />
         </div>
       </div>
+      {seoContent && (
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+          {seoContent.intro && (
+            <section className="mb-14">
+              <p
+                className="text-gray-700 text-lg leading-relaxed"
+                dangerouslySetInnerHTML={{ __html: seoContent.intro }}
+              />
+            </section>
+          )}
+
+          {seoContent.neighborhoods && seoContent.neighborhoods.length > 0 && (
+            <section className="mb-14">
+              <h2 className="text-2xl font-bold text-gray-900 mb-6">Zonas populares en Cali</h2>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {seoContent.neighborhoods.map((n) => (
+                  <div key={n.name} className="bg-white rounded-xl border border-gray-200 p-5 shadow-sm hover:shadow-md transition-shadow">
+                    <h3 className="font-semibold text-gray-900 mb-1">{n.name}</h3>
+                    <p className="text-gray-600 text-sm">{n.desc}</p>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
+
+          {seoContent.faqs && seoContent.faqs.length > 0 && (
+            <section className="mb-14">
+              <h2 className="text-2xl font-bold text-gray-900 mb-6">Preguntas frecuentes</h2>
+              <div className="space-y-4">
+                {seoContent.faqs.map((faq) => (
+                  <details key={faq.name} className="group bg-white rounded-xl border border-gray-200 shadow-sm">
+                    <summary className="flex items-center justify-between p-5 cursor-pointer font-medium text-gray-900 list-none">
+                      {faq.name}
+                      <svg className="w-5 h-5 text-gray-400 group-open:rotate-180 transition-transform flex-shrink-0 ml-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                      </svg>
+                    </summary>
+                    <div className="px-5 pb-5 text-gray-600 text-sm leading-relaxed border-t border-gray-100 pt-4">
+                      {faq.acceptedAnswer.text}
+                    </div>
+                  </details>
+                ))}
+              </div>
+            </section>
+          )}
+        </div>
+      )}
       <Footer />
     </div>
   );
