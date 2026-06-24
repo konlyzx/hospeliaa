@@ -93,7 +93,7 @@ export default function Footer() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-12">
           <div>
             <div className="flex items-center mb-6">
-               <img src="/img/logo-hospelia.webp" alt="Hospelia" className="h-10 w-auto" />
+               <img src="/img/logo-hospelia.webp" alt="Hospelia" width={128} height={40} className="h-10 w-auto" />
             </div>
             <p className="text-gray-500 text-sm max-w-sm leading-relaxed mb-6">
               Reservas seguras para estancias cortas y largas en <strong>Alojamientos en Cali</strong>, con <strong>apartamentos amoblados</strong> y <strong>hospedaje en Cali</strong>.
