@@ -6,7 +6,7 @@ import Image from "next/image";
 const IMAGES = [
   {
     src: "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?q=80&w=2070&auto=format&fit=crop",
-    alt: "Vista panorámica de Cali",
+    alt: "Vista panorámica de apartamentos amoblados en Cali - Hospelia",
   },
 ];
 

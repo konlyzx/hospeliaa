@@ -30,12 +30,12 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   title: "Apartamentos Amoblados en Cali | Hospelia",
   description:
-    "Encuentra los mejores apartamentos amoblados en Cali, equipados y listos para habitar. Disfruta de la comodidad y el estilo en las zonas más exclusivas de la ciudad. ¡Reserva hoy mismo!",
+    "Encuentra apartamentos amoblados en Cali, equipados y listos para habitar. Disfruta comodidad y estilo en las zonas más exclusivas. ¡Reserva hoy!",
   keywords: "apartamentos, alojamientos, Cali, amoblados, hospedaje, estancias cortas, reservas",
   openGraph: {
     title: "Apartamentos Amoblados en Cali | Hospelia",
     description:
-      "Encuentra los mejores apartamentos amoblados en Cali, equipados y listos para habitar. Disfruta de la comodidad y el estilo en las zonas más exclusivas de la ciudad.",
+      "Encuentra apartamentos amoblados en Cali, equipados y listos para habitar. Disfruta comodidad y estilo en las zonas más exclusivas.",
     type: "website",
     locale: "es_CO",
     url: "https://hospelia.co/",
@@ -63,7 +63,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Alquiler de Apartamentos Amoblados en Cali - Comodidad y Estilo",
     description:
-      "Encuentra los mejores apartamentos amoblados en Cali, equipados y listos para habitar. Disfruta de la comodidad y el estilo en las zonas más exclusivas de la ciudad.",
+      "Encuentra apartamentos amoblados en Cali, equipados y listos para habitar. Disfruta comodidad y estilo en las zonas más exclusivas.",
     images: ["https://hospelia.co/img/logo-hospelia.webp"],
     site: "@hospelia"
   }

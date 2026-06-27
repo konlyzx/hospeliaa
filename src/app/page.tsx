@@ -416,7 +416,7 @@ export default function Home() {
             </div>
 
             <h1 className="text-4xl sm:text-6xl lg:text-7xl font-bold text-white leading-tight mb-8 tracking-tight drop-shadow-lg">
-              Encuentra tu alojamiento en Cali <br className="hidden md:block" />
+              Apartamentos amoblados en Cali <br className="hidden md:block" />
               <span className="text-blue-400">con verificación y reservas seguras</span>
             </h1>
 

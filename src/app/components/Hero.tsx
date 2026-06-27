@@ -9,7 +9,7 @@ import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 
 const banners = [
-  { id: 1, src: '/img/banners/banner-apartamentos-amoblados.png', alt: 'Banner Apartamentos Amoblados' }
+  { id: 1, src: '/img/banners/banner-apartamentos-amoblados.png', alt: 'Apartamentos amoblados en Cali con verificación y reservas seguras - Hospelia' }
 ];
 
 const SearchFiltersBoxDesktop = () => {
@@ -180,10 +180,10 @@ const MobileHeroContent = () => {
         transition={{ delay: 0.3 }}
         className="text-center mb-6"
       >
-        <h1 className="text-4xl font-bold text-white mb-2 leading-tight">
+        <h2 className="text-4xl font-bold text-white mb-2 leading-tight">
           Encuentra tu <br />
           <span className="text-blue-400">próximo hogar</span>
-        </h1>
+        </h2>
         <p className="text-white/90 text-sm font-light leading-relaxed max-w-[280px] mx-auto">
           Descubre apartamentos únicos, completamente equipados y verificados en las mejores zonas de Cali
         </p>
@@ -347,11 +347,11 @@ export default function Hero() {
               {/* Contenido centrado (Solo Desktop) */}
               <div className="absolute inset-0 hidden md:flex items-center justify-center px-4">
                 <div className="text-center text-white max-w-4xl mx-auto">
-                  <h1
+                  <h2
                     className="text-6xl lg:text-7xl font-bold mb-6 leading-tight"
                   >
                     Hospelia.co
-                  </h1>
+                  </h2>
                   
                   <p
                     className="text-2xl mb-12 max-w-2xl mx-auto font-light leading-relaxed"

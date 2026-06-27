@@ -65,22 +65,22 @@ export default function Footer() {
   const socialLinks = [
     {
       name: "Facebook",
-      href: "https://facebook.com",
+      href: "https://www.facebook.com/hospelia",
       icon: <FaFacebook className="h-5 w-5" />,
     },
     {
       name: "Instagram",
-      href: "https://instagram.com",
+      href: "https://www.instagram.com/hospelia",
       icon: <FaInstagram className="h-5 w-5" />,
     },
     {
       name: "Twitter",
-      href: "https://twitter.com",
+      href: "https://x.com/hospelia",
       icon: <FaTwitter className="h-5 w-5" />,
     },
     {
       name: "YouTube",
-      href: "https://youtube.com",
+      href: "https://www.youtube.com/@hospelia",
       icon: <FaYoutube className="h-5 w-5" />,
     },
   ];
