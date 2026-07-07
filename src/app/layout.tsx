@@ -167,7 +167,7 @@ export default function RootLayout({
         <Script
           src="https://analytics.ahrefs.com/analytics.js"
           strategy="lazyOnload"
-          data-key="+KTC6G4Kj1NHAuKA/N3UtA"
+          data-key="1wcl4gD4wqhr8v184v7aEg"
         />
       </head>
       <body className="antialiased" suppressHydrationWarning={true}>
