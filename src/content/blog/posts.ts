@@ -13,6 +13,154 @@ export type BlogPost = {
 
 export const posts: BlogPost[] = [
   {
+    slug: 'arriendo-apartamentos-cali-sur',
+    title: 'Arriendo de Apartamentos en el Sur de Cali: Guía Completa de Zonas y Precios',
+    category: 'zonas',
+    date: '2026-07-20',
+    excerpt: 'Guía completa para arrendar apartamentos en el sur de Cali. Conoce los mejores barrios, precios por zonas y consejos para encontrar el alojamiento ideal en Ciudad Jardín, Pance, Bochalema y más.',
+    cover: 'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?q=80&w=2670&auto=format&fit=crop',
+    coverAlt: 'Apartamento amoblado moderno en el sur de Cali con vista a zonas verdes',
+    tags: ['arriendo apartamentos cali sur', 'apartamentos en arriendo sur de cali', 'arriendos cali sur', 'apartamentos cali sur economicos', 'alquiler apartamentos cali sur'],
+    featured: true,
+    content: `
+    <div class="space-y-8 text-gray-800 leading-relaxed">
+      <p class="text-xl md:text-2xl font-light text-gray-600 border-l-4 border-blue-500 pl-4 italic">
+        "El sur de Cali se ha convertido en la zona más buscada para alquilar apartamentos amoblados. Tranquilidad, seguridad y excelente conectividad lo convierten en la primera opción para viajeros y ejecutivos."
+      </p>
+
+      <p>
+        Si estás buscando <strong>arriendo de apartamentos en el sur de Cali</strong>, llegaste al lugar indicado. Esta zona de la ciudad ha experimentado un crecimiento notable en los últimos años, atrayendo a familias, estudiantes universitarios, nómadas digitales y ejecutivos que valoran la calidad de vida, la seguridad y la cercanía a los principales centros comerciales y empresariales.
+      </p>
+
+      <p>
+        En esta guía completa encontrarás todo lo que necesitas saber sobre los <strong>apartamentos en arriendo en el sur de Cali</strong>: los mejores barrios, rangos de precios, qué zonas son más seguras, y cómo elegir el alojamiento perfecto según tus necesidades.
+      </p>
+
+      <h3 class="text-2xl md:text-3xl font-bold text-gray-900 mt-10 mb-6 flex items-center">
+        <span class="bg-blue-100 text-blue-600 rounded-full w-10 h-10 flex items-center justify-center mr-3 text-lg">1</span>
+        ¿Por qué elegir el sur de Cali para arrendar?
+      </h3>
+
+      <p>
+        El sur de Cali no solo es una de las zonas con mayor proyección urbana, sino que también concentra algunas de las mejores universidades del país (Icesi, Javeriana, Autónoma), los centros comerciales más modernos (Jardín Plaza, Unicentro, Cosmocentro) y las clínicas de mayor prestigio (Fundación Valle del Lili, Imbanaco).
+      </p>
+
+      <ul class="list-disc pl-6 space-y-2 marker:text-blue-500">
+        <li><strong>Seguridad:</strong> Barrios con vigilancia privada y urbanizaciones cerradas.</li>
+        <li><strong>Conectividad:</strong> Fácil acceso a la vía al aeropuerto y al centro de la ciudad.</li>
+        <li><strong>Zonas verdes:</strong> Parques, ciclo-rutas y espacios al aire libre.</li>
+        <li><strong>Oferta gastronómica:</strong> Restaurantes de primer nivel en todo el sector.</li>
+        <li><strong>Clima:</strong> Más fresco que el centro y norte de la ciudad.</li>
+      </ul>
+
+      <h3 class="text-2xl md:text-3xl font-bold text-gray-900 mt-10 mb-6 flex items-center">
+        <span class="bg-blue-100 text-blue-600 rounded-full w-10 h-10 flex items-center justify-center mr-3 text-lg">2</span>
+        Mejores barrios para arrendar en el sur de Cali
+      </h3>
+
+      <h4 class="text-xl font-bold text-gray-800 mt-6 mb-3">Ciudad Jardín</h4>
+      <p>
+        Es el barrio más emblemático del sur. Sus amplias avenidas arboladas, conjuntos residenciales de lujo y proximidad a centros comerciales lo convierten en la opción predilecta para ejecutivos y familias. Los <strong>apartamentos en arriendo en Ciudad Jardín</strong> suelen tener acabados de primera calidad y áreas sociales completas.
+      </p>
+
+      <h4 class="text-xl font-bold text-gray-800 mt-6 mb-3">Pance</h4>
+      <p>
+        Conocido por su entorno natural y la cercanía al río Pance, este sector es ideal para quienes buscan tranquilidad y contacto con la naturaleza. Es perfecto para estancias largas y familias que quieren escapar del bullicio de la ciudad sin alejarse de los servicios.
+      </p>
+
+      <h4 class="text-xl font-bold text-gray-800 mt-6 mb-3">Bochalema</h4>
+      <p>
+        Uno de los barrios de mayor crecimiento en Cali. Moderno, bien planificado y con excelente conexión a la vía al aeropuerto. Los <strong>apartamentos en Bochalema</strong> son muy demandados por su relación calidad-precio y cercanía a universidades.
+      </p>
+
+      <h4 class="text-xl font-bold text-gray-800 mt-6 mb-3">Valle del Lili</h4>
+      <p>
+        Zona de gran expansión comercial y residencial. Aquí se encuentra la Clínica Valle del Lili y el centro comercial del mismo nombre. Es ideal para quienes buscan <strong>arriendos en Cali sur</strong> cerca de centros médicos y empresariales.
+      </p>
+
+      <h3 class="text-2xl md:text-3xl font-bold text-gray-900 mt-10 mb-6 flex items-center">
+        <span class="bg-blue-100 text-blue-600 rounded-full w-10 h-10 flex items-center justify-center mr-3 text-lg">3</span>
+        Precios de arriendo en el sur de Cali (2026)
+      </h3>
+
+      <div class="my-8 overflow-hidden border border-gray-200 rounded-xl shadow-lg bg-white">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-gradient-to-r from-gray-800 to-gray-900 text-white">
+                <th class="p-4 font-semibold text-sm uppercase tracking-wider">Barrio</th>
+                <th class="p-4 font-semibold text-sm uppercase tracking-wider">Apartaestudio</th>
+                <th class="p-4 font-semibold text-sm uppercase tracking-wider">2 Habitaciones</th>
+                <th class="p-4 font-semibold text-sm uppercase tracking-wider">3 Habitaciones</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-100">
+              <tr class="hover:bg-gray-50 transition-colors">
+                <td class="p-4 font-medium text-gray-900">Ciudad Jardín</td>
+                <td class="p-4 text-gray-600">$150k - $200k/noche</td>
+                <td class="p-4 text-gray-600">$220k - $350k/noche</td>
+                <td class="p-4 text-gray-600">$350k - $500k/noche</td>
+              </tr>
+              <tr class="hover:bg-gray-50 transition-colors">
+                <td class="p-4 font-medium text-gray-900">Pance</td>
+                <td class="p-4 text-gray-600">$120k - $180k/noche</td>
+                <td class="p-4 text-gray-600">$180k - $280k/noche</td>
+                <td class="p-4 text-gray-600">$280k - $450k/noche</td>
+              </tr>
+              <tr class="hover:bg-gray-50 transition-colors">
+                <td class="p-4 font-medium text-gray-900">Bochalema</td>
+                <td class="p-4 text-gray-600">$130k - $180k/noche</td>
+                <td class="p-4 text-gray-600">$180k - $250k/noche</td>
+                <td class="p-4 text-gray-600">$250k - $380k/noche</td>
+              </tr>
+              <tr class="hover:bg-gray-50 transition-colors">
+                <td class="p-4 font-medium text-gray-900">Valle del Lili</td>
+                <td class="p-4 text-gray-600">$120k - $160k/noche</td>
+                <td class="p-4 text-gray-600">$160k - $220k/noche</td>
+                <td class="p-4 text-gray-600">$220k - $350k/noche</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <h3 class="text-2xl md:text-3xl font-bold text-gray-900 mt-10 mb-6 flex items-center">
+        <span class="bg-blue-100 text-blue-600 rounded-full w-10 h-10 flex items-center justify-center mr-3 text-lg">4</span>
+        Consejos para arrendar en el sur de Cali
+      </h3>
+
+      <ol class="list-decimal pl-6 space-y-3 marker:text-blue-500 font-medium">
+        <li><strong>Verifica la zona:</strong> Aunque el sur de Cali es seguro en general, siempre revisa el sector específico del apartamento.</li>
+        <li><strong>Pregunta por servicios incluidos:</strong> Muchos apartamentos amoblados incluyen servicios públicos, internet y parqueadero.</li>
+        <li><strong>Revisa el contrato:</strong> Siempre lee las condiciones de reserva y políticas de cancelación antes de pagar.</li>
+        <li><strong>Busca reseñas:</strong> Si el apartamento está publicado en plataformas, revisa las opiniones de huéspedes anteriores.</li>
+        <li><strong>Considera estancias largas:</strong> Si planeas quedarte más de 15 días, muchos anfitriones ofrecen descuentos significativos.</li>
+      </ol>
+
+      <h3 class="text-2xl md:text-3xl font-bold text-gray-900 mt-10 mb-6 flex items-center">
+        <span class="bg-blue-100 text-blue-600 rounded-full w-10 h-10 flex items-center justify-center mr-3 text-lg">5</span>
+        ¿Buscas apartamentos en arriendo en el sur de Cali?
+      </h3>
+
+      <p>
+        En Hospelia tenemos una amplia selección de <strong>apartamentos amoblados en el sur de Cali</strong>, listos para que llegues a vivir. Todos nuestros alojamientos cuentan con mobiliario completo, internet de alta velocidad, cocina equipada y atención personalizada 24/7.
+      </p>
+
+      <p>
+        Ya sea que necesites un apartaestudio para una estancia de negocios en Ciudad Jardín, una casa amplia en Pance para tus vacaciones familiares, o un apartamento moderno en Bochalema cerca de la universidad, tenemos la opción perfecta para ti.
+      </p>
+
+      <div class="bg-gradient-to-br from-blue-600 to-indigo-700 rounded-2xl p-8 text-center text-white mt-12 shadow-2xl relative overflow-hidden group">
+        <div class="absolute inset-0 bg-white/10 transform -skew-y-3 group-hover:skew-y-0 transition-transform duration-700"></div>
+        <h3 class="text-3xl font-bold mb-4 relative z-10">Encuentra tu apartamento ideal en el sur de Cali</h3>
+        <p class="text-blue-100 mb-8 max-w-xl mx-auto text-lg relative z-10">Explora nuestras opciones verificadas con fotos reales y reseñas de huéspedes.</p>
+        <a href="/apartamentos-en-el-sur-de-cali" class="relative z-10 inline-block bg-white text-blue-700 font-bold py-3 px-8 rounded-full shadow-lg hover:shadow-xl hover:bg-blue-50 transform hover:-translate-y-1 transition-all duration-300">
+          Ver Apartamentos en el Sur
+        </a>
+      </div>
+    </div>`
+  },
+  {
     slug: 'predicciones-viaje-2026-hospedaje-colombia',
     title: 'Predicciones de Viaje 2026: Cómo cambiará el hospedaje en Colombia',
     category: 'tendencias',

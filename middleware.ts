@@ -63,6 +63,7 @@ export function middleware(request: NextRequest) {
   // Catch-all: Si la ruta no es conocida y no es un recurso estático, mostrar el home (200 status)
   // para evitar errores 404 y mejorar SEO/UX según solicitud del usuario.
   const isImage = pathname.match(/\.(jpg|jpeg|png|gif|webp|svg|ico)$/i);
+  const isStaticFile = pathname.match(/\.(xml|txt|json|webmanifest)$/i);
   const isNextInternal = pathname.startsWith('/_next');
   const isApi = pathname.startsWith('/api');
   
@@ -78,7 +79,7 @@ export function middleware(request: NextRequest) {
     pathname === route || pathname.startsWith(route + '/')
   );
 
-  if (!isKnownRoute && !isImage && !isNextInternal && !isApi && pathname !== '/') {
+  if (!isKnownRoute && !isImage && !isStaticFile && !isNextInternal && !isApi && pathname !== '/') {
     console.log(`🌀 Rewriting unknown route ${pathname} to /`);
     return NextResponse.rewrite(new URL('/', request.url));
   }

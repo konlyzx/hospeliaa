@@ -573,7 +573,6 @@ export default function PropertyView({ property }: PropertyViewProps) {
               
               <div className="text-right hidden sm:block">
                  <div className="text-2xl font-bold text-gray-900">{getPropertyPrice()}</div>
-                 <div className="text-xs text-gray-500">ID: {property.id_property}</div>
               </div>
             </div>
 
@@ -817,7 +816,7 @@ export default function PropertyView({ property }: PropertyViewProps) {
             <p className="text-gray-600">Explora más opciones en Cali o cuéntanos qué necesitas.</p>
           </div>
           <Link
-            href="/alojamientos"
+            href="/"
             className="px-8 py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-lg transition-colors shadow-sm"
           >
             Ver en Cali

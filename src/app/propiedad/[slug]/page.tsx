@@ -1,5 +1,5 @@
 import { wasiService } from '@/services/wasi';
-import { redirect } from 'next/navigation';
+import { notFound } from 'next/navigation';
 import PropertyView from './PropertyView'; 
 import type { Metadata } from 'next';
 import Script from 'next/script';
@@ -31,7 +31,7 @@ export default async function PropertyDetailPage(props: { params: Promise<{ slug
   const property = await getPropertyData(params.slug);
 
   if (!property) {
-    redirect('/');
+    notFound();
   }
 
   // Schema.org Structured Data

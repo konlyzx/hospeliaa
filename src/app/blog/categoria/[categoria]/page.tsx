@@ -155,9 +155,20 @@ export default async function BlogCategoryPage({
     <div className="bg-white min-h-screen">
       <Header />
 
-      <main className="pt-28 pb-16">
+      <main className="pt-20 pb-16">
         <section className="bg-gradient-to-br from-slate-900 via-slate-800 to-blue-900 text-white">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            {/* Back button */}
+            <Link
+              href="/blog"
+              className="inline-flex items-center gap-1.5 text-sm bg-white/15 hover:bg-white/25 border border-white/30 rounded-lg px-3 py-1.5 text-white mb-4 transition-colors backdrop-blur-sm"
+            >
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+              </svg>
+              Volver al blog
+            </Link>
+
             <nav aria-label="Breadcrumb" className="text-sm text-white/75 mb-5">
               <Link href="/" className="hover:text-white">
                 Inicio

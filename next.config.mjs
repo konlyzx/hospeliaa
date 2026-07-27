@@ -3,15 +3,13 @@ const nextConfig = {
   // Experimental features para mejor rendimiento
   experimental: {
     // Optimización de bundles
-    optimizePackageImports: ['@heroicons/react'],
+    optimizePackageImports: [],
   },
 
   // Optimización de imágenes
   images: {
     // Bypass Next image optimizer host validation for external dynamic sources (e.g. Wasi)
     unoptimized: false,
-    // Keep broad remotePatterns for Wasi/CDN plus legacy domain allow-list for safety in Turbopack
-    domains: ['image.wasi.co', 'images.wasi.co', 'hospelia.co', 'wp.hospelia.co', 'firebasestorage.googleapis.com', 'images.unsplash.com', 'lh3.googleusercontent.com'],
     remotePatterns: [
       {
         protocol: 'https',
@@ -46,6 +44,16 @@ const nextConfig = {
       {
         protocol: 'https',
         hostname: 'images.wasi.co',
+        pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'www.crc-2024.com',
+        pathname: '/**',
+      },
+      {
+        protocol: 'https',
+        hostname: 'pplx-res.cloudinary.com',
         pathname: '/**',
       }
     ],
@@ -101,8 +109,13 @@ const nextConfig = {
         permanent: true,
       },
       {
+        source: '/alojamientos',
+        destination: '/',
+        permanent: true,
+      },
+      {
         source: '/experiencias',
-        destination: '/alojamientos',
+        destination: '/',
         permanent: true,
       },
       {

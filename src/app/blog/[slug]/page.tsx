@@ -3,7 +3,7 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 import Script from 'next/script'
-import { redirect } from 'next/navigation'
+import { notFound } from 'next/navigation'
 import {
   FaFacebook,
   FaTwitter,
@@ -125,7 +125,7 @@ export default async function BlogPostPage({
   const { slug } = await params
   const post = posts.find((item) => item.slug === slug)
 
-  if (!post) redirect('/')
+  if (!post) notFound()
 
   const canonical = `${baseUrl}/blog/${post.slug}`
   const relatedPosts = getRelatedPosts(post.slug, post.category, post.tags)

@@ -25,8 +25,13 @@ const geistMono = Geist_Mono({
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
+  maximumScale: 5,
+  userScalable: true,
+  viewportFit: "cover",
+  themeColor: "#2563eb",
 };
 
+<<<<<<< HEAD
 export const metadata: Metadata = {
   title: "Apartamentos Amoblados en Cali | Hospelia",
   description:
@@ -68,6 +73,78 @@ export const metadata: Metadata = {
     site: "@hospelia"
   }
 };
+=======
+export const metadata: Metadata = {
+  title: {
+    default: "Apartamentos Amoblados en Cali | Hospelia",
+    template: "%s | Hospelia",
+  },
+  description:
+    "Encuentra los mejores apartamentos amoblados en Cali, equipados y listos para habitar. Disfruta de la comodidad y el estilo en las zonas más exclusivas de la ciudad. ¡Reserva hoy mismo!",
+  keywords: [
+    "apartamentos amoblados en Cali",
+    "alojamientos en Cali",
+    "apartamentos por días",
+    "alquiler temporal",
+    "hospedaje corporativo",
+    "estancias cortas",
+    "reservas",
+    "Cali",
+  ],
+  metadataBase: new URL("https://hospelia.co"),
+  alternates: { canonical: "/" },
+  authors: [{ name: "Hospelia", url: "https://hospelia.co" }],
+  creator: "Hospelia",
+  publisher: "Hospelia",
+  openGraph: {
+    type: "website",
+    locale: "es_CO",
+    url: "/",
+    siteName: "Hospelia",
+    title: "Apartamentos Amoblados en Cali | Hospelia",
+    description:
+      "Encuentra los mejores apartamentos amoblados en Cali, equipados y listos para habitar. Disfruta de la comodidad y el estilo en las zonas más exclusivas de la ciudad.",
+    images: [
+      {
+        url: "/img/logo-hospelia.webp",
+        width: 1200,
+        height: 630,
+        alt: "Hospelia — Apartamentos amoblados en Cali",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Alquiler de Apartamentos Amoblados en Cali - Comodidad y Estilo",
+    description:
+      "Encuentra los mejores apartamentos amoblados en Cali, equipados y listos para habitar. Disfruta de la comodidad y el estilo en las zonas más exclusivas de la ciudad.",
+    images: ["/img/logo-hospelia.webp"],
+    site: "@hospelia",
+    creator: "@hospelia",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
+  icons: {
+    icon: "/favicon.ico",
+    shortcut: "/favicon.ico",
+    apple: "/img/logo-hospelia.webp",
+  },
+  manifest: "/manifest.json",
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: "black-translucent",
+    title: "Hospelia",
+  },
+};
+>>>>>>> 2f207ea (git add .)
 
 export default function RootLayout({
   children,

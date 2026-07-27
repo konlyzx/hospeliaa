@@ -100,8 +100,7 @@ export default function Testimonials() {
                     <DummyImage
                       src={testimonial.avatar}
                       alt={testimonial.name}
-                      layout="fill"
-                      objectFit="cover"
+                      fill
                     />
                   ) : (
                     <svg className="h-full w-full text-gray-300" fill="currentColor" viewBox="0 0 24 24">

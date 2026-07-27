@@ -4,9 +4,8 @@ import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import PopupReserva from './PopupReserva';
 import { trackReservationButtonClick } from '@/utils/googleAds';
-import LanguageCurrencySelector from './LanguageCurrencySelector';
 import { usePathname } from 'next/navigation';
-import { FaBars, FaUserCircle, FaGlobe, FaTimes, FaWhatsapp, FaTh, FaHome, FaInfoCircle, FaEnvelope, FaPhone, FaStar } from 'react-icons/fa';
+import { FaTimes, FaWhatsapp, FaTh, FaHome, FaInfoCircle, FaPhone, FaStar } from 'react-icons/fa';
 import { useLanguage } from '@/contexts/LanguageContext';
 
 // Componente de contador de favoritos
@@ -161,7 +160,7 @@ export default function Header() {
                 
                 {/* Desktop CTA (Original Button Logic) */}
                 <motion.button 
-                  className="hidden md:inline-flex px-4 lg:px-6 py-2 lg:py-3 border border-transparent rounded-full shadow-md text-sm lg:text-base font-medium text-white bg-gradient-to-r from-blue-500 to-blue-700 hover:from-blue-600 hover:to-blue-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-all duration-300"
+                  className="hidden md:inline-flex cursor-pointer px-4 lg:px-6 py-2 lg:py-3 border border-transparent rounded-full shadow-md text-sm lg:text-base font-medium text-white bg-gradient-to-r from-blue-500 to-blue-700 hover:from-blue-600 hover:to-blue-800 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-all duration-300"
                   whileHover={{ scale: 1.05, boxShadow: "0 10px 25px -5px rgba(59, 130, 246, 0.4)" }}
                   whileTap={{ scale: 0.95 }}
                   onClick={handleReservaClick}

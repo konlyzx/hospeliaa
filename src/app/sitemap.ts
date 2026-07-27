@@ -3,7 +3,6 @@ import { MetadataRoute } from 'next'
 import { posts, categories } from '@/content/blog/posts'
 import { wasiService } from '@/services/wasi'
 
-export const dynamic = 'force-static'
 export const revalidate = 3600
 
 const baseUrl = 'https://hospelia.co'
@@ -112,6 +111,66 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'weekly' as const,
       priority: 0.85,
     })),
+    {
+      url: `${baseUrl}/favoritos`,
+      lastModified: staticDate,
+      changeFrequency: 'monthly',
+      priority: 0.4,
+    },
+    {
+      url: `${baseUrl}/compania`,
+      lastModified: staticDate,
+      changeFrequency: 'monthly',
+      priority: 0.5,
+    },
+    {
+      url: `${baseUrl}/comunidad`,
+      lastModified: staticDate,
+      changeFrequency: 'monthly',
+      priority: 0.5,
+    },
+    {
+      url: `${baseUrl}/empleo`,
+      lastModified: staticDate,
+      changeFrequency: 'monthly',
+      priority: 0.4,
+    },
+    {
+      url: `${baseUrl}/prensa`,
+      lastModified: staticDate,
+      changeFrequency: 'monthly',
+      priority: 0.4,
+    },
+    {
+      url: `${baseUrl}/recursos-anfitriones`,
+      lastModified: staticDate,
+      changeFrequency: 'monthly',
+      priority: 0.6,
+    },
+    {
+      url: `${baseUrl}/terminos`,
+      lastModified: staticDate,
+      changeFrequency: 'yearly',
+      priority: 0.2,
+    },
+    {
+      url: `${baseUrl}/privacidad`,
+      lastModified: staticDate,
+      changeFrequency: 'yearly',
+      priority: 0.2,
+    },
+    {
+      url: `${baseUrl}/cookies`,
+      lastModified: staticDate,
+      changeFrequency: 'yearly',
+      priority: 0.2,
+    },
+    {
+      url: `${baseUrl}/mapa-del-sitio`,
+      lastModified: staticDate,
+      changeFrequency: 'monthly',
+      priority: 0.3,
+    },
   ]
 
   const blogRoutes: MetadataRoute.Sitemap = posts.map((post) => ({

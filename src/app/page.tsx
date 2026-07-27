@@ -1,24 +1,13 @@
 "use client";
-import React, { useState, useEffect, useRef, useMemo, useCallback, lazy, Suspense } from "react";
+import React, { useState, useEffect, useMemo, useCallback, lazy, Suspense } from "react";
 import Header from "./components/Header";
-import InternalLinksSection from "./components/InternalLinksSection";
 import Footer from "./components/Footer";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import Link from "next/link";
-import { IoMdClose } from "react-icons/io";
-import { FaWhatsapp, FaCheckCircle, FaShieldAlt, FaStar, FaSearch } from "react-icons/fa";
-import { WordPressProperty, getAllProperties } from "@/services/wordpress";
-import { extraerZonaAmigable } from "@/utils/zoneUtils";
-import PropertyPrice from "./components/PropertyPrice";
-import Image from "next/image";
-import DestinationCover from "./components/DestinationCover";
 import type { WasiProperty } from "@/services/wasi";
 import HLoader from "./components/HLoader";
-import HeartIcon from "./components/HeartIcon";
-import RealPropertyGrid from "./components/RealPropertyGrid";
 import { trackWhatsAppConversion } from '@/utils/googleAds';
 import { useLanguage } from '@/contexts/LanguageContext';
-import { useCurrency } from '@/contexts/CurrencyContext';
 import { useRecommendations } from '@/contexts/RecommendationContext';
 import PropertyCard from "@/components/PropertyCard";
 import PropertyListItem from "@/components/PropertyListItem";
@@ -28,7 +17,6 @@ import MockPropertyGrid from "./components/MockPropertyGrid";
 import TrustedBy from "./components/TrustedBy";
 import HeroCarousel from "./components/HeroCarousel";
 import StickyCTA from "./components/StickyCTA";
-import SimpleSearch from "./components/SimpleSearch";
 
 // Lazy loading para componentes no críticos
 const BlogSection = lazy(() => import("./components/BlogSection"));
@@ -424,17 +412,6 @@ export default function Home() {
               Descubre apartamentos amoblados en las mejores zonas de Cali, todos equipados y listos para habitar.
             </p>
 
-            {/* Simple Search Component */}
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-              <SimpleSearch
-                onSearch={(searchFilters) => {
-                  // Handle search logic here
-                  console.log('Search filters:', searchFilters);
-                  // You can add navigation or filtering logic here
-                }}
-              />
-            </div>
-
             <motion.button
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
@@ -452,9 +429,9 @@ export default function Home() {
       </div>
 
 
-      <div className="">
+      <div>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-          <div className="mb-6">
+          <div>
             <section>
               <h2 className="text-2xl font-bold text-gray-900">Alojamientos en Cali</h2>
               <p className="mt-2 text-gray-600">Encuentra <strong>apartamentos amoblados</strong> y hospedaje en Cali en ubicaciones céntricas con todas las comodidades. Verificados y listos para habitar.</p>
@@ -463,7 +440,7 @@ export default function Home() {
         </div>
       </div>
       {/* Filter Bar Estilo Airbnb */}
-      <div className="" style={{ top: '80px' }}>
+      <div style={{ top: '20px' }}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2 sm:py-3 lg:py-4">
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-0">
             {/* Filter Tabs Mejorados */}
@@ -473,7 +450,7 @@ export default function Home() {
                   handleFilterChange("for_rent", false);
                   handleFilterChange("for_sale", false);
                 }}
-                className={`flex items-center space-x-1 sm:space-x-2 px-3 sm:px-4 lg:px-6 py-2 sm:py-3 rounded-full border-2 transition-all duration-200 whitespace-nowrap text-sm ${!filters.for_rent && !filters.for_sale
+                className={`cursor-pointer flex items-center space-x-1 sm:space-x-2 px-3 sm:px-4 lg:px-6 py-2 sm:py-3 rounded-full border-2 transition-all duration-200 whitespace-nowrap text-sm ${!filters.for_rent && !filters.for_sale
                     ? "bg-gray-900 border-gray-900 text-white"
                     : "border-gray-300 text-gray-700 hover:border-gray-400 hover:shadow-md"
                   }`}
@@ -486,13 +463,13 @@ export default function Home() {
                   handleFilterChange("for_rent", true);
                   handleFilterChange("for_sale", false);
                 }}
-                className={`flex items-center space-x-1 sm:space-x-2 px-3 sm:px-4 lg:px-6 py-2 sm:py-3 rounded-full border-2 transition-all duration-200 whitespace-nowrap text-sm ${filters.for_rent && !filters.for_sale
+                className={`cursor-pointer flex items-center space-x-1 sm:space-x-2 px-3 sm:px-4 lg:px-6 py-2 sm:py-3 rounded-full border-2 transition-all duration-200 whitespace-nowrap text-sm ${filters.for_rent && !filters.for_sale
                     ? "bg-gray-900 border-gray-900 text-white"
                     : "border-gray-300 text-gray-700 hover:border-gray-400 hover:shadow-md"
                   }`}
               >
                 <svg
-                  className="w-3 sm:w-4 h-3 sm:h-4"
+                  className="w-5 sm:w-5 h-5 sm:h-5"
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
@@ -513,13 +490,13 @@ export default function Home() {
                   handleFilterChange("for_sale", true);
                   handleFilterChange("for_rent", false);
                 }}
-                className={`flex items-center space-x-1 sm:space-x-2 px-3 sm:px-4 lg:px-6 py-2 sm:py-3 rounded-full border-2 transition-all duration-200 whitespace-nowrap text-sm ${filters.for_sale && !filters.for_rent
+                className={`cursor-pointer flex items-center space-x-1 sm:space-x-2 px-3 sm:px-4 lg:px-6 py-2 sm:py-3 rounded-full border-2 transition-all duration-200 whitespace-nowrap text-sm ${filters.for_sale && !filters.for_rent
                     ? "bg-gray-900 border-gray-900 text-white"
                     : "border-gray-300 text-gray-700 hover:border-gray-400 hover:shadow-md"
                   }`}
               >
                 <svg
-                  className="w-3 sm:w-4 h-3 sm:h-4"
+                  className="w-6 sm:w-6 h-6 sm:h-6"
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
@@ -527,7 +504,7 @@ export default function Home() {
                   <path
                     strokeLinecap="round"
                     strokeLinejoin="round"
-                    strokeWidth={2}
+                    strokeWidth={1}
                     d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1"
                   />
                 </svg>
@@ -539,7 +516,7 @@ export default function Home() {
               {(filters.min_price || filters.max_price || filters.bedrooms || filters.for_rent || filters.for_sale) && (
                 <button
                   onClick={clearFilters}
-                  className="flex items-center space-x-2 px-4 py-2 text-gray-600 hover:text-gray-900 border border-gray-300 rounded-full hover:border-gray-400 hover:shadow-md transition-all duration-200 text-sm"
+                  className="cursor-pointer flex items-center space-x-2 px-4 py-3 text-gray-600 hover:text-gray-900 border border-gray-300 rounded-full hover:border-gray-400 hover:shadow-md transition-all duration-200 text-sm"
                 >
                   <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -702,7 +679,7 @@ export default function Home() {
                 <div className="flex items-center bg-gray-100 rounded-lg p-1">
                   <button
                     onClick={() => setViewMode('list')}
-                    className={`flex items-center px-3 py-2 rounded-md text-sm font-medium transition-all duration-200 ${viewMode === 'list'
+                    className={`cursor-pointer flex items-center px-3 py-2 rounded-md text-sm font-medium transition-all duration-200 ${viewMode === 'list'
                         ? 'bg-white text-blue-600 shadow-sm'
                         : 'text-gray-600 hover:text-gray-900'
                       }`}
@@ -714,7 +691,7 @@ export default function Home() {
                   </button>
                   <button
                     onClick={() => setViewMode('grid')}
-                    className={`flex items-center px-3 py-2 rounded-md text-sm font-medium transition-all duration-200 ${viewMode === 'grid'
+                    className={`cursor-pointer flex items-center px-3 py-2 rounded-md text-sm font-medium transition-all duration-200 ${viewMode === 'grid'
                         ? 'bg-white text-blue-600 shadow-sm'
                         : 'text-gray-600 hover:text-gray-900'
                       }`}

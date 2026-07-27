@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { getRecentBlogPosts, WordPressBlogPost, getBlogCacheInfo, getTimeUntilNextBlogRefresh } from '@/services/wordpress';
 import DummyImage from './DummyImageLoader';
-import HLoader from './HLoader';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
 
@@ -162,8 +161,7 @@ export default function BlogSection() {
                         <DummyImage
                           src={post.featured_media_url}
                           alt={post.title.rendered}
-                          layout="fill"
-                          objectFit="cover"
+                          fill
                           className="transform group-hover:scale-105 transition-transform duration-500"
                         />
                       ) : (

@@ -1,11 +1,9 @@
 "use client";
 
 import React from 'react';
-import PropertyCard from './PropertyCard';
-import { WasiProperty } from '@/services/wasi';
+import PropertyCard from '@/components/PropertyCard';
 import { toDestProperty } from '@/utils/propertyUtils';
 
-// Mock data based on typical listings
 const MOCK_PROPERTIES = [
   {
     id_property: 101,
@@ -58,15 +56,7 @@ export default function MockPropertyGrid() {
         {MOCK_PROPERTIES.map((mock) => (
           <div key={mock.id_property} className="opacity-75 hover:opacity-100 transition-opacity">
             <PropertyCard
-              id={mock.id_property.toString()}
-              title={mock.title}
-              price={`$${parseInt(mock.rent_price).toLocaleString('es-CO')}`}
-              location={`${mock.region_label}, ${mock.city_label}`}
-              beds={parseInt(mock.bedrooms)}
-              baths={parseInt(mock.bathrooms)}
-              type="Renta"
-              image={mock.main_image.url}
-              isNew={false}
+              property={toDestProperty(mock)}
             />
           </div>
         ))}

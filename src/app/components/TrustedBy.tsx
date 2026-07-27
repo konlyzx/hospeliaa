@@ -8,35 +8,35 @@ import { FaBuilding, FaArrowRight } from 'react-icons/fa';
 const companies = [
   {
     name: 'Cruz Roja Colombiana',
-    logo: 'https://www.crc-2024.com/wp-content/uploads/2019/11/Emblema_Cruz-Roja-1-1.png-1.png',
+    logo: '/img/brands/Logo-Cruz-Roja-Colombiana.svg',
     description: 'Alojamiento para brigadas de emergencia',
     useCase: 'Estancias de equipo (15-30 días)',
     url: 'https://www.cruzrojacolombiana.org/'
   },
   {
     name: 'DHL',
-    logo: 'https://www.dhl.com/content/dam/dhl/global/core/images/logos/dhl-logo.svg',
+    logo: '/img/brands/dhl-logo.svg',
     description: 'Hospedaje para ejecutivos logísticos',
     useCase: 'Reubicación temporal',
     url: 'https://www.dhl.com/'
   },
   {
     name: 'Cantina La 15',
-    logo: 'https://www.cantinala15.com/wp-content/uploads/2022/08/Logo-original-300x58.png',
+    logo: '/img/brands/cantina-la-15.png',
     description: 'Alojamiento para staff de apertura',
     useCase: 'Proyectos corporativos',
     url: 'https://www.cantinala15.com/'
   },
   {
     name: 'Belanova',
-    logo: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT2WN1PuMC9YINk15RwUUZPzsz6p4MlBlCoPw&s',
+    logo: '/img/brands/belanova-care.png',
     description: 'Hospedaje para consultores de salud',
     useCase: 'Estancias médicas',
     url: 'https://belanovacare.com/'
   },
   {
     name: 'Industrias Pintumel',
-    logo: 'https://get.palmaxlabs.site/assets/1741644438270.jpeg',
+    logo: '/img/brands/in-pintumel.jpeg',
     description: 'Alojamiento para ingenieros de planta',
     useCase: 'Proyectos industriales',
     url: 'https://pintumel.com/'

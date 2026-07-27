@@ -8,6 +8,7 @@ import Header from '@/app/components/Header'
 import Footer from '@/app/components/Footer'
 import BlogSearch from './search/BlogSearch'
 import FeaturedGrid from './components/FeaturedGrid'
+import BlogHero from './components/BlogHero'
 
 export const dynamic = 'force-static'
 
@@ -82,182 +83,182 @@ export default function BlogPage() {
       <Header />
 
       <main>
-        <section className="bg-gradient-to-br from-blue-700 via-blue-600 to-indigo-700 text-white">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 pb-16 md:pt-36 md:pb-20">
-            <div className="max-w-3xl">
-              <span className="inline-flex items-center rounded-full bg-white/15 px-4 py-1.5 text-sm font-medium ring-1 ring-white/20">
-                Blog SEO local en Cali
-              </span>
-
-              <h1 className="mt-6 text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight">
-                Blog de apartamentos amoblados en Cali
-              </h1>
-
-              <p className="mt-5 text-lg sm:text-xl text-white/90 max-w-2xl">
-                Encuentra guías sobre dónde hospedarte en Cali, alquiler por días,
-                apartamentos amoblados, zonas recomendadas y consejos para una
-                estadía segura y cómoda.
-              </p>
-
-              <div className="mt-8 flex flex-col sm:flex-row gap-3">
-                <Link
-                  href="/alojamientos"
-                  className="inline-flex items-center justify-center px-6 py-3 bg-white text-blue-700 font-semibold rounded-xl shadow-sm hover:bg-blue-50 transition-colors"
-                >
-                  Ver alojamientos
-                </Link>
-                <Link
-                  href="/contacto"
-                  className="inline-flex items-center justify-center px-6 py-3 border border-white/60 text-white font-semibold rounded-xl hover:bg-white/10 transition-colors"
-                >
-                  Contáctanos
-                </Link>
-              </div>
-            </div>
-          </div>
-        </section>
+        <BlogHero />
 
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-          <div className="grid grid-cols-1 lg:grid-cols-[1fr_320px] gap-10">
-            <div>
-              <div className="mb-10">
-                <div className="flex items-center justify-between gap-4 mb-5">
-                  <h2 className="text-2xl font-bold text-gray-900">
-                    Artículos destacados
-                  </h2>
+          {/* Category tabs + Search */}
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-10">
+            <div className="w-full sm:w-auto">
+              <span className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-2 block sm:hidden">
+                Filtrar por categoría
+              </span>
+              <div className="overflow-x-auto pb-2 scrollbar-hide -mx-1 px-1">
+                <div className="flex gap-1.5 p-1.5 bg-gray-100 rounded-2xl w-fit">
                   <Link
-                    href="/alojamientos"
-                    className="text-sm font-semibold text-blue-700 hover:text-blue-800"
+                    href="/blog"
+                    className="inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-sm font-semibold bg-white text-gray-900 shadow-sm whitespace-nowrap"
                   >
-                    Ver propiedades →
+                    Todo
+                    <span className="inline-flex items-center justify-center rounded-full bg-blue-100 px-1.5 py-0.5 text-[10px] font-bold text-blue-700">
+                      {posts.length}
+                    </span>
                   </Link>
-                </div>
-                <FeaturedGrid />
-              </div>
-
-              <div className="mt-12">
-                <h2 className="text-2xl font-bold text-gray-900 mb-6">
-                  Todos los artículos
-                </h2>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
-                  {sortedPosts.map((post) => (
-                    <article
-                      key={post.slug}
-                      className="group overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm hover:shadow-lg transition-shadow"
-                    >
-                      <Link href={`/blog/${post.slug}`} className="block">
-                        <div className="relative h-52 overflow-hidden">
-                          <Image
-                            src={post.cover}
-                            alt={post.coverAlt || post.title}
-                            fill
-                            className="object-cover transition-transform duration-500 group-hover:scale-105"
-                            sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
-                          />
-                        </div>
-                      </Link>
-
-                      <div className="p-5">
-                        <div className="flex items-center gap-3 text-xs text-gray-500 mb-3">
-                          <span>
-                            {new Date(post.date).toLocaleDateString('es-CO', {
-                              year: 'numeric',
-                              month: 'long',
-                              day: 'numeric',
-                            })}
-                          </span>
-                          <span className="inline-flex rounded-full bg-blue-50 px-2.5 py-1 font-medium text-blue-700">
-                            {categoryLabels[post.category] || post.category}
-                          </span>
-                        </div>
-
-                        <h3 className="text-xl font-bold text-gray-900 leading-snug line-clamp-2">
-                          <Link
-                            href={`/blog/${post.slug}`}
-                            className="hover:text-blue-700 transition-colors"
-                          >
-                            {post.title}
-                          </Link>
-                        </h3>
-
-                        <p className="mt-3 text-sm text-gray-700 line-clamp-3">
-                          {post.excerpt}
-                        </p>
-
-                        {post.tags?.length ? (
-                          <div className="mt-4 flex flex-wrap gap-2">
-                            {post.tags.slice(0, 3).map((tag) => (
-                              <span
-                                key={tag}
-                                className="rounded-full bg-gray-100 px-3 py-1 text-xs text-gray-700"
-                              >
-                                {tag}
-                              </span>
-                            ))}
-                          </div>
-                        ) : null}
-
-                        <div className="mt-5">
-                          <Link
-                            href={`/blog/${post.slug}`}
-                            className="inline-flex items-center text-blue-700 font-semibold hover:text-blue-800"
-                          >
-                            Leer artículo →
-                          </Link>
-                        </div>
-                      </div>
-                    </article>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            <aside className="space-y-6">
-              <BlogSearch />
-
-              <div className="rounded-2xl border border-gray-200 bg-white shadow-sm">
-                <div className="px-5 py-4 border-b border-gray-100">
-                  <h2 className="text-lg font-bold text-gray-900">Categorías</h2>
-                </div>
-
-                <ul className="p-3">
                   {categories.map((category) => {
                     const count = posts.filter((p) => p.category === category).length
                     return (
-                      <li key={category}>
-                        <Link
-                          href={`/blog/categoria/${category}`}
-                          className="flex items-center justify-between rounded-xl px-3 py-3 text-gray-700 hover:bg-blue-50 hover:text-blue-700 transition-colors"
-                        >
-                          <span className="font-medium">
-                            {categoryLabels[category] || category}
-                          </span>
-                          <span className="text-xs rounded-full bg-gray-100 px-2.5 py-1">
-                            {count}
-                          </span>
-                        </Link>
-                      </li>
+                      <Link
+                        key={category}
+                        href={`/blog/categoria/${category}`}
+                        className="inline-flex items-center gap-1.5 rounded-xl px-4 py-2 text-sm font-medium text-gray-500 hover:text-gray-900 hover:bg-white/60 transition-all whitespace-nowrap"
+                      >
+                        {categoryLabels[category] || category}
+                        <span className="inline-flex items-center justify-center rounded-full bg-gray-200/70 px-1.5 py-0.5 text-[10px] font-bold text-gray-500">
+                          {count}
+                        </span>
+                      </Link>
                     )
                   })}
-                </ul>
+                </div>
               </div>
+            </div>
+            <div className="w-full sm:w-auto">
+              <BlogSearch />
+            </div>
+          </div>
 
-              <div className="rounded-2xl bg-gray-50 border border-gray-200 p-5">
-                <h2 className="text-lg font-bold text-gray-900 mb-3">
-                  ¿Buscas apartamentos amoblados en Cali?
-                </h2>
-                <p className="text-sm text-gray-700 mb-4">
-                  Revisa nuestras opciones por zonas, estadía y tipo de viaje.
-                </p>
-                <Link
-                  href="/apartamentos-amoblados-en-cali"
-                  className="inline-flex items-center text-blue-700 font-semibold hover:text-blue-800"
+          {/* Featured article */}
+          {sortedPosts.length > 0 && (
+            <article className="mb-16 group">
+              <Link href={`/blog/${sortedPosts[0].slug}`} className="block">
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-0 rounded-2xl overflow-hidden bg-white shadow-lg hover:shadow-2xl transition-all duration-500 border border-gray-100">
+                  <div className="relative h-72 lg:h-[420px] overflow-hidden">
+                    <Image
+                      src={sortedPosts[0].cover}
+                      alt={sortedPosts[0].coverAlt || sortedPosts[0].title}
+                      fill
+                      className="object-cover transition-transform duration-700 group-hover:scale-105"
+                      sizes="(max-width: 1024px) 100vw, 50vw"
+                      priority
+                    />
+                    <div className="absolute top-4 left-4">
+                      <span className="inline-flex items-center rounded-lg bg-blue-600 px-3 py-1.5 text-xs font-bold text-white shadow-lg tracking-wide uppercase">
+                        Destacado
+                      </span>
+                    </div>
+                  </div>
+                  <div className="flex flex-col justify-center p-8 lg:p-12">
+                    <div className="flex items-center gap-3 text-sm text-gray-500 mb-4">
+                      <span className="inline-flex rounded-lg bg-blue-50 px-3 py-1 font-bold text-blue-700 text-xs uppercase tracking-wider">
+                        {categoryLabels[sortedPosts[0].category] || sortedPosts[0].category}
+                      </span>
+                      <span className="flex items-center gap-1.5 text-gray-400">
+                        {new Date(sortedPosts[0].date).toLocaleDateString('es-CO', {
+                          year: 'numeric',
+                          month: 'long',
+                          day: 'numeric',
+                        })}
+                      </span>
+                    </div>
+                    <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-gray-900 leading-tight mb-4 group-hover:text-blue-600 transition-colors">
+                      {sortedPosts[0].title}
+                    </h2>
+                    <p className="text-base sm:text-lg text-gray-600 leading-relaxed mb-6 line-clamp-3">
+                      {sortedPosts[0].excerpt}
+                    </p>
+                    <div className="flex items-center gap-3">
+                      <span className="inline-flex items-center text-blue-600 font-bold text-sm group-hover:gap-2 transition-all">
+                        Leer artículo
+                        <svg className="w-5 h-5 ml-1 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                        </svg>
+                      </span>
+                    </div>
+                    {sortedPosts[0].tags?.length ? (
+                      <div className="mt-5 flex flex-wrap gap-2">
+                        {sortedPosts[0].tags.slice(0, 4).map((tag) => (
+                          <span key={tag} className="rounded-lg bg-gray-50 px-3 py-1 text-xs text-gray-500 font-medium border border-gray-100">
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+                    ) : null}
+                  </div>
+                </div>
+              </Link>
+            </article>
+          )}
+
+          {/* Article grid */}
+          <div>
+            <div className="flex items-center justify-between mb-8">
+              <h2 className="text-2xl font-extrabold text-gray-900">
+                Más artículos
+              </h2>
+              <Link
+                href="/"
+                className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-blue-700 transition-colors shadow-md hover:shadow-lg"
+              >
+                Ver propiedades
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+              </Link>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              {sortedPosts.slice(1).map((post) => (
+                <article
+                  key={post.slug}
+                  className="group flex flex-col sm:flex-row gap-4 sm:gap-5"
                 >
-                  Ver opciones →
-                </Link>
-              </div>
-            </aside>
+                  <Link href={`/blog/${post.slug}`} className="block relative w-full h-48 sm:w-48 sm:h-48 flex-shrink-0 rounded-2xl overflow-hidden">
+                    <Image
+                      src={post.cover}
+                      alt={post.coverAlt || post.title}
+                      fill
+                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+                      sizes="(max-width: 640px) 100vw, 192px"
+                    />
+                  </Link>
+
+                  <div className="flex flex-col min-w-0">
+                    <div className="flex items-center gap-2 text-xs text-gray-400 mb-2">
+                      <span className="text-blue-600 font-semibold uppercase tracking-wide">
+                        {categoryLabels[post.category] || post.category}
+                      </span>
+                      <span className="text-gray-300">|</span>
+                      <span>
+                        {new Date(post.date).toLocaleDateString('es-CO', {
+                          year: 'numeric',
+                          month: 'short',
+                          day: 'numeric',
+                        })}
+                      </span>
+                    </div>
+
+                    <h3 className="text-lg font-bold text-gray-900 leading-snug mb-2 group-hover:text-blue-600 transition-colors line-clamp-2">
+                      <Link href={`/blog/${post.slug}`}>
+                        {post.title}
+                      </Link>
+                    </h3>
+
+                    <p className="text-gray-500 text-sm leading-relaxed line-clamp-2 mb-4">
+                      {post.excerpt}
+                    </p>
+
+                    <Link
+                      href={`/blog/${post.slug}`}
+                      className="inline-flex items-center gap-1.5 self-start bg-blue-600 text-white px-4 py-2 rounded-lg text-xs font-bold shadow-sm hover:bg-blue-700 transition-colors sm:bg-blue-50 sm:text-blue-700 sm:border sm:border-blue-200 sm:shadow-none sm:hover:bg-blue-100"
+                    >
+                      Leer más
+                      <svg className="w-3.5 h-3.5 group-hover:translate-x-0.5 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                      </svg>
+                    </Link>
+                  </div>
+                </article>
+              ))}
+            </div>
           </div>
         </section>
       </main>

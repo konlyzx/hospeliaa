@@ -64,11 +64,11 @@ export default function PropertyListItem({ property, isFavorite, onToggleFavorit
           />
         </Link>
         <div className="absolute top-3 left-3 flex gap-2">
-           <span className={`px-3 py-1 rounded-full text-xs font-bold shadow-sm ${
-             isSale ? 'bg-green-500 text-white' : isRent ? 'bg-blue-500 text-white' : 'bg-gray-800 text-white'
-           }`}>
-             {tipo}
-           </span>
+          <span className={`px-3 py-1 rounded-full text-xs font-bold shadow-sm ${
+            isSale ? 'bg-green-500 text-white' : 'bg-blue-500 text-white'
+          }`}>
+            {isSale ? <span>Venta</span> : <span>Renta</span>}
+          </span>
         </div>
         <div className="absolute top-3 right-3 flex gap-2">
             {onToggleFavorite && (
