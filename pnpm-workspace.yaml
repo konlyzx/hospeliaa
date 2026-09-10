@@ -1,10 +1,10 @@
 allowBuilds:
   '@tailwindcss/oxide': true
   core-js: true
-  gifsicle: true
-  jpegtran-bin: true
-  optipng-bin: true
-  pngquant-bin: true
+  gifsicle: set this to true or false
+  jpegtran-bin: set this to true or false
+  optipng-bin: set this to true or false
+  pngquant-bin: set this to true or false
   sharp: true
   unrs-resolver: true
 
