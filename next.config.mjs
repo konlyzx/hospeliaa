@@ -66,15 +66,8 @@ const nextConfig = {
   // Headers para optimización de cache y Content Security Policy
   async headers() {
     return [
-      {
-        source: '/api/:path*',
-        headers: [
-          {
-            key: 'Cache-Control',
-            value: 'public, s-maxage=60, stale-while-revalidate=300'
-          }
-        ]
-      },
+      // NOTA: no cachear /api/* aquí — los POST de formularios (ej. /api/wasi/client)
+      // se perderían con respuestas cacheadas. El cache de GETs lo maneja middleware.ts.
       {
         source: '/_next/static/:path*',
         headers: [

@@ -395,17 +395,8 @@ export default function Home() {
             transition={{ duration: 0.8 }}
             className="flex flex-col items-center w-full"
           >
-            <div className="inline-flex items-center gap-2 px-6 py-2 rounded-full bg-white/10 border border-white/20 text-white text-sm font-semibold mb-8 backdrop-blur-md shadow-lg">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
-              </span>
-              #1 en Alojamientos Corporativos en Cali
-            </div>
-
-            <h1 className="text-4xl sm:text-6xl lg:text-7xl font-bold text-white leading-tight mb-8 tracking-tight drop-shadow-lg">
-              Apartamentos amoblados en Cali <br className="hidden md:block" />
-              <span className="text-blue-400">con verificación y reservas seguras</span>
+            <h1 className="text-4xl sm:text-6xl lg:text-7xl font-bold text-white leading-tight mb-8 tracking-tight drop-shadow-lg text-balance">
+              Apartamentos amoblados en Cali <span className="text-blue-400">con verificación y reservas seguras</span>
             </h1>
 
             <p className="text-lg sm:text-xl text-blue-50 mb-12 max-w-2xl leading-relaxed drop-shadow-md">

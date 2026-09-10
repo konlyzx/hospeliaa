@@ -34,8 +34,11 @@ export default function HazteAnfitrion() {
     setError(null);
 
     try {
+      // FormData del formulario para envío a FormSubmit (correo)
+      const form = e.target as HTMLFormElement;
+      const formDataToSend = new FormData(form);
 
-      // Preparar datos para Wasi CRM con identificador de fuente
+      // Datos para Wasi CRM con identificador de fuente
       const wasiData = {
         nombres: formData.nombres,
         email: formData.email,
@@ -45,33 +48,61 @@ export default function HazteAnfitrion() {
         source: 'hazte-anfitrion' // Identificador para crear etiqueta de Anfitrión
       };
 
-      // Enviar a Wasi CRM
-      const wasiResponse = await fetch('/api/wasi/client', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(wasiData)
-      });
+      // Enviar a ambos servicios en paralelo (igual que PopupReserva):
+      // FormSubmit -> correo, /api/wasi/client -> CRM
+      const [formSubmitResponse, wasiResponse] = await Promise.allSettled([
+        fetch('https://formsubmit.co/hospelia007@gmail.com', {
+          method: 'POST',
+          body: formDataToSend
+        }),
+        fetch('/api/wasi/client', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify(wasiData)
+        })
+      ]);
 
-      if (wasiResponse.ok) {
-        const wasiResult = await wasiResponse.json();
+      let emailOk = false;
+      let crmOk = false;
+      const errors: string[] = [];
+
+      if (formSubmitResponse.status === 'fulfilled' && formSubmitResponse.value.ok) {
+        emailOk = true;
+      } else {
+        errors.push('correo');
+      }
+
+      if (wasiResponse.status === 'fulfilled' && wasiResponse.value.ok) {
+        try {
+          const wasiResult = await wasiResponse.value.json();
+          crmOk = !!wasiResult.success;
+          if (!crmOk) errors.push('CRM');
+        } catch {
+          // Respuesta OK pero no JSON: el registro probablemente se creó
+          crmOk = true;
+        }
+      } else {
+        errors.push('CRM');
+      }
+
+      if (emailOk || crmOk) {
         setSubmitted(true);
-        
+
         // Cerrar el mensaje después de 5 segundos
         setTimeout(() => {
           setSubmitted(false);
-    setFormData({
-        nombres: "",
-        email: "",
-        telefono: "",
-        ubicacion: "",
-        tipoAlojamiento: "Apartamento",
-    });
+          setFormData({
+            nombres: "",
+            email: "",
+            telefono: "",
+            ubicacion: "",
+            tipoAlojamiento: "Apartamento",
+          });
         }, 5000);
       } else {
-        const errorResult = await wasiResponse.json();
-        throw new Error(errorResult.details || 'Error al registrar en Wasi CRM');
+        throw new Error(`No se pudo enviar el formulario (${errors.join(' y ')}). Por favor intenta de nuevo.`);
       }
 
     } catch (err) {
@@ -172,6 +203,10 @@ export default function HazteAnfitrion() {
             </div>
           ) : (
           <form onSubmit={handleSubmit} className="bg-white p-8 rounded-lg shadow-md space-y-6">
+            {/* Configuración FormSubmit (envío al correo) */}
+            <input type="hidden" name="_captcha" value="false" />
+            <input type="hidden" name="_subject" value="Nuevo registro de Anfitrión - Hospelia" />
+            <input type="hidden" name="_template" value="table" />
             <div>
               <label htmlFor="nombres" className="block text-sm font-medium text-gray-700 mb-1">
                 NOMBRES *

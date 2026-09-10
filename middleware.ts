@@ -17,8 +17,13 @@ export function middleware(request: NextRequest) {
     );
   }
   
-  // Cache para API routes de propiedades
-  if (pathname.startsWith('/api/properties') || 
+  // Los POST de formularios nunca deben cachearse (si no, los leads se pierden)
+  if (pathname === '/api/wasi/client') {
+    response.headers.set(
+      'Cache-Control',
+      'no-store'
+    );
+  } else if (pathname.startsWith('/api/properties') || 
       pathname.startsWith('/api/wasi/')) {
     response.headers.set(
       'Cache-Control',

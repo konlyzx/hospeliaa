@@ -1,9 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { wasiService } from '@/services/wasi';
 
-// Configuración para exportación estática
-export const dynamic = 'force-static';
-export const revalidate = false;
+// La ruta recibe POST con body y usa env vars en runtime: debe ser dinámica.
+// (force-static rompía el envío del formulario: el POST nunca se procesaba)
+export const dynamic = 'force-dynamic';
+export const runtime = 'nodejs';
+export const revalidate = 0;
 
 export async function POST(request: NextRequest) {
   try {
@@ -24,7 +26,10 @@ export async function POST(request: NextRequest) {
           details: 'Se requieren: nombre y email como mínimo',
           received: Object.keys(formData)
         },
-        { status: 400 }
+        {
+          status: 400,
+          headers: { 'Cache-Control': 'no-store' }
+        }
       );
     }
 
@@ -101,6 +106,8 @@ export async function POST(request: NextRequest) {
         label_found: labelId !== null,
         label_assignment_success: labelAssigned
       }
+    }, {
+      headers: { 'Cache-Control': 'no-store' }
     });
 
   } catch (error) {
@@ -133,7 +140,10 @@ export async function POST(request: NextRequest) {
           stack: error instanceof Error ? error.stack : undefined 
         })
       },
-      { status: errorStatus }
+      {
+        status: errorStatus,
+        headers: { 'Cache-Control': 'no-store' }
+      }
     );
   }
 }
