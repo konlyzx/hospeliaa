@@ -69,4 +69,4 @@ pids
 .eslintcache
 
 # Fixes
-.fix/*
+/fix/
