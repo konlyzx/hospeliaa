@@ -1,6 +1,6 @@
 import Script from "next/script";
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import { LocaleProvider } from "@/contexts/LocaleContext";
 import { LanguageProvider } from '@/contexts/LanguageContext';
@@ -10,16 +10,16 @@ import AppInitializer from "@/components/AppInitializer";
 import DeferredWidgets from "./components/DeferredWidgets";
 import BreadcrumbJsonLd from "./components/BreadcrumbJsonLd";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-  display: "swap",
+const geistSans = localFont({
+  src: './fonts/geist-latin.woff2',
+  variable: '--font-geist-sans',
+  display: 'swap',
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-  display: "swap",
+const geistMono = localFont({
+  src: './fonts/geist-mono-latin.woff2',
+  variable: '--font-geist-mono',
+  display: 'swap',
 });
 
 export const viewport: Viewport = {
