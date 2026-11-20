@@ -12,14 +12,17 @@ import { useRecommendations } from '@/contexts/RecommendationContext';
 import PropertyCard from "@/components/PropertyCard";
 import PropertyListItem from "@/components/PropertyListItem";
 import { toDestProperty } from "@/utils/propertyUtils";
-import TravelGuides from "./components/TravelGuides";
-import MockPropertyGrid from "./components/MockPropertyGrid";
-import TrustedBy from "./components/TrustedBy";
+
+
+
 import HeroCarousel from "./components/HeroCarousel";
-import StickyCTA from "./components/StickyCTA";
+
 
 // Lazy loading para componentes no críticos
 const BlogSection = lazy(() => import("./components/BlogSection"));
+const TravelGuides = lazy(() => import("./components/TravelGuides"));
+const TrustedBy = lazy(() => import("./components/TrustedBy"));
+const StickyCTA = lazy(() => import("./components/StickyCTA"));
 const Testimonials = lazy(() => import("./components/Testimonials"));
 const FAQ = lazy(() => import("./components/FAQ"));
 const Chatbot = lazy(() => import("./components/Chatbot"));
@@ -764,8 +767,7 @@ export default function Home() {
               </div>
             </div>
 
-            {/* Mock/Fallback Content */}
-            <MockPropertyGrid />
+            <a href="https://api.whatsapp.com/send?phone=573017546634" target="_blank" rel="noopener noreferrer" className="mt-4 inline-block rounded-lg bg-blue-600 px-5 py-3 text-white">Pídenos ayuda para encontrar alojamiento</a>
           </div>
         )}
       </div>
@@ -773,7 +775,7 @@ export default function Home() {
       {showDeferredSections && (
         <>
           {/* Guías de Viaje Educativas */}
-          <TravelGuides />
+          <Suspense fallback={<LazyComponentLoader />}><TravelGuides /></Suspense>
 
           {/* Trusted By Section */}
           <Suspense fallback={<LazyComponentLoader />}>
@@ -883,7 +885,7 @@ export default function Home() {
             <Chatbot />
           </Suspense>
 
-          <StickyCTA />
+          <Suspense fallback={null}><StickyCTA /></Suspense>
         </>
       )}
     </div>
