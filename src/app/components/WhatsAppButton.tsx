@@ -67,10 +67,9 @@ const WhatsAppButton = () => {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center p-3 bg-gray-50 hover:bg-gray-100 rounded-lg border border-gray-200 transition-colors duration-200 group"
-                onClick={(e) => {
-                  e.preventDefault();
+                onClick={() => {
                   setIsModalOpen(false);
-                  return trackWhatsAppConversion(whatsappLink);
+                  trackWhatsAppConversion(whatsappLink);
                 }}
               >
                 <div className="w-1.5 h-10 bg-green-500 rounded-full mr-3"></div>

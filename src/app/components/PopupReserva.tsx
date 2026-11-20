@@ -3,7 +3,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FaSpinner } from 'react-icons/fa';
-import { trackReservationConversion, trackWhatsAppClick } from '@/utils/googleAds';
+import { trackReservationConversion, trackWhatsAppClick, trackFunnelEvent } from '@/utils/googleAds';
 import { useSearchParams, useRouter } from 'next/navigation';
 
 
@@ -319,6 +319,7 @@ export default function PopupReserva({ isOpen, onClose, popupId }: PopupReservaP
     e.preventDefault();
     setLoading(true);
     setError(null);
+    trackFunnelEvent('reservation_started');
 
     try {
       // Crear FormData para envío a FormSubmit
@@ -381,6 +382,7 @@ export default function PopupReserva({ isOpen, onClose, popupId }: PopupReservaP
 
       if (formSubmitSuccess || wasiSuccess) {
         setSubmitted(true);
+        trackFunnelEvent('reservation_submitted', { email_sent: formSubmitSuccess, crm_saved: wasiSuccess });
         
         // Trackear conversión con datos UTM y ID único
         const conversionData = {
@@ -483,6 +485,7 @@ Soy ${formData.nombre} y estoy interesado/a en alquilar un apartamento amoblado 
       }
       
     } catch (err) {
+      trackFunnelEvent('reservation_failed');
       setError('Error al enviar el formulario. Por favor, inténtalo de nuevo.');
     } finally {
       setLoading(false);

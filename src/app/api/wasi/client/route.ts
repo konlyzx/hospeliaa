@@ -97,15 +97,7 @@ export async function POST(request: NextRequest) {
       wasi_status: wasiResponse.status,
       client_type: isFromHostForm ? 'Anfitrión' : 'Cliente',
       label_assigned: labelAssigned,
-      label_id: labelId,
-      debug: {
-        processed_data: wasiClientData,
-        wasi_response: wasiResponse,
-        origin: originName,
-        is_host: isFromHostForm,
-        label_found: labelId !== null,
-        label_assignment_success: labelAssigned
-      }
+      label_id: labelId
     }, {
       headers: { 'Cache-Control': 'no-store' }
     });

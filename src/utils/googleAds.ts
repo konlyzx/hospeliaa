@@ -66,3 +66,8 @@ const generateTransactionId = (): string => {
 export const isGoogleAdsLoaded = (): boolean => {
   return typeof window !== 'undefined' && typeof window.gtag === 'function';
 }; 
+export const trackFunnelEvent = (event: 'search_results' | 'reservation_started' | 'reservation_failed' | 'reservation_submitted', details: Record<string, string | number | boolean> = {}): void => {
+  if (typeof window !== 'undefined' && typeof window.gtag === 'function') {
+    window.gtag('event', event, details);
+  }
+};
