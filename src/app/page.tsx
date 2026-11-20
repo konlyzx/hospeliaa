@@ -223,8 +223,8 @@ export default function Home() {
       return () => (window as any).cancelIdleCallback?.(idleId);
     }
 
-    const timeoutId = window.setTimeout(schedule, 1500);
-    return () => window.clearTimeout(timeoutId);
+    const timeoutId = setTimeout(schedule, 1500);
+    return () => clearTimeout(timeoutId);
   }, []);
 
   // Funciones auxiliares definidas antes de los hooks memoizados

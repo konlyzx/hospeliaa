@@ -455,7 +455,7 @@ Soy ${formData.nombre} y estoy interesado/a en alquilar un apartamento amoblado 
           utm_params: utmParams,
           user_data: { nombre: formData.nombre, telefono: formData.telefono_completo }
         };
-        trackWhatsAppClick(whatsappData);
+        trackWhatsAppClick();
         if (typeof window !== 'undefined' && window.gtag) {
           window.gtag('event', 'whatsapp_click', { event_category: 'engagement', event_label: 'post_conversion_whatsapp', conversion_id: conversionId, popup_id: popupId, ...utmParams });
         }

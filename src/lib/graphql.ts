@@ -16,7 +16,7 @@ export async function request<T = any, V extends Variables = Variables>(
   try {
     // Usa el operador de propagación para pasar 'variables' solo si está definido.
     // Esto ayuda a TypeScript a hacer coincidir la firma correcta de la función 'request'.
-    return await graphqlClient.request<T, V>(query, ...(variables ? [variables] : []));
+    return await graphqlClient.request<T>(query, variables);
   } catch (error) {
     console.error("Error en la petición GraphQL:", error);
     // Podrías lanzar un error más específico o devolver un valor por defecto

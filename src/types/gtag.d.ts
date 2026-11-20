@@ -1,5 +1,6 @@
 declare global {
   interface Window {
+    gtag_report_conversion: (url?: string) => boolean;
     gtag: (
       command: 'config' | 'event' | 'js' | 'set',
       targetId: string | Date,

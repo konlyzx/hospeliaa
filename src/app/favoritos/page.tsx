@@ -9,6 +9,7 @@ import type { WasiProperty } from '@/services/wasi';
 
 interface ApiResponse {
   success: boolean;
+  error?: string;
   data: {
     total: number;
     status: string;

@@ -1,14 +1,3 @@
-declare global {
-  interface Window {
-    gtag: (
-      command: string,
-      targetId: string,
-      config?: Record<string, any>
-    ) => void;
-    gtag_report_conversion: (url?: string) => boolean;
-  }
-}
-
 export const trackConversion = (
   conversionLabel: string,
   value: number = 1.0,

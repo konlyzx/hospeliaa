@@ -7,15 +7,15 @@
     "dev-turbo": "next dev --turbopack",
     "build": "next build",
     "build:analyze": "cross-env ANALYZE=true next build",
-    "build:production": "next build && next export",
+    "build:production": "next build",
     "start": "next start",
     "start:production": "cross-env NODE_ENV=production next start",
-    "lint": "next lint",
-    "lint:fix": "next lint --fix",
+    "lint": "eslint src middleware.ts",
+    "lint:fix": "eslint src middleware.ts --fix",
     "type-check": "tsc --noEmit",
     "analyze": "cross-env ANALYZE=true next build",
     "clean": "rm -rf .next out",
-    "precommit": "npm run lint && npm run type-check"
+    "precommit": "pnpm lint && pnpm type-check"
   },
   "dependencies": {
     "@emotion/react": "^11.14.0",

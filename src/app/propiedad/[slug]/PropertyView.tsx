@@ -137,7 +137,7 @@ export default function PropertyView({ property }: PropertyViewProps) {
       '@type': 'RealEstateListing',
       name: property.title,
       url: `https://hospelia.co/propiedad/${buildSlug(property.title, property.id_property)}`,
-      description: cleanDescription(property.observations || property.description || ''),
+      description: cleanDescription(property.observations || ''),
       image: allImages.map(img => img.url),
       address: {
         '@type': 'PostalAddress',

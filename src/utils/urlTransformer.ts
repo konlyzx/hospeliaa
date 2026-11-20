@@ -30,7 +30,7 @@ export const transformObjectUrls = <T extends Record<string, any>>(obj: T): T =>
     } else if (typeof value === 'object' && value !== null && !Array.isArray(value)) {
       transformed[key] = transformObjectUrls(value) as T[typeof key];
     } else if (Array.isArray(value)) {
-      transformed[key] = value.map(item => 
+      transformed[key] = value.map((item: unknown) => 
         typeof item === 'string' && (item.includes('http://') || item.includes('https://'))
           ? transformDomainUrl(item)
           : typeof item === 'object' && item !== null
