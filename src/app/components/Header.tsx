@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import PopupReserva from './PopupReserva';
 import { trackReservationButtonClick } from '@/utils/googleAds';
 import { usePathname } from 'next/navigation';
-import { FaTimes, FaWhatsapp, FaTh, FaHome, FaInfoCircle, FaPhone, FaStar } from 'react-icons/fa';
+import { FaTh } from 'react-icons/fa';
 import { useLanguage } from '@/contexts/LanguageContext';
 
 // Componente de contador de favoritos
@@ -173,6 +173,8 @@ export default function Header() {
                 <button 
                   className={`md:hidden flex items-center gap-2 px-4 py-2 rounded-full border border-gray-200/50 backdrop-blur-md bg-white/10 hover:bg-white/20 transition-all duration-300 ${textColorClass}`}
                   onClick={() => setIsSidebarOpen(true)}
+                  aria-label="Abrir menú"
+                  aria-expanded={isSidebarOpen}
                 >
                   <FaTh size={16} />
                   <span className="text-sm font-semibold">Menú</span>
@@ -183,104 +185,68 @@ export default function Header() {
         </div>
       </header>
 
-      {/* Mobile Fixed Contact Bar - REMOVED to avoid duplication */}
-      {/* 
-      <div className="fixed bottom-0 left-0 w-full z-[55] md:hidden bg-white border-t border-gray-200 shadow-[0_-4px_20px_rgba(0,0,0,0.1)] pb-4">
-        <div className="grid grid-cols-2 divide-x divide-gray-100">
-          <a 
-            href="tel:+573017546634"
-            className="flex items-center justify-center gap-2 py-4 active:bg-gray-50 transition-colors"
-          >
-            <FaPhone className="text-blue-600" />
-            <span className="font-bold text-gray-800 text-sm">Llama ahora</span>
-          </a>
-          <a 
-            href="https://wa.me/573017546634"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center justify-center gap-2 py-4 active:bg-gray-50 transition-colors"
-          >
-            <FaWhatsapp className="text-green-500 text-lg" />
-            <span className="font-bold text-gray-800 text-sm">WhatsApp</span>
-          </a>
-        </div>
-      </div>
-      */}
-
-      {/* Mobile Full Screen Menu */}
+      {/* Mobile full screen menu */}
       <AnimatePresence>
         {isSidebarOpen && (
           <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Menú de navegación"
             initial={{ opacity: 0, x: '100%' }}
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: '100%' }}
-            transition={{ type: "spring", damping: 30, stiffness: 300 }}
-            className="fixed inset-0 z-[2000] md:hidden bg-white flex flex-col"
+            transition={{ duration: 0.25, ease: 'easeOut' }}
+            className="fixed inset-0 z-[2000] flex flex-col bg-[#e6ecdc] text-[#10342e] md:hidden"
           >
-            {/* Header */}
-            <div className="flex items-center justify-between px-6 py-4 border-b border-gray-100">
-               <Link href="/" onClick={() => setIsSidebarOpen(false)} className="relative h-8 w-28">
-                  <img
-                    src="/img/logo-hospelia.webp"
-                    alt="Hospelia"
-                    width={112}
-                    height={32}
-                    className="w-full h-full object-contain object-left"
-                    loading="eager"
-                    decoding="async"
-                  />
-               </Link>
-               <button 
-                 onClick={() => setIsSidebarOpen(false)}
-                 className="p-2 -mr-2 text-gray-500 hover:bg-gray-50 rounded-full transition-colors"
-               >
-                 <FaTimes size={24} />
-               </button>
+            <div className="flex h-20 shrink-0 items-center justify-between px-6">
+              <Link href="/" onClick={() => setIsSidebarOpen(false)} aria-label="Hospelia, ir al inicio">
+                <img
+                  src="/img/logo-hospelia.webp"
+                  alt="Hospelia"
+                  width={128}
+                  height={40}
+                  className="h-10 w-32 object-contain object-left"
+                />
+              </Link>
+              <button
+                type="button"
+                onClick={() => setIsSidebarOpen(false)}
+                aria-label="Cerrar menú"
+                className="flex h-11 w-11 items-center justify-center text-3xl font-light leading-none"
+              >
+                <span aria-hidden="true">×</span>
+              </button>
             </div>
 
-            {/* Scrollable Content */}
-            <div className="flex-1 overflow-y-auto p-6">
-               <div className="space-y-8">
-                  {/* Navigation Links */}
-                  <nav className="flex flex-col space-y-6">
-                     <Link href="/" onClick={() => setIsSidebarOpen(false)} className="flex items-center space-x-4 text-gray-900 font-bold text-xl group">
-                        <span className="w-10 h-10 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center group-hover:bg-blue-100 transition-colors"><FaHome size={20} /></span>
-                        <span>Inicio</span>
-                     </Link>
-                     <Link href="/blog" onClick={() => setIsSidebarOpen(false)} className="flex items-center space-x-4 text-gray-900 font-bold text-xl group">
-                        <span className="w-10 h-10 rounded-full bg-purple-50 text-purple-600 flex items-center justify-center group-hover:bg-purple-100 transition-colors"><FaInfoCircle size={20} /></span>
-                        <span>{t('nav.blog')}</span>
-                     </Link>
-                     <Link href="/hazte-anfitrion" onClick={() => setIsSidebarOpen(false)} className="flex items-center space-x-4 text-gray-900 font-bold text-xl group">
-                        <span className="w-10 h-10 rounded-full bg-green-50 text-green-600 flex items-center justify-center group-hover:bg-green-100 transition-colors"><FaHome size={20} /></span>
-                        <span>{t('nav.host')}</span>
-                     </Link>
-                     <Link href="/favoritos" onClick={() => setIsSidebarOpen(false)} className="flex items-center space-x-4 text-gray-900 font-bold text-xl group">
-                        <span className="w-10 h-10 rounded-full bg-red-50 text-red-600 flex items-center justify-center group-hover:bg-red-100 transition-colors"><FaStar size={20} /></span>
-                        <span>{t('nav.favorites')}</span>
-                     </Link>
-                  </nav>
-               </div>
-            </div>
+            <nav aria-label="Navegación móvil" className="min-h-0 flex-1 overflow-y-auto px-6 pt-1 pb-6">
+              {[
+                { href: '/', label: 'Inicio' },
+                { href: '/#propiedades', label: 'Alojamientos' },
+                { href: '/blog', label: t('nav.blog') },
+                { href: '/hazte-anfitrion', label: t('nav.host') },
+                { href: '/favoritos', label: t('nav.favorites') },
+                { href: '/sobre-nosotros', label: 'Sobre nosotros' },
+                { href: '/ayuda', label: 'Ayuda' },
+              ].map(({ href, label }) => (
+                <Link
+                  key={href}
+                  href={href}
+                  onClick={() => setIsSidebarOpen(false)}
+                  className="flex min-h-[62px] items-center border-b border-[#cad7c6] text-[22px] font-bold leading-tight tracking-[-0.02em]"
+                >
+                  {label}
+                </Link>
+              ))}
+            </nav>
 
-            {/* Footer Actions */}
-            <div className="p-6 border-t border-gray-100 bg-transparent-50/50 pb-8">
-               <div className="grid grid-cols-2 gap-4">
-                  <button 
-                    onClick={handleReservaClick}
-                    className="flex flex-col items-center justify-center p-4 bg-green-500 text-white rounded-2xl shadow-lg shadow-blue-200 active:scale-95 transition-all cursor-pointer"
-                  >
-                    <FaWhatsapp size={24} className="mb-2" />
-                    <span className="font-bold text-sm">{t('nav.bookNow')}</span>
-                  </button>
-                  <a 
-                    href="tel:+573017546634"
-                    className="flex flex-col items-center justify-center p-4 bg-white border border-gray-200 text-gray-900 rounded-2xl shadow-sm active:bg-gray-50 transition-all cursor-pointer"
-                  >
-                    <FaPhone size={24} className="mb-2 text-gray-900" />
-                    <span className="font-bold text-sm">Llamar</span>
-                  </a>
-               </div>
+            <div className="shrink-0 px-6 pb-[max(32px,env(safe-area-inset-bottom))] pt-4">
+              <button
+                type="button"
+                onClick={handleReservaClick}
+                className="flex min-h-[53px] w-full items-center justify-center rounded-full bg-blue-600 px-6 text-base font-bold text-white transition-colors hover:bg-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700"
+              >
+                {t('nav.bookNow')}
+              </button>
             </div>
           </motion.div>
         )}

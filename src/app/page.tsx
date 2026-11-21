@@ -639,7 +639,7 @@ export default function Home() {
       </div>
 
       {/* Properties Grid con mejor padding */}
-      <div data-results-section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+      <div id="propiedades" data-results-section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
         {/* Header con resultados */}
         <div className="mb-6">
           <h2 className="text-xl font-semibold text-gray-900 mb-1">
