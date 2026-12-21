@@ -1,6 +1,5 @@
 import React from 'react';
 import Link from 'next/link';
-import Header from '@/app/components/Header';
 import Footer from '@/app/components/Footer';
 import { Metadata } from 'next';
 
@@ -44,7 +43,6 @@ export default function MapaDelSitio() {
 
   return (
     <>
-      <Header />
       <main className="min-h-screen bg-gray-50 pt-32 pb-16">
         <div className="container mx-auto px-4">
           <h1 className="text-3xl font-bold text-gray-900 mb-8">Mapa del Sitio</h1>

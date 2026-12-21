@@ -1,7 +1,6 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
 import Script from 'next/script';
-import Header from '@/app/components/Header';
 import Footer from '@/app/components/Footer';
 import DestinationCover from '@/app/components/DestinationCover';
 
@@ -57,7 +56,6 @@ export default function DestinosPage() {
 
   return (
     <div className="bg-white min-h-screen">
-      <Header />
       
       {/* Schema.org ItemList */}
       <Script

@@ -1,243 +1,46 @@
-// app/sitemap.ts
-import { MetadataRoute } from 'next'
-import { posts, categories } from '@/content/blog/posts'
-import { wasiService } from '@/services/wasi'
+import type { MetadataRoute } from "next";
+import { posts, categories } from "@/content/blog/posts";
+import { wasiService, type WasiProperty } from "@/services/wasi";
+import { absoluteSiteUrl } from "@/lib/seo";
+import { INDEXABLE_STATIC_PATHS } from "@/lib/seo-routes";
+import { generateSlug } from "@/utils/textUtils";
 
-export const revalidate = 3600
+export const revalidate = 3600;
 
-const baseUrl = 'https://hospelia.co'
-
-const staticDate = new Date('2026-04-21')
-
-const categoryRoutes = categories.map((category) => ({
-  url: `${baseUrl}/blog/categoria/${category}`,
-  lastModified: staticDate,
-  changeFrequency: 'weekly' as const,
-  priority: 0.6,
-}))
-
-const moneyPages = [
-  '/apartamentos-por-dias-en-cali',
-  '/apartamentos-amoblados-economicos-cali',
-  '/apartamentos-en-el-sur-de-cali',
-  '/apartamentos-en-bochalema',
-  '/alquiler-temporal-en-cali',
-  '/alojamiento-amoblado-en-cali',
-  '/alquiler-apartamentos-turisticos-cali',
-  '/apartamentos-cerca-de-univalle',
-  '/airbnb-en-cali',
-  '/apartamentos-amoblados-cali-sur',
-  '/apartamentos-amoblados-cali-norte',
-]
+function lastModified(value?: string) {
+  const date = value ? new Date(value) : undefined;
+  return date && Number.isFinite(date.getTime()) ? date : undefined;
+}
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const latestBlogDate =
-    posts.length > 0
-      ? new Date(
-          Math.max(...posts.map((post) => new Date(post.date).getTime()))
-        )
-      : staticDate
+  const routes = new Map<string, MetadataRoute.Sitemap[number]>();
 
-  const staticRoutes: MetadataRoute.Sitemap = [
-    {
-      url: baseUrl,
-      lastModified: staticDate,
-      changeFrequency: 'daily',
-      priority: 1,
-    },
-    {
-      url: `${baseUrl}/alojamientos`,
-      lastModified: staticDate,
-      changeFrequency: 'daily',
-      priority: 0.95,
-    },
-    {
-      url: `${baseUrl}/propiedades`,
-      lastModified: staticDate,
-      changeFrequency: 'daily',
-      priority: 0.95,
-    },
-    {
-      url: `${baseUrl}/blog`,
-      lastModified: latestBlogDate,
-      changeFrequency: 'weekly',
-      priority: 0.85,
-    },
-    {
-      url: `${baseUrl}/destinos`,
-      lastModified: staticDate,
-      changeFrequency: 'weekly',
-      priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/sobre-nosotros`,
-      lastModified: staticDate,
-      changeFrequency: 'monthly',
-      priority: 0.6,
-    },
-    {
-      url: `${baseUrl}/hazte-anfitrion`,
-      lastModified: staticDate,
-      changeFrequency: 'monthly',
-      priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/ayuda`,
-      lastModified: staticDate,
-      changeFrequency: 'monthly',
-      priority: 0.5,
-    },
-    {
-      url: `${baseUrl}/centro-ayuda`,
-      lastModified: staticDate,
-      changeFrequency: 'monthly',
-      priority: 0.5,
-    },
-    {
-      url: `${baseUrl}/accesibilidad`,
-      lastModified: staticDate,
-      changeFrequency: 'yearly',
-      priority: 0.3,
-    },
-    {
-      url: `${baseUrl}/apartamentos-amoblados-en-cali`,
-      lastModified: staticDate,
-      changeFrequency: 'weekly' as const,
-      priority: 0.92,
-    },
-    ...moneyPages.map((path) => ({
-      url: `${baseUrl}${path}`,
-      lastModified: staticDate,
-      changeFrequency: 'weekly' as const,
-      priority: 0.85,
-    })),
-    {
-      url: `${baseUrl}/favoritos`,
-      lastModified: staticDate,
-      changeFrequency: 'monthly',
-      priority: 0.4,
-    },
-    {
-      url: `${baseUrl}/compania`,
-      lastModified: staticDate,
-      changeFrequency: 'monthly',
-      priority: 0.5,
-    },
-    {
-      url: `${baseUrl}/comunidad`,
-      lastModified: staticDate,
-      changeFrequency: 'monthly',
-      priority: 0.5,
-    },
-    {
-      url: `${baseUrl}/empleo`,
-      lastModified: staticDate,
-      changeFrequency: 'monthly',
-      priority: 0.4,
-    },
-    {
-      url: `${baseUrl}/prensa`,
-      lastModified: staticDate,
-      changeFrequency: 'monthly',
-      priority: 0.4,
-    },
-    {
-      url: `${baseUrl}/recursos-anfitriones`,
-      lastModified: staticDate,
-      changeFrequency: 'monthly',
-      priority: 0.6,
-    },
-    {
-      url: `${baseUrl}/terminos`,
-      lastModified: staticDate,
-      changeFrequency: 'yearly',
-      priority: 0.2,
-    },
-    {
-      url: `${baseUrl}/privacidad`,
-      lastModified: staticDate,
-      changeFrequency: 'yearly',
-      priority: 0.2,
-    },
-    {
-      url: `${baseUrl}/cookies`,
-      lastModified: staticDate,
-      changeFrequency: 'yearly',
-      priority: 0.2,
-    },
-    {
-      url: `${baseUrl}/mapa-del-sitio`,
-      lastModified: staticDate,
-      changeFrequency: 'monthly',
-      priority: 0.3,
-    },
-  ]
-
-  const blogRoutes: MetadataRoute.Sitemap = posts.map((post) => ({
-    url: `${baseUrl}/blog/${post.slug}`,
-    lastModified: new Date(post.date),
-    changeFrequency: 'monthly' as const,
-    priority: 0.7,
-  }))
-
-  let propertyRoutes: MetadataRoute.Sitemap = []
-
-  try {
-    const results = await Promise.all([
-      wasiService.searchProperties({
-        scope: 3,
-        id_availability: 1,
-        take: 100,
-        order: 'desc',
-        order_by: 'created_at',
-      } as any),
-      wasiService.searchProperties({
-        scope: 3,
-        id_availability: 1,
-        take: 100,
-        order: 'desc',
-        order_by: 'visits',
-      } as any),
-    ])
-
-    const seen = new Set<string>()
-
-    results.forEach((res) => {
-      const keys = Object.keys(res).filter((key) => !Number.isNaN(Number(key)))
-
-      keys.forEach((key) => {
-        const property: any = res[key]
-
-        const title = (property?.title || '')
-          .toLowerCase()
-          .normalize('NFD')
-          .replace(/\p{Diacritic}/gu, '')
-          .replace(/[^\w\s-]/g, '')
-          .replace(/\s+/g, '-')
-          .replace(/-+/g, '-')
-          .trim()
-
-        if (!property?.id_property || !title) return
-
-        const slug = `${title}-${property.id_property}`
-
-        if (!seen.has(slug)) {
-          seen.add(slug)
-
-          propertyRoutes.push({
-            url: `${baseUrl}/propiedad/${slug}`,
-            lastModified: property.updated_at
-              ? new Date(property.updated_at)
-              : staticDate,
-            changeFrequency: 'weekly',
-            priority: 0.8,
-          })
-        }
-      })
-    })
-  } catch (error) {
-    console.error('Error generating property sitemap:', error)
+  function add(path: string, date?: string) {
+    const url = absoluteSiteUrl(path);
+    if (!routes.has(url)) routes.set(url, { url, lastModified: lastModified(date) });
   }
 
-  return [...staticRoutes, ...categoryRoutes, ...blogRoutes, ...propertyRoutes]
+  INDEXABLE_STATIC_PATHS.forEach((path) => add(path));
+  categories.forEach((category) => add(`/blog/categoria/${encodeURIComponent(category)}`));
+  posts.forEach((post) => add(`/blog/${encodeURIComponent(post.slug)}`, post.date));
+
+  const results = await Promise.allSettled(
+    (["created_at", "visits"] as const).map((order_by) =>
+      wasiService.searchProperties({ scope: 3, id_availability: 1, take: 100, order: "desc", order_by })
+    )
+  );
+  const ids = new Set<number>();
+  for (const result of results) {
+    if (result.status !== "fulfilled") continue;
+    for (const [key, value] of Object.entries(result.value)) {
+      if (!/^\d+$/.test(key) || !value || typeof value !== "object") continue;
+      const property = value as WasiProperty;
+      const id = Number(property.id_property);
+      const slug = generateSlug(property.title || "");
+      if (!Number.isSafeInteger(id) || id < 1 || !slug || ids.has(id)) continue;
+      ids.add(id);
+      add(`/propiedad/${slug}-${id}`, property.updated_at);
+    }
+  }
+  return [...routes.values()];
 }

@@ -9,10 +9,13 @@ import { RecommendationProvider } from '@/contexts/RecommendationContext';
 import AppInitializer from "@/components/AppInitializer";
 import DeferredWidgets from "./components/DeferredWidgets";
 import BreadcrumbJsonLd from "./components/BreadcrumbJsonLd";
+import Header from "./components/Header";
+import { getOrganizationJsonLd, getWebSiteJsonLd, serializeJsonLd, siteMetadata } from "@/lib/seo";
 
-const geistSans = localFont({
-  src: './fonts/geist-latin.woff2',
-  variable: '--font-geist-sans',
+const satoshi = localFont({
+  src: './fonts/satoshi-variable.woff2',
+  variable: '--font-satoshi',
+  weight: '100 900',
   display: 'swap',
 });
 
@@ -32,63 +35,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: {
-    default: "Apartamentos Amoblados en Cali | Hospelia",
-    template: "%s | Hospelia",
-  },
-  description:
-    "Encuentra los mejores apartamentos amoblados en Cali, equipados y listos para habitar. Disfruta de la comodidad y el estilo en las zonas más exclusivas de la ciudad. ¡Reserva hoy mismo!",
-  keywords: [
-    "apartamentos amoblados en Cali",
-    "alojamientos en Cali",
-    "apartamentos por días",
-    "alquiler temporal",
-    "hospedaje corporativo",
-    "estancias cortas",
-    "reservas",
-    "Cali",
-  ],
-  metadataBase: new URL("https://hospelia.co"),
-  alternates: { canonical: "/" },
-  authors: [{ name: "Hospelia", url: "https://hospelia.co" }],
-  creator: "Hospelia",
-  publisher: "Hospelia",
-  openGraph: {
-    type: "website",
-    locale: "es_CO",
-    url: "/",
-    siteName: "Hospelia",
-    title: "Apartamentos Amoblados en Cali | Hospelia",
-    description:
-      "Encuentra los mejores apartamentos amoblados en Cali, equipados y listos para habitar. Disfruta de la comodidad y el estilo en las zonas más exclusivas de la ciudad.",
-    images: [
-      {
-        url: "/img/logo-hospelia.webp",
-        width: 1200,
-        height: 630,
-        alt: "Hospelia — Apartamentos amoblados en Cali",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Alquiler de Apartamentos Amoblados en Cali - Comodidad y Estilo",
-    description:
-      "Encuentra los mejores apartamentos amoblados en Cali, equipados y listos para habitar. Disfruta de la comodidad y el estilo en las zonas más exclusivas de la ciudad.",
-    images: ["/img/logo-hospelia.webp"],
-    site: "@hospelia",
-    creator: "@hospelia",
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
-  },
+  ...siteMetadata,
   icons: {
     icon: "/favicon.ico",
     shortcut: "/favicon.ico",
@@ -107,7 +54,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es" className={`${geistSans.variable} ${geistMono.variable}`} suppressHydrationWarning={true}>
+    <html lang="es" className={`${satoshi.variable} ${geistMono.variable}`} suppressHydrationWarning={true}>
       <head>
 
 
@@ -138,62 +85,15 @@ export default function RootLayout({
           `}
         </Script>
 
-        {/* JSON-LD: Organization */}
-        <Script
+        <script
           id="schema-org-organization"
           type="application/ld+json"
-          strategy="beforeInteractive"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              '@context': 'https://schema.org',
-              '@type': 'Organization',
-              '@id': 'https://hospelia.co/#organization',
-              name: 'Hospelia',
-              url: 'https://hospelia.co/',
-              logo: 'https://hospelia.co/img/logo-hospelia.webp',
-              sameAs: [
-                'https://www.facebook.com/hospelia',
-                'https://www.instagram.com/hospelia',
-                'https://www.linkedin.com/company/hospelia',
-                'https://x.com/hospelia',
-                'https://www.youtube.com/@hospelia'
-              ],
-              contactPoint: [{
-                '@type': 'ContactPoint',
-                contactType: 'customer service',
-                telephone: '+57 301 754 6634',
-                areaServed: 'CO',
-                availableLanguage: ['es']
-              }],
-              address: {
-                '@type': 'PostalAddress',
-                addressLocality: 'Cali',
-                addressRegion: 'Valle del Cauca',
-                addressCountry: 'CO'
-              }
-            }),
-          }}
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(getOrganizationJsonLd()) }}
         />
-        {/* JSON-LD: Website */}
-        <Script
+        <script
           id="schema-org-website"
           type="application/ld+json"
-          strategy="beforeInteractive"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              '@context': 'https://schema.org',
-              '@type': 'WebSite',
-              name: 'Hospelia',
-              url: 'https://hospelia.co/',
-              inLanguage: 'es-CO',
-              publisher: { '@id': 'https://hospelia.co/#organization' },
-              potentialAction: {
-                '@type': 'SearchAction',
-                target: 'https://hospelia.co/alojamientos?query={search_term_string}',
-                'query-input': 'required name=search_term_string'
-              }
-            }),
-          }}
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(getWebSiteJsonLd()) }}
         />
 
         <Script
@@ -234,14 +134,13 @@ j=d.createElement(s),dl=l!='dataLayer'?"&l="+l:'';j.async=true;j.src=
             <RecommendationProvider>
               <LocaleProvider>
                 <AppInitializer />
-                {children}
+                <Header />
+                <div id="main-content" tabIndex={-1}>{children}</div>
+                <DeferredWidgets />
               </LocaleProvider>
             </RecommendationProvider>
           </CurrencyProvider>
         </LanguageProvider>
-
-        {/* Deferred client-only widgets to improve INP/TBT */}
-        <DeferredWidgets />
 
         <BreadcrumbJsonLd />
 

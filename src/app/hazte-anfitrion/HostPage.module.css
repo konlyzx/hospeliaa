@@ -1,0 +1,35 @@
+.ctaText {
+  display: grid;
+  align-content: center;
+  flex: 1;
+  min-width: 0;
+  min-height: 56px;
+  padding: 10px 8px 10px clamp(12px, 1.35vw, 22px);
+  color: #102c52;
+}
+.ctaText strong { font-size: .79rem; font-weight: 750; }
+.ctaText span { color: #52657d; font-size: .875rem; }
+.cta {
+  display: inline-flex;
+  min-height: 43px;
+  flex-shrink: 0;
+  align-items: center;
+  padding: 0 15px;
+  margin-inline-end: 5px;
+  border-radius: 8px;
+  background: #2563eb;
+  color: white;
+  font-size: .9rem;
+  font-weight: 750;
+}
+.cta:hover { background: #1d4ed8; }
+@media (max-width: 700px) {
+  .ctaText { min-height: 48px; }
+  .ctaText strong { font-size: .74rem; }
+  .ctaText span { font-size: .77rem; }
+  .cta { min-height: 38px; padding-inline: 11px; margin-inline-end: 2px; }
+}
+
+.kindDropdown .kindPanel { width: 100%; }
+.kindDropdown :focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
+.kindDropdown button:disabled { opacity: .5; cursor: wait; }

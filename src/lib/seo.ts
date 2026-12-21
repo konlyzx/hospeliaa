@@ -3,7 +3,52 @@
  * Centralized JSON-LD generators and metadata utilities.
  */
 
-const BASE_URL = "https://hospelia.co";
+import type { Metadata } from "next";
+
+export const BASE_URL = "https://hospelia.co";
+export const SITE_NAME = "Hospelia";
+export const HOME_TITLE = "Apartamentos amoblados en Cali | Hospelia";
+export const HOME_DESCRIPTION =
+  "Encuentra apartamentos amoblados en Cali. Explora alojamientos verificados por zona y presupuesto y encuentra tu pr\u00f3xima estancia.";
+export const isIndexableEnvironment =
+  process.env.NODE_ENV === "production" && process.env.VERCEL_ENV !== "preview";
+
+export function absoluteSiteUrl(path: string) {
+  return new URL(path, BASE_URL).toString();
+}
+
+const socialImage = {
+  url: absoluteSiteUrl("/social-card"),
+  width: 1200,
+  height: 630,
+  alt: HOME_TITLE,
+};
+
+export const siteMetadata: Metadata = {
+  metadataBase: new URL(BASE_URL),
+  title: { default: HOME_TITLE, template: "%s | Hospelia" },
+  description: HOME_DESCRIPTION,
+  authors: [{ name: SITE_NAME, url: BASE_URL }],
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
+  openGraph: { type: "website", siteName: SITE_NAME, locale: "es_CO", title: HOME_TITLE, description: HOME_DESCRIPTION, images: [socialImage] },
+  twitter: { card: "summary_large_image", title: HOME_TITLE, description: HOME_DESCRIPTION, images: [socialImage], site: "@hospelia" },
+  robots: {
+    index: isIndexableEnvironment,
+    follow: isIndexableEnvironment,
+    googleBot: { index: isIndexableEnvironment, follow: isIndexableEnvironment, "max-image-preview": "large", "max-snippet": -1 },
+  },
+};
+
+export const homeMetadata: Metadata = {
+  alternates: { canonical: absoluteSiteUrl("/") },
+  openGraph: { ...siteMetadata.openGraph, url: absoluteSiteUrl("/") },
+};
+
+// Serialize user/CMS-facing strings without letting them close the script tag.
+export function serializeJsonLd(value: object) {
+  return JSON.stringify(value).replace(/</g, "\\u003c");
+}
 
 export function getOrganizationJsonLd() {
   return {
@@ -46,11 +91,7 @@ export function getWebSiteJsonLd() {
     url: BASE_URL,
     inLanguage: "es-CO",
     publisher: { "@id": `${BASE_URL}/#organization` },
-    potentialAction: {
-      "@type": "SearchAction",
-      target: `${BASE_URL}/alojamientos?query={search_term_string}`,
-      "query-input": "required name=search_term_string",
-    },
+
   };
 }
 

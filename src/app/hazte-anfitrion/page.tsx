@@ -1,25 +1,89 @@
 "use client";
 
-import React, { useState } from "react";
-import Header from "../components/Header";
+import React from "react";
+import { Check, ChevronDown } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import dropdownStyles from "../components/HomeListings.module.css";
 import Footer from "../components/Footer";
+import HeroFrame from "../components/HeroFrame";
+import HostReviews from "./HostReviews";
+import heroStyles from "../components/HomeHero.module.css";
+import styles from "./HostPage.module.css";
 import { FaUserFriends, FaShieldAlt, FaChartLine, FaDollarSign, FaSpinner } from 'react-icons/fa';
+
+
+const hostKinds = ["Apartamento","Casa","Habitación","Otro"] as const;
+type HostKind = (typeof hostKinds)[number];
+
+function HostKindDropdown({ value, disabled, onChange }: { value: HostKind; disabled: boolean; onChange: (value: HostKind) => void }) {
+  const [open, setOpen] = useState(false);
+  const root = useRef<HTMLDivElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const dismiss = (event: PointerEvent) => {
+      if (!root.current?.contains(event.target as Node)) setOpen(false);
+    };
+    document.addEventListener("pointerdown", dismiss);
+    return () => document.removeEventListener("pointerdown", dismiss);
+  }, [open]);
+
+  const close = () => {
+    setOpen(false);
+    trigger.current?.focus();
+  };
+
+  const expanded = open && !disabled;
+  return (
+    <div ref={root} className={`${dropdownStyles.sort} ${styles.kindDropdown}`}
+      onBlur={(event) => {
+        if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+      }}
+      onKeyDown={(event) => {
+        if (expanded && event.key === "Escape") {
+          event.preventDefault();
+          close();
+        }
+      }}>
+      <input type="hidden" name="tipoAlojamiento" value={value} />
+      <button id="tipoAlojamiento" ref={trigger} type="button" disabled={disabled}
+        aria-expanded={expanded} aria-labelledby="host-kind-label host-kind-value"
+        aria-controls={expanded ? "host-kind-options" : undefined}
+        className={dropdownStyles.sortTrigger} onClick={() => setOpen((previous) => !previous)}>
+        <span id="host-kind-value">{value}</span><ChevronDown size={17} aria-hidden />
+      </button>
+      {expanded && (
+        <div id="host-kind-options" className={`${dropdownStyles.sortPanel} ${styles.kindPanel}`} role="group" aria-labelledby="host-kind-label">
+          {hostKinds.map((kind) => (
+            <button key={kind} type="button" aria-pressed={kind === value} onClick={() => {
+              onChange(kind);
+              close();
+            }}>
+              {kind}{kind === value && <Check size={16} aria-hidden />}
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
 
 export default function HazteAnfitrion() {
   const [loading, setLoading] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  
+
   const [formData, setFormData] = useState({
     nombres: "",
     email: "",
     telefono: "",
     ubicacion: "",
-    tipoAlojamiento: "Apartamento",
+    tipoAlojamiento: "Apartamento" as HostKind,
   });
 
   const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
+    e: React.ChangeEvent<HTMLInputElement>
   ) => {
     const { name, value } = e.target;
     setFormData((prev) => ({
@@ -134,33 +198,29 @@ export default function HazteAnfitrion() {
 
   return (
     <div className="min-h-screen bg-white text-gray-800">
-      <Header />
-      
-      <section className="relative min-h-[80vh] flex items-center pt-24 pb-12 hero-gradient">
-        <div className="w-full max-w-7xl mx-auto px-6 md:px-12 grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
-          <div className="text-center md:text-left">
-            <h1 className="text-4xl md:text-5xl font-bold mb-6 leading-tight text-white">
-              Rentar tu alojamiento en Cali con Hospelia es fácil y seguro. Más clientes, más ganancias y sin complicaciones.
-            </h1>
-            <p className="text-lg md:text-xl mb-8 text-white/90">
-              ¡Tu aliado estratégico para que triunfes como anfitrión!
-            </p>
-            <button 
-              onClick={() => document.getElementById('contact-form')?.scrollIntoView({ behavior: 'smooth' })}
-              className="bg-white text-blue-600 font-semibold py-3 px-8 rounded-lg shadow-lg hover:bg-gray-100 transition duration-300 cursor-pointer"
-            >
-              ¡Registra tu Alojamiento Ahora!
-            </button>
-          </div>
-          <div className="relative w-full flex justify-center">
-            <img 
-              src="/img/Banners-home-2.webp"
-              alt="Anfitriones Hospelia" 
-              className="relative w-full max-w-lg mx-auto object-contain"
-            />
+      <main>
+
+      <HeroFrame
+        titleId="host-hero-title"
+        image="/img/hero-hospelia-apartamento-cali.webp"
+        title="Publica tu alojamiento"
+        subtitle="en Cali con Hospelia."
+        description="Cuéntanos sobre tu propiedad y recibe orientación para publicar tu alojamiento."
+      >
+        <div className={heroStyles.dock}>
+          <div className={heroStyles.search} data-variant="article">
+            <div className={heroStyles.articleField}>
+              <div className={styles.ctaText}>
+                <strong>Empieza con tu alojamiento</strong>
+                <span>Déjanos tus datos</span>
+              </div>
+              <a href="#contact-form" className={styles.cta}>
+                Registrar <span className="sr-only">mi alojamiento</span>
+              </a>
+            </div>
           </div>
         </div>
-      </section>
+      </HeroFrame>
 
       <section className="py-16 bg-gray-50">
         <div className="container mx-auto px-4">
@@ -180,16 +240,16 @@ export default function HazteAnfitrion() {
         </div>
       </section>
 
-      <section id="contact-form" className="py-16 bg-gray-100">
+      <section id="contact-form" aria-labelledby="host-form-title" className="scroll-mt-24 bg-gray-100 py-12 sm:py-16">
         <div className="container mx-auto px-4 max-w-2xl">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-bold text-gray-900">
+          <div className="mb-8 text-center sm:mb-12">
+            <h2 id="host-form-title" className="text-2xl font-bold text-gray-900 sm:text-3xl">
               Déjanos tus datos y uno de nuestros asesores se pondrá en contacto para que publiques tu alojamiento completamente GRATIS.
             </h2>
           </div>
-          
+
           {submitted ? (
-            <div className="bg-white p-8 rounded-lg shadow-md text-center">
+            <div role="status" className="rounded-[10px] bg-white p-5 text-center shadow-md sm:p-8">
               <div className="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
                 <svg className="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path>
@@ -197,137 +257,116 @@ export default function HazteAnfitrion() {
               </div>
               <h3 className="text-xl font-semibold text-gray-900 mb-2">¡Registro exitoso!</h3>
               <p className="text-gray-600">
-                Gracias por tu interés. Uno de nuestros asesores se pondrá en contacto contigo pronto 
+                Gracias por tu interés. Uno de nuestros asesores se pondrá en contacto contigo pronto
                 para ayudarte a publicar tu alojamiento completamente GRATIS.
               </p>
             </div>
           ) : (
-          <form onSubmit={handleSubmit} className="bg-white p-8 rounded-lg shadow-md space-y-6">
-            {/* Configuración FormSubmit (envío al correo) */}
-            <input type="hidden" name="_captcha" value="false" />
-            <input type="hidden" name="_subject" value="Nuevo registro de Anfitrión - Hospelia" />
-            <input type="hidden" name="_template" value="table" />
-            <div>
-              <label htmlFor="nombres" className="block text-sm font-medium text-gray-700 mb-1">
-                NOMBRES *
-              </label>
-              <input
-                type="text"
-                id="nombres"
-                name="nombres"
-                value={formData.nombres}
-                onChange={handleChange}
-                required
+            <form onSubmit={handleSubmit} aria-label="Registro de anfitriones" aria-busy={loading} className="space-y-6 rounded-[10px] bg-white p-5 shadow-md sm:p-8">
+              {/* Configuración FormSubmit (envío al correo) */}
+              <input type="hidden" name="_captcha" value="false" />
+              <input type="hidden" name="_subject" value="Nuevo registro de Anfitrión - Hospelia" />
+              <input type="hidden" name="_template" value="table" />
+              <div>
+                <label htmlFor="nombres" className="block text-sm font-medium text-gray-700 mb-1">
+                  NOMBRES *
+                </label>
+                <input
+                  type="text"
+                  id="nombres"
+                  name="nombres"
+                  autoComplete="name"
+                  value={formData.nombres}
+                  onChange={handleChange}
+                  required
                   disabled={loading}
                   className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 disabled:opacity-50"
-              />
-            </div>
-            <div>
-              <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">
-                EMAIL *
-              </label>
-              <input
-                type="email"
-                id="email"
-                name="email"
-                value={formData.email}
-                onChange={handleChange}
-                required
+                />
+              </div>
+              <div>
+                <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">
+                  EMAIL *
+                </label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  autoComplete="email"
+                  value={formData.email}
+                  onChange={handleChange}
+                  required
                   disabled={loading}
                   className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 disabled:opacity-50"
-              />
-            </div>
-            <div>
-              <label htmlFor="telefono" className="block text-sm font-medium text-gray-700 mb-1">
-                NÚMERO DE TELÉFONO *
-              </label>
-              <input
-                type="tel"
-                id="telefono"
-                name="telefono"
-                value={formData.telefono}
-                onChange={handleChange}
-                required
+                />
+              </div>
+              <div>
+                <label htmlFor="telefono" className="block text-sm font-medium text-gray-700 mb-1">
+                  NÚMERO DE TELÉFONO *
+                </label>
+                <input
+                  type="tel"
+                  id="telefono"
+                  name="telefono"
+                  autoComplete="tel"
+                  value={formData.telefono}
+                  onChange={handleChange}
+                  required
                   disabled={loading}
                   className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 disabled:opacity-50"
-              />
-            </div>
-            <div>
-              <label htmlFor="ubicacion" className="block text-sm font-medium text-gray-700 mb-1">
-                UBICACIÓN *
-              </label>
-              <input
-                type="text"
-                id="ubicacion"
-                name="ubicacion"
-                value={formData.ubicacion}
-                onChange={handleChange}
-                required
+                />
+              </div>
+              <div>
+                <label htmlFor="ubicacion" className="block text-sm font-medium text-gray-700 mb-1">
+                  UBICACIÓN *
+                </label>
+                <input
+                  type="text"
+                  id="ubicacion"
+                  name="ubicacion"
+                  autoComplete="off"
+                  value={formData.ubicacion}
+                  onChange={handleChange}
+                  required
                   disabled={loading}
                   className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-blue-500 focus:border-blue-500 disabled:opacity-50"
-              />
-            </div>
-            <div>
-              <label htmlFor="tipoAlojamiento" className="block text-sm font-medium text-gray-700 mb-1">
-                TIPO DE ALOJAMIENTO *
-              </label>
-              <select
-                id="tipoAlojamiento"
-                name="tipoAlojamiento"
-                value={formData.tipoAlojamiento}
-                onChange={handleChange}
-                required
-                  disabled={loading}
-                  className="px-4 py-2.5 bg-white border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm font-bold text-gray-900 w-full shadow-sm hover:shadow-md transition-all duration-200 appearance-none disabled:opacity-50"
-              >
-                <option>Apartamento</option>
-                <option>Casa</option>
-                <option>Habitación</option>
-                <option>Otro</option>
-              </select>
-            </div>
-              
-              {error && (
-                <div className="bg-red-50 border border-red-200 rounded-lg p-4">
-                  <p className="text-red-600 text-sm">{error}</p>
-                </div>
-              )}
-              
-            <button
-              type="submit"
+                />
+              </div>
+              <div>
+                <label id="host-kind-label" htmlFor="tipoAlojamiento" className="block text-sm font-medium text-gray-700 mb-1">
+                  TIPO DE ALOJAMIENTO *
+                </label>
+                <HostKindDropdown value={formData.tipoAlojamiento} disabled={loading} onChange={(value) => setFormData((previous) => ({ ...previous, tipoAlojamiento: value }))} />
+              </div>
+
+                {error && (
+                  <div role="alert" className="bg-red-50 border border-red-200 rounded-lg p-4">
+                    <p className="text-red-600 text-sm">{error}</p>
+                  </div>
+                )}
+
+              <button
+                type="submit"
                 disabled={loading}
                 className="w-full bg-blue-600 text-white font-semibold py-3 px-6 rounded-lg hover:bg-blue-700 transition duration-300 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center"
-            >
-                {loading ? (
-                  <>
-                    <FaSpinner className="animate-spin mr-2" />
-                    Registrando...
-                  </>
-                ) : (
-                  '¡Registra tu Alojamiento Ahora!'
-                )}
-            </button>
-          </form>
+              >
+                  {loading ? (
+                    <>
+                      <FaSpinner className="animate-spin mr-2" />
+                      Registrando...
+                    </>
+                  ) : (
+                    '¡Registra tu Alojamiento Ahora!'
+                  )}
+              </button>
+            </form>
           )}
         </div>
       </section>
 
-      <section className="py-16 bg-white">
-        <div className="container mx-auto px-4 max-w-3xl text-center">
-          <p className="text-xl italic text-gray-700 mb-6">
-            "Recomendar Hospelia como anfitrión es un placer. La flexibilidad que ofrece para gestionar mi propio espacio y establecer mis tarifas ha sido fundamental para mi éxito. Mi ingreso adicional como anfitrión ha sido una gran ayuda, ¡y no puedo esperar para seguir siendo parte de esta increíble plataforma!"
-          </p>
-          <p className="font-semibold text-gray-900">Ricardo Phetter</p>
-          <div className="mt-4 flex justify-center space-x-2">
-            <span className="w-2 h-2 bg-gray-300 rounded-full"></span>
-            <span className="w-2 h-2 bg-blue-600 rounded-full"></span>
-            <span className="w-2 h-2 bg-gray-300 rounded-full"></span>
-            <span className="w-2 h-2 bg-gray-300 rounded-full"></span>
-          </div>
-        </div>
-      </section>
+      <HostReviews />
+      </main>
 
       <Footer />
     </div>
   );
-} 
+}

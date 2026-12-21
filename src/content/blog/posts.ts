@@ -1,3 +1,5 @@
+import { editorialPosts } from './editorial'
+
 export type BlogPost = {
   slug: string
   title: string
@@ -12,153 +14,42 @@ export type BlogPost = {
 }
 
 export const posts: BlogPost[] = [
+  ...editorialPosts,
   {
     slug: 'arriendo-apartamentos-cali-sur',
-    title: 'Arriendo de Apartamentos en el Sur de Cali: Guía Completa de Zonas y Precios',
+    title: 'Arriendo de apartamentos en el sur de Cali: cuatro zonas para comparar',
     category: 'zonas',
     date: '2026-07-20',
-    excerpt: 'Guía completa para arrendar apartamentos en el sur de Cali. Conoce los mejores barrios, precios por zonas y consejos para encontrar el alojamiento ideal en Ciudad Jardín, Pance, Bochalema y más.',
-    cover: 'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?q=80&w=2670&auto=format&fit=crop',
-    coverAlt: 'Apartamento amoblado moderno en el sur de Cali con vista a zonas verdes',
+    excerpt: 'Compara Ciudad Jardín, Pance, Bochalema y Valle del Lili según el trayecto que repites, lo que incluye el arriendo y el costo total de la estancia.',
+    cover: "/img/blog/felt/arriendo-apartamentos-cali-sur.webp",
+    coverAlt: "Edificios residenciales entre caminos y colinas verdes, representados en una maqueta de fieltro.",
     tags: ['arriendo apartamentos cali sur', 'apartamentos en arriendo sur de cali', 'arriendos cali sur', 'apartamentos cali sur economicos', 'alquiler apartamentos cali sur'],
     featured: true,
     content: `
-    <div class="space-y-8 text-gray-800 leading-relaxed">
-      <p class="text-xl md:text-2xl font-light text-gray-600 border-l-4 border-blue-500 pl-4 italic">
-        "El sur de Cali se ha convertido en la zona más buscada para alquilar apartamentos amoblados. Tranquilidad, seguridad y excelente conectividad lo convierten en la primera opción para viajeros y ejecutivos."
-      </p>
-
-      <p>
-        Si estás buscando <strong>arriendo de apartamentos en el sur de Cali</strong>, llegaste al lugar indicado. Esta zona de la ciudad ha experimentado un crecimiento notable en los últimos años, atrayendo a familias, estudiantes universitarios, nómadas digitales y ejecutivos que valoran la calidad de vida, la seguridad y la cercanía a los principales centros comerciales y empresariales.
-      </p>
-
-      <p>
-        En esta guía completa encontrarás todo lo que necesitas saber sobre los <strong>apartamentos en arriendo en el sur de Cali</strong>: los mejores barrios, rangos de precios, qué zonas son más seguras, y cómo elegir el alojamiento perfecto según tus necesidades.
-      </p>
-
-      <h3 class="text-2xl md:text-3xl font-bold text-gray-900 mt-10 mb-6 flex items-center">
-        <span class="bg-blue-100 text-blue-600 rounded-full w-10 h-10 flex items-center justify-center mr-3 text-lg">1</span>
-        ¿Por qué elegir el sur de Cali para arrendar?
-      </h3>
-
-      <p>
-        El sur de Cali no solo es una de las zonas con mayor proyección urbana, sino que también concentra algunas de las mejores universidades del país (Icesi, Javeriana, Autónoma), los centros comerciales más modernos (Jardín Plaza, Unicentro, Cosmocentro) y las clínicas de mayor prestigio (Fundación Valle del Lili, Imbanaco).
-      </p>
-
-      <ul class="list-disc pl-6 space-y-2 marker:text-blue-500">
-        <li><strong>Seguridad:</strong> Barrios con vigilancia privada y urbanizaciones cerradas.</li>
-        <li><strong>Conectividad:</strong> Fácil acceso a la vía al aeropuerto y al centro de la ciudad.</li>
-        <li><strong>Zonas verdes:</strong> Parques, ciclo-rutas y espacios al aire libre.</li>
-        <li><strong>Oferta gastronómica:</strong> Restaurantes de primer nivel en todo el sector.</li>
-        <li><strong>Clima:</strong> Más fresco que el centro y norte de la ciudad.</li>
-      </ul>
-
-      <h3 class="text-2xl md:text-3xl font-bold text-gray-900 mt-10 mb-6 flex items-center">
-        <span class="bg-blue-100 text-blue-600 rounded-full w-10 h-10 flex items-center justify-center mr-3 text-lg">2</span>
-        Mejores barrios para arrendar en el sur de Cali
-      </h3>
-
-      <h4 class="text-xl font-bold text-gray-800 mt-6 mb-3">Ciudad Jardín</h4>
-      <p>
-        Es el barrio más emblemático del sur. Sus amplias avenidas arboladas, conjuntos residenciales de lujo y proximidad a centros comerciales lo convierten en la opción predilecta para ejecutivos y familias. Los <strong>apartamentos en arriendo en Ciudad Jardín</strong> suelen tener acabados de primera calidad y áreas sociales completas.
-      </p>
-
-      <h4 class="text-xl font-bold text-gray-800 mt-6 mb-3">Pance</h4>
-      <p>
-        Conocido por su entorno natural y la cercanía al río Pance, este sector es ideal para quienes buscan tranquilidad y contacto con la naturaleza. Es perfecto para estancias largas y familias que quieren escapar del bullicio de la ciudad sin alejarse de los servicios.
-      </p>
-
-      <h4 class="text-xl font-bold text-gray-800 mt-6 mb-3">Bochalema</h4>
-      <p>
-        Uno de los barrios de mayor crecimiento en Cali. Moderno, bien planificado y con excelente conexión a la vía al aeropuerto. Los <strong>apartamentos en Bochalema</strong> son muy demandados por su relación calidad-precio y cercanía a universidades.
-      </p>
-
-      <h4 class="text-xl font-bold text-gray-800 mt-6 mb-3">Valle del Lili</h4>
-      <p>
-        Zona de gran expansión comercial y residencial. Aquí se encuentra la Clínica Valle del Lili y el centro comercial del mismo nombre. Es ideal para quienes buscan <strong>arriendos en Cali sur</strong> cerca de centros médicos y empresariales.
-      </p>
-
-      <h3 class="text-2xl md:text-3xl font-bold text-gray-900 mt-10 mb-6 flex items-center">
-        <span class="bg-blue-100 text-blue-600 rounded-full w-10 h-10 flex items-center justify-center mr-3 text-lg">3</span>
-        Precios de arriendo en el sur de Cali (2026)
-      </h3>
-
-      <div class="my-8 overflow-hidden border border-gray-200 rounded-xl shadow-lg bg-white">
-        <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse">
-            <thead>
-              <tr class="bg-gradient-to-r from-gray-800 to-gray-900 text-white">
-                <th class="p-4 font-semibold text-sm uppercase tracking-wider">Barrio</th>
-                <th class="p-4 font-semibold text-sm uppercase tracking-wider">Apartaestudio</th>
-                <th class="p-4 font-semibold text-sm uppercase tracking-wider">2 Habitaciones</th>
-                <th class="p-4 font-semibold text-sm uppercase tracking-wider">3 Habitaciones</th>
-              </tr>
-            </thead>
-            <tbody class="divide-y divide-gray-100">
-              <tr class="hover:bg-gray-50 transition-colors">
-                <td class="p-4 font-medium text-gray-900">Ciudad Jardín</td>
-                <td class="p-4 text-gray-600">$150k - $200k/noche</td>
-                <td class="p-4 text-gray-600">$220k - $350k/noche</td>
-                <td class="p-4 text-gray-600">$350k - $500k/noche</td>
-              </tr>
-              <tr class="hover:bg-gray-50 transition-colors">
-                <td class="p-4 font-medium text-gray-900">Pance</td>
-                <td class="p-4 text-gray-600">$120k - $180k/noche</td>
-                <td class="p-4 text-gray-600">$180k - $280k/noche</td>
-                <td class="p-4 text-gray-600">$280k - $450k/noche</td>
-              </tr>
-              <tr class="hover:bg-gray-50 transition-colors">
-                <td class="p-4 font-medium text-gray-900">Bochalema</td>
-                <td class="p-4 text-gray-600">$130k - $180k/noche</td>
-                <td class="p-4 text-gray-600">$180k - $250k/noche</td>
-                <td class="p-4 text-gray-600">$250k - $380k/noche</td>
-              </tr>
-              <tr class="hover:bg-gray-50 transition-colors">
-                <td class="p-4 font-medium text-gray-900">Valle del Lili</td>
-                <td class="p-4 text-gray-600">$120k - $160k/noche</td>
-                <td class="p-4 text-gray-600">$160k - $220k/noche</td>
-                <td class="p-4 text-gray-600">$220k - $350k/noche</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <h3 class="text-2xl md:text-3xl font-bold text-gray-900 mt-10 mb-6 flex items-center">
-        <span class="bg-blue-100 text-blue-600 rounded-full w-10 h-10 flex items-center justify-center mr-3 text-lg">4</span>
-        Consejos para arrendar en el sur de Cali
-      </h3>
-
-      <ol class="list-decimal pl-6 space-y-3 marker:text-blue-500 font-medium">
-        <li><strong>Verifica la zona:</strong> Aunque el sur de Cali es seguro en general, siempre revisa el sector específico del apartamento.</li>
-        <li><strong>Pregunta por servicios incluidos:</strong> Muchos apartamentos amoblados incluyen servicios públicos, internet y parqueadero.</li>
-        <li><strong>Revisa el contrato:</strong> Siempre lee las condiciones de reserva y políticas de cancelación antes de pagar.</li>
-        <li><strong>Busca reseñas:</strong> Si el apartamento está publicado en plataformas, revisa las opiniones de huéspedes anteriores.</li>
-        <li><strong>Considera estancias largas:</strong> Si planeas quedarte más de 15 días, muchos anfitriones ofrecen descuentos significativos.</li>
-      </ol>
-
-      <h3 class="text-2xl md:text-3xl font-bold text-gray-900 mt-10 mb-6 flex items-center">
-        <span class="bg-blue-100 text-blue-600 rounded-full w-10 h-10 flex items-center justify-center mr-3 text-lg">5</span>
-        ¿Buscas apartamentos en arriendo en el sur de Cali?
-      </h3>
-
-      <p>
-        En Hospelia tenemos una amplia selección de <strong>apartamentos amoblados en el sur de Cali</strong>, listos para que llegues a vivir. Todos nuestros alojamientos cuentan con mobiliario completo, internet de alta velocidad, cocina equipada y atención personalizada 24/7.
-      </p>
-
-      <p>
-        Ya sea que necesites un apartaestudio para una estancia de negocios en Ciudad Jardín, una casa amplia en Pance para tus vacaciones familiares, o un apartamento moderno en Bochalema cerca de la universidad, tenemos la opción perfecta para ti.
-      </p>
-
-      <div class="bg-gradient-to-br from-blue-600 to-indigo-700 rounded-2xl p-8 text-center text-white mt-12 shadow-2xl relative overflow-hidden group">
-        <div class="absolute inset-0 bg-white/10 transform -skew-y-3 group-hover:skew-y-0 transition-transform duration-700"></div>
-        <h3 class="text-3xl font-bold mb-4 relative z-10">Encuentra tu apartamento ideal en el sur de Cali</h3>
-        <p class="text-blue-100 mb-8 max-w-xl mx-auto text-lg relative z-10">Explora nuestras opciones verificadas con fotos reales y reseñas de huéspedes.</p>
-        <a href="/apartamentos-en-el-sur-de-cali" class="relative z-10 inline-block bg-white text-blue-700 font-bold py-3 px-8 rounded-full shadow-lg hover:shadow-xl hover:bg-blue-50 transform hover:-translate-y-1 transition-all duration-300">
-          Ver Apartamentos en el Sur
-        </a>
-      </div>
-    </div>`
+    <p>Si lo que te trae a Cali queda en el sur, empieza por la dirección exacta de tu destino: la escuela, la sede de la clínica, el lugar de trabajo o la casa de tu familia. Dos anuncios en el mismo sector pueden dar recorridos muy distintos en la hora en que los usarás.</p>
+    <h2 id="cuatro-zonas">Cuatro zonas para orientar la búsqueda</h2>
+    <dl>
+      <dt><strong>Ciudad Jardín</strong></dt>
+      <dd>Empieza aquí si tus planes están alrededor de Ciudad Jardín, Unicentro o Jardín Plaza. Para una estancia larga, revisa el trayecto más frecuente y si puedes hacer compras cerca del apartamento sin depender del carro.</dd>
+      <dt><strong>Pance</strong></dt>
+      <dd>Vale la pena mirar por los campus si vas a <a href="https://www.icesi.edu.co/contacto/">Icesi</a> o a la <a href="https://www.javerianacali.edu.co/atencion-y-servicios-la-ciudadania">Javeriana Cali</a>. Verifica la distancia hasta la entrada que vas a usar y cómo harías el regreso a la hora de salida.</dd>
+      <dt><strong>Bochalema</strong></dt>
+      <dd>Compara las opciones de Bochalema si tus destinos quedan hacia el corredor sur. Confirma el trayecto desde el conjunto y la entrada concreta: las fichas a veces muestran solo el centro del barrio. Si viajas en carro, pregunta si el parqueadero está incluido.</dd>
+      <dt><strong>Valle del Lili</strong></dt>
+      <dd>Si vas a una consulta o acompañas a alguien, coteja la dirección con la <a href="https://valledellili.org/sedes/sede-principal/">sede principal de la Fundación Valle del Lili</a> o con la sede que aparezca en la cita. Pregunta por acceso desde la calle, ascensor y posibilidad de extender fechas.</dd>
+    </dl>
+    <h2 id="precio-real">Cómo comparar dos precios sin mezclar noche y mes</h2>
+    <p>Pide la misma duración y el mismo número de huéspedes. Compara cuánto pagarías por toda la estancia con aseo, impuestos o cargos y servicios, cuando apliquen. Anota por separado el depósito que sea reembolsable. Si cotizas por mes, comprueba si es un mes calendario o un número de noches y qué pasa si debes salir antes.</p>
+    <h2 id="checklist-reserva">Lista corta para revisar antes de pagar</h2>
+    <ol>
+      <li>Ubicación: pide un cruce o punto cercano para comparar el recorrido a tu destino principal.</li>
+      <li>Capacidad: confirma dormitorios, camas y quién debe registrarse para entrar.</li>
+      <li>Ingreso: verifica llaves, horarios, ascensor y reglas de la unidad.</li>
+      <li>Servicios: pregunta por internet, cocina, lavado y parqueadero según lo que necesites.</li>
+      <li>Condiciones: pide por escrito el total, el plazo del depósito y las reglas para cancelar o cambiar las fechas.</li>
+    </ol>
+    <p>Revisa el <a href="/#propiedades">catálogo de alojamientos en Cali</a> y filtra por ubicación para armar una lista corta. Para estancias de varias semanas, usa nuestra <a href="/blog/arriendo-amoblado-semana-o-mes-cali">guía para comparar una cotización semanal y mensual</a>.</p>
+    `
   },
   {
     slug: 'predicciones-viaje-2026-hospedaje-colombia',
@@ -166,8 +57,8 @@ export const posts: BlogPost[] = [
     category: 'tendencias',
     date: '2026-01-24',
     excerpt: 'Las predicciones de viaje para 2026 revelan cómo el alquiler de apartamentos amoblados en Colombia superará a hoteles tradicionales. Análisis, comparativas y recomendaciones.',
-    cover: 'https://images.unsplash.com/photo-1573152143286-0c422b4d2175?q=80&w=2670&auto=format&fit=crop',
-    coverAlt: 'Vista panorámica de ciudad colombiana desde un apartamento amoblado moderno',
+    cover: "/img/blog/felt/predicciones-viaje-2026-hospedaje-colombia.webp",
+    coverAlt: "Maleta y calendario de fieltro frente a un alojamiento vacacional en un paisaje colombiano.",
     tags: ['predicciones de viaje 2026', 'apartamentos amoblados Colombia', 'tendencias turismo 2026', 'nómadas digitales'],
     featured: true,
     content: `
@@ -341,8 +232,8 @@ export const posts: BlogPost[] = [
     category: 'inversion',
     date: '2026-01-24',
     excerpt: 'Descubre cómo el mercado de apartamentos amoblados en Colombia está transformando las inversiones inmobiliarias. Guía para propietarios y viajeros.',
-    cover: 'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=1920&h=1080&fit=crop',
-    coverAlt: 'Apartamento amoblado de lujo con vista a la ciudad',
+    cover: "/img/blog/felt/inversion-alquiler-apartamentos-amoblados-colombia.webp",
+    coverAlt: "Apartamento amoblado en corte transversal, acompañado por monedas y un cuaderno de fieltro.",
     tags: ['inversion', 'bienes raices', 'renta corta', 'colombia', 'negocios'],
     featured: true,
     content: `<p>El mercado inmobiliario en Colombia está viviendo una revolución impulsada por el turismo y los nómadas digitales. La demanda de <strong>apartamentos amoblados para alquiler y venta</strong> ha crecido exponencialmente, convirtiéndose en una de las opciones de inversión más rentables del momento. En esta guía, exploramos por qué este modelo es el futuro y cómo <a href="/">Hospelia.co</a> se posiciona como tu mejor aliado.</p>
@@ -380,8 +271,8 @@ export const posts: BlogPost[] = [
     category: 'guia',
     date: '2025-01-05',
     excerpt: 'Descubre las mejores opciones de hospedaje en Cali. Desde zonas exclusivas hasta consejos de seguridad y precios para tu estancia perfecta.',
-    cover: 'https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=1920&h=1080&fit=crop',
-    coverAlt: 'Apartamento amoblado moderno y luminoso en el sur de Cali',
+    cover: "/img/blog/felt/alojamientos-en-cali-guia-completa.webp",
+    coverAlt: "Sala de un apartamento amoblado en fieltro, con cocina abierta y montañas verdes al fondo.",
     tags: ['alojamientos', 'cali', 'turismo', 'guia', 'seguridad'],
     featured: true,
     content: `<p>Cali, la vibrante "Sucursal del Cielo", se ha consolidado como uno de los destinos más atractivos de Colombia, no solo por ser la Capital Mundial de la Salsa, sino también por su creciente turismo médico, de negocios y ecológico. Si estás planeando tu visita en 2025, elegir el <strong>alojamiento en Cali</strong> adecuado es crucial para disfrutar de una experiencia inolvidable.</p>
@@ -393,14 +284,14 @@ export const posts: BlogPost[] = [
 <h3>Factores Clave al Buscar Alojamiento</h3>
 
 <ol>
-  <li><strong>Ubicación y Seguridad:</strong> Cali es una ciudad grande y diversa. Para estancias tranquilas, recomendamos el <strong>Sur de Cali</strong> (Ciudad Jardín, Pance, Bochalema) por su seguridad, zonas verdes y cercanía a los mejores centros comerciales y clínicas. El <strong>Oeste</strong> (El Peñón, San Antonio) es perfecto si buscas gastronomía y cultura a pie.</li>
+  <li><strong>Ubicación y Seguridad:</strong> En el <strong>sur de Cali</strong> puedes buscar cerca de tus compromisos en Ciudad Jardín, Pance, Bochalema o Valle del Lili. Si la mayoría de tus planes son en El Peñón o San Antonio, compara los trayectos desde el <strong>oeste</strong>. No asumas que todo un sector tiene las mismas condiciones: comprueba la cuadra, el acceso al edificio y las rutas que usarás de día y de noche.</li>
   <li><strong>Movilidad:</strong> Verifica la cercanía a estaciones del MIO o vías principales. Zonas como Bochalema tienen excelente conexión con universidades y el sur de la ciudad.</li>
   <li><strong>Clima y Comodidades:</strong> El clima de Cali es cálido. Asegúrate de que tu alojamiento cuente con buena ventilación o aire acondicionado. Además, el <strong>WiFi de alta velocidad</strong> es innegociable si eres un nómada digital.</li>
 </ol>
 
 <h3>Precios Promedio en 2025</h3>
 
-<p>El costo de vida en Cali sigue siendo competitivo. Un apartaestudio moderno en una buena zona puede oscilar entre los $120.000 y $200.000 COP por noche, mientras que propiedades de lujo para familias pueden rondar los $400.000 COP. Reservar con antelación y por periodos más largos (semanas o meses) suele garantizar mejores tarifas.</p>
+<p>Para conocer el costo, cotiza con las mismas fechas y el mismo número de viajeros. Verifica si el total incluye aseo, servicios o parqueadero. Para estadías largas, compara el precio del periodo completo y sus condiciones, no solo el precio anunciado por noche.</p>
 
 <p>En conclusión, tu elección dependerá del propósito de tu viaje. Ya sea que vengas por una cirugía, estudios o simplemente a bailar salsa, en <strong>Hospelia</strong> tenemos el espacio ideal esperando por ti.</p>`
   },
@@ -410,8 +301,8 @@ export const posts: BlogPost[] = [
     category: 'zonas',
     date: '2025-01-10',
     excerpt: 'Análisis detallado de los barrios más seguros y estratégicos de Cali. Encuentra tu ubicación ideal según tu estilo de vida.',
-    cover: 'https://images.unsplash.com/photo-1501183638710-841dd1904471?w=1920&h=1080&fit=crop',
-    coverAlt: 'Vista panorámica desde un apartamento en el oeste de Cali',
+    cover: "/img/blog/felt/mejores-zonas-para-alojarte-en-cali.webp",
+    coverAlt: "Mapa ilustrado de fieltro con tres marcadores entre barrios, montañas y viviendas.",
     tags: ['zonas', 'barrios', 'sur de cali', 'bochalema', 'ciudad jardin'],
     featured: true,
     content: `<p>Elegir la ubicación correcta es el 90% del éxito de tu viaje. Cali se divide en zonas muy marcadas, cada una con su propia personalidad y ventajas. Aquí te desglosamos las <strong>mejores zonas para alojarte en Cali</strong> para que tomes una decisión informada.</p>
@@ -421,7 +312,7 @@ export const posts: BlogPost[] = [
 <p>Es la zona de mayor expansión y valorización. Aquí encontrarás barrios como <strong>Ciudad Jardín, Pance y Bochalema</strong>.</p>
 <ul>
   <li><strong>Ideal para:</strong> Turismo médico (cerca a la Fundación Valle del Lili), estudiantes (cerca a Icesi, Javeriana, Autónoma) y familias que buscan tranquilidad.</li>
-  <li><strong>Ventajas:</strong> Centros comerciales modernos (Jardín Plaza, Unicentro), amplias zonas verdes, aire más puro y urbanizaciones cerradas con alta seguridad.</li>
+  <li><strong>Ventajas:</strong> Referencias como Jardín Plaza y Unicentro te sirven para comparar trayectos en el sur. Si necesitas portería o acceso controlado, confirma qué tiene el edificio específico.</li>
   <li><strong>Hospelia recomienda:</strong> Nuestros <strong>apartamentos en Bochalema</strong> son los más solicitados por su excelente relación calidad-precio y ambiente moderno.</li>
 </ul>
 
@@ -451,8 +342,8 @@ export const posts: BlogPost[] = [
     category: 'consejos',
     date: '2025-01-15',
     excerpt: 'Todo lo que necesitas saber antes de rentar un apartamento por días. Evita estafas y asegura tu comodidad.',
-    cover: 'https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=1920&h=1080&fit=crop',
-    coverAlt: 'Interior de apartamento confortable con amenidades completas',
+    cover: "/img/blog/felt/apartamentos-por-dias-en-cali.webp",
+    coverAlt: "Bolso de viaje y llave sobre la mesa de una sala en miniatura, hechos de fieltro.",
     tags: ['alquiler temporal', 'por dias', 'consejos', 'ahorro'],
     featured: false,
     content: `<p>El mercado de <strong>apartamentos por días en Cali</strong> ha explotado en los últimos años. Plataformas como Airbnb y Booking han popularizado esta modalidad, pero reservar directamente con operadores locales confiables como <strong>Hospelia</strong> te ofrece garantías adicionales. Aquí te contamos por qué esta es la opción inteligente para tu próximo viaje.</p>
@@ -484,8 +375,8 @@ export const posts: BlogPost[] = [
   category: 'zonas',
   date: '2026-04-21',
   excerpt: 'Descubre cuáles son las mejores zonas para hospedarte en Cali y cómo elegir un apartamento amoblado seguro, cómodo y bien ubicado para tu viaje.',
-  cover: 'https://pplx-res.cloudinary.com/image/upload/pplx_search_images/988f9c2d0a85734678e46febcb6223a2cfc62c0b.jpg',
-  coverAlt: 'Apartamento amoblado moderno con vista panorámica de Cali',
+  cover: "/img/blog/felt/donde-hospedarse-en-cali-apartamento-amoblado.webp",
+  coverAlt: "Brújula de fieltro ante una calle tradicional, un café y un apartamento moderno conectados por un sendero.",
   tags: ['dónde hospedarse en Cali', 'apartamentos amoblados en Cali', 'barrios seguros en Cali', 'alojamiento en Cali', 'arriendo por días Cali'],
   featured: true,
   content: `<p>Elegir bien la zona donde te vas a quedar en Cali puede cambiar por completo tu experiencia. No es lo mismo hospedarte cerca de restaurantes, clínicas, universidades o centros empresariales, que terminar en un sector alejado de todo y con desplazamientos largos.</p>
@@ -553,8 +444,8 @@ export const posts: BlogPost[] = [
     category: 'guia',
     date: '2026-05-05',
     excerpt: 'Descubre los mejores apartamentos amoblados en Cali para tus vacaciones. Disfruta de comodidad y estilo en el corazón de esta vibrante ciudad.',
-    cover: 'https://images.unsplash.com/photo-1542361345-89e58247f2d5?q=80&w=2670&auto=format&fit=crop',
-    coverAlt: 'Interior de un apartamento amoblado moderno en Cali',
+    cover: "/img/blog/felt/los-mejores-apartamentos-amoblados-en-cali-para-tus-vacaciones.webp",
+    coverAlt: "Equipaje de fieltro en la sala de un apartamento con balcón, hamaca y vista a las montañas.",
     tags: ['apartamentos amoblados en Cali', 'vacaciones en Cali', 'dónde hospedarse en Cali', 'alojamiento en Cali'],
     featured: false,
     content: `<h3>Introducción a los apartamentos amoblados en Cali</h3>
@@ -593,7 +484,7 @@ export const posts: BlogPost[] = [
 
 <p>Una de las principales razones por las que muchos viajeros optan por apartamentos amoblados en lugar de hoteles es el costo. Al comparar los precios, es evidente que los apartamentos amoblados suelen ser más económicos, especialmente para estancias prolongadas. Un apartamento amoblado te permite ahorrar en varias áreas, empezando por la comida. La posibilidad de cocinar tus propias comidas en una cocina completamente equipada puede reducir significativamente tus gastos en restaurantes.</p>
 
-<p>En términos de tarifas diarias, un apartamento amoblado en una buena ubicación en Cali puede costar entre 150,000 y 300,000 COP por noche, dependiendo del tamaño, la ubicación y las comodidades. En comparación, una habitación de hotel de calidad similar puede costar entre 300,000 y 600,000 COP por noche. Además, los apartamentos amoblados suelen ofrecer descuentos para estancias largas, lo que puede reducir aún más el costo por noche. Este ahorro es especialmente beneficioso para familias o grupos grandes que necesitan más espacio y prefieren tener varias habitaciones.</p>
+<p>Compara el total de un apartamento frente a las habitaciones de hotel que realmente necesitarías. Agrega aseo, desayuno, parqueadero y traslados según lo que incluya cada oferta. Si te quedas varias semanas, pide por separado una cotización semanal y otra por el periodo completo. La guía de <a href="/blog/hotel-o-apartamento-amoblado-cali">hotel o apartamento en Cali</a> incluye ejemplos para decidir.</p>
 
 <p>Otra ventaja económica de los apartamentos amoblados es la ausencia de cargos adicionales que suelen encontrarse en los hoteles. Mientras que los hoteles pueden cobrar por servicios como el uso del gimnasio, el acceso a internet o el estacionamiento, la mayoría de los apartamentos amoblados incluyen estos servicios en el precio del alquiler. Además, los apartamentos no suelen tener tarifas de resort o cargos por servicio, lo que puede hacer una gran diferencia en el costo total de tu estancia.</p>
 
@@ -627,7 +518,7 @@ export const posts: BlogPost[] = [
 
 <p>En el barrio Granada, tendrás acceso a una vibrante vida nocturna y una amplia variedad de restaurantes y bares. Puedes comenzar tu noche con una cena en uno de los muchos restaurantes gourmet y luego dirigirte a un bar de cócteles o una discoteca para disfrutar de la música y el baile. Además, Granada está cerca del centro comercial Centenario, donde puedes hacer compras y disfrutar de otras actividades recreativas.</p>
 
-<p>Si te hospedas en Ciudad Jardín, estarás cerca del zoológico de Cali, uno de los mejores de Colombia. Este zoológico es un lugar ideal para pasar un día en familia, explorando una amplia variedad de animales y disfrutando de la naturaleza. También puedes visitar el Parque del Ingenio, un espacio verde perfecto para hacer ejercicio, pasear o simplemente relajarte. Además, Ciudad Jardín cuenta con varios centros comerciales y supermercados, lo que facilita hacer compras y encontrar todo lo que necesitas para tu estancia.</p>
+<p>Si vas al <a href="https://www.zoologicodecali.com.co/visita">Zoológico de Cali</a>, calcula el trayecto hacia su entrada en la carrera 2 oeste con calle 14. No queda en Ciudad Jardín. Si te alojas en el sur y buscas un paseo al aire libre en ese sector, compara el acceso al Parque del Ingenio desde la dirección de tu alojamiento.</p>
 
 <h3>Conclusión y recomendaciones finales</h3>
 

@@ -87,7 +87,6 @@ export default async function DestinoSlugPage(props: { params: Promise<{ slug: s
 
   return (
     <div className="bg-white min-h-screen">
-      <Header />
       <section className="bg-gradient-to-br from-blue-600 via-blue-500 to-indigo-600 text-white min-h-[80vh] flex items-center relative">
         <div className="w-full max-w-7xl mx-auto px-6 md:px-12 pt-24 pb-12">
           <h1 className="text-3xl sm:text-4xl font-extrabold">Destinos: {q}</h1>

@@ -1,12 +1,15 @@
+import { Suspense } from 'react';
+import NearbyStays from '@/app/components/NearbyStays';
 import { wasiService } from '@/services/wasi';
 import { notFound } from 'next/navigation';
-import PropertyView from './PropertyView'; 
+import PropertyView from './PropertyView';
 import type { Metadata } from 'next';
 import Script from 'next/script';
 import { generateSlug } from '@/utils/textUtils';
 
 export const dynamic = 'force-static'
-export const dynamicParams = true // Changed to true to allow new properties to be found
+export const dynamicParams = true
+export const revalidate = 1800
 
 async function getPropertyData(slug: string) {
   // const wasiService = new WasiService(); // Ya no es necesario, importamos la instancia
@@ -44,16 +47,10 @@ export default async function PropertyDetailPage(props: { params: Promise<{ slug
     url: `https://hospelia.co/propiedad/${params.slug}`,
     address: {
       '@type': 'PostalAddress',
-      streetAddress: property.address,
       addressLocality: property.city_label,
       addressRegion: property.region_label,
       addressCountry: 'CO'
     },
-    geo: property.latitude && property.longitude ? {
-      '@type': 'GeoCoordinates',
-      latitude: property.latitude,
-      longitude: property.longitude
-    } : undefined,
     numberOfRooms: property.bedrooms ? parseInt(property.bedrooms) : undefined,
     floorSize: property.area ? {
       '@type': 'QuantitativeValue',
@@ -71,7 +68,9 @@ export default async function PropertyDetailPage(props: { params: Promise<{ slug
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <PropertyView property={property} />
+      <PropertyView property={{ ...property, address: '', latitude: '', longitude: '', map: '' }}>
+        <Suspense fallback={null}><NearbyStays property={property} /></Suspense>
+      </PropertyView>
     </>
   );
 }
@@ -119,7 +118,7 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
   }
 
   const property = await wasiService.getPropertyById(Number(propertyId));
-  
+
   if (property) {
     const titleSlug = generateSlug(property.title);
     canonical = `https://hospelia.co/propiedad/${titleSlug}-${propertyId}`;
@@ -128,86 +127,87 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
   // Create unique title by adding location or other distinguishing details
   const createUniqueTitle = (prop: any, propId: string) => {
     const baseTitle = prop?.title || 'Propiedad en Hospelia';
-    const neighborhood = prop?.neighbourhood || prop?.address || '';
+    const neighborhood = prop?.zone_label || '';
     const city = prop?.city_label || '';
-    
+
     // If title already seems unique, return as is
-    if (baseTitle.toLowerCase().includes(neighborhood?.toLowerCase()) || 
+    if (baseTitle.toLowerCase().includes(neighborhood?.toLowerCase()) ||
         baseTitle.toLowerCase().includes(city?.toLowerCase())) {
       return baseTitle;
     }
-    
+
     // Add location to make it unique
     let uniqueTitle = baseTitle;
-    
+
     if (neighborhood && neighborhood.length > 0) {
       uniqueTitle += ` | ${neighborhood}`;
     } else if (city && city.length > 0) {
       uniqueTitle += ` | ${city}`;
     }
-    
+
     // Add property ID as last resort to ensure uniqueness
     if (uniqueTitle === baseTitle) {
       uniqueTitle += ` | Ref ${propId}`;
     }
-    
+
     // Limit to 60 characters for SEO
     if (uniqueTitle.length > 60) {
       uniqueTitle = uniqueTitle.substring(0, 57) + '...';
     }
-    
+
     return uniqueTitle;
   };
-  
+
   const title = createUniqueTitle(property, propertyId);
-  
+
   // Create unique meta description by combining multiple property details
   const createUniqueDescription = (prop: any, id: string) => {
     const location = prop?.city_label || 'Colombia';
-    const neighborhood = prop?.neighbourhood || prop?.address || 'exclusiva zona';
+    const neighborhood = prop?.zone_label || '';
+    const displayLocation = [...new Set([neighborhood, location].filter(Boolean))].join(', ');
     const price = prop?.rent_price || prop?.sale_price;
     const bedrooms = prop?.bedrooms;
     const bathrooms = prop?.bathrooms;
     const area = prop?.area;
-    const propertyType = prop?.type_property_label || 'propiedad';
-    
+    const propertyType = prop?.property_type_label || 'propiedad';
+
     let description = '';
-    
+
     // Build unique description based on available data
     if (price && bedrooms) {
-      description = `${propertyType} con ${bedrooms} ${bedrooms === '1' ? 'habitación' : 'habitaciones'} en ${neighborhood}, ${location}. `;
+      description = `${propertyType} con ${bedrooms} ${bedrooms === '1' ? 'habitación' : 'habitaciones'} en ${displayLocation}. `;
     } else if (bedrooms) {
-      description = `${propertyType} de ${bedrooms} ${bedrooms === '1' ? 'habitación' : 'habitaciones'} ubicada en ${neighborhood}, ${location}. `;
+      description = `${propertyType} de ${bedrooms} ${bedrooms === '1' ? 'habitación' : 'habitaciones'} ubicada en ${displayLocation}. `;
     } else {
-      description = `${propertyType} exclusiva en ${neighborhood}, ${location}. `;
+      description = `${propertyType} en ${displayLocation}. `;
     }
-    
+
     if (area) {
       description += `Área de ${area}m². `;
     }
-    
+
     if (bathrooms) {
       description += `${bathrooms} ${bathrooms === '1' ? 'baño' : 'baños'}. `;
     }
-    
+
     if (price) {
       description += `Precio: ${new Intl.NumberFormat('es-CO', { style: 'currency', currency: prop?.iso_currency || 'COP' }).format(price)}. `;
     }
-    
+
     // Add unique identifier to ensure uniqueness
     description += `Código Hospelia: ${id}. `;
-    
+
     // Add call to action
-    description += 'Reserva ahora con Hospelia, la plataforma confiable de alojamientos en Colombia.';
-    
+    description += 'Consulta la propiedad con Hospelia.';
+
     // Limit to 160 characters for SEO
     if (description.length > 160) {
       description = description.substring(0, 157) + '...';
     }
-    
+
     return description;
   };
-  
+
   const description = createUniqueDescription(property, propertyId);
   const ogImage = property?.main_image?.url || '/zona-default.jpg';
 

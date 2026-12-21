@@ -16,7 +16,6 @@ export const metadata: Metadata = {
 export default function GraciasPage() {
   return (
     <div className="bg-gray-50 min-h-screen font-sans">
-      <Header />
       
       {/* Hero Section Simplificado y Centrado */}
       <section className="bg-gradient-to-br from-blue-600 via-blue-500 to-indigo-600 text-white min-h-[60vh] flex flex-col justify-center items-center relative text-center px-4">

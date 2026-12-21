@@ -1,0 +1,66 @@
+.section { min-width: 0; margin-top: clamp(2.5rem, 6vw, 4.5rem); }
+.head { display: flex; align-items: center; justify-content: space-between; gap: .5rem 1rem; flex-wrap: wrap; margin-bottom: 1.125rem; }
+.head h2 { margin: 0; font-size: clamp(1.25rem, 2vw, 1.5rem); font-weight: 800; letter-spacing: -.026em; color: #102c52; }
+.controls { display: flex; align-items: center; gap: .4rem; font-size: .8125rem; color: #42546b; font-variant-numeric: tabular-nums; }
+.controls span { margin-inline-end: .35rem; white-space: nowrap; }
+.controls button {
+  display: grid;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  border: 0;
+  border-radius: 50%;
+  background: #f0f3f7;
+  color: #102c52;
+  cursor: pointer;
+}
+.controls button:hover:enabled { background: #e3ebf7; }
+.controls button:disabled { opacity: .42; cursor: default; }
+
+.rail {
+  --gap: 1rem;
+  --columns: 2;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - (var(--columns) - 1) * var(--gap)) / var(--columns));
+  gap: var(--gap);
+  padding: 3px 0 5px;
+  margin: 0;
+  list-style: none;
+  overflow-x: auto;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+}
+.rail::-webkit-scrollbar { display: none; }
+.rail > li { min-width: 0; scroll-snap-align: start; }
+.card { display: block; min-width: 0; }
+.card:hover h3 { text-decoration: underline; text-underline-offset: .18em; }
+.card:focus-visible { outline: 2px solid #1956bf; outline-offset: -2px; border-radius: 10px; }
+.controls button:focus-visible { outline: 2px solid #1956bf; outline-offset: 2px; }
+.photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #edf1f5;
+}
+.photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.title {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  margin: .55rem 0 0;
+  font-size: .875rem;
+  font-weight: 750;
+  line-height: 1.3;
+  color: #102c52;
+}
+.rate { color: #53637a; margin: .22rem 0 0; font-size: .8125rem; line-height: 1.35; }
+
+@media (min-width: 720px) { .rail { --columns: 3; --gap: 1.15rem; } }
+@media (min-width: 960px) { .rail { --columns: 4; } }
+@media (min-width: 1200px) { .rail { --columns: 5; } }
+@media (max-width: 390px) { .rail { --gap: .65rem; } }
