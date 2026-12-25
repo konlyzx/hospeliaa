@@ -23,7 +23,7 @@
   --color-accent: var(--accent);
   --color-card-bg: var(--card-bg);
   --color-border: var(--border-color);
-  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-sans: var(--font-satoshi), system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
 }
 
@@ -343,4 +343,46 @@ html {
 .animate-scroll:hover {
   animation-play-state: paused;
 }
+}
+
+[data-floating-shortcut] { transition-property: background-color, box-shadow, transform, opacity; }
+
+/* Keep short-lived site popovers above floating launchers, not above dialogs. */
+body:has([data-hero-search-open="true"], [data-property-preview]) [data-floating-shortcut] {
+  z-index: 5;
+}
+
+/* One dock for WhatsApp and the assistant, with room for the phone's home indicator. */
+:root {
+  --hospelia-shortcut-size: 56px;
+  --hospelia-shortcut-gap: 8px;
+  --hospelia-shortcut-right: max(24px, calc(env(safe-area-inset-right, 0px) + 12px));
+  --hospelia-shortcut-bottom: max(24px, calc(env(safe-area-inset-bottom, 0px) + 8px));
+}
+@media (max-width: 767px) {
+  :root {
+    --hospelia-shortcut-size: 48px;
+    --hospelia-shortcut-right: max(12px, calc(env(safe-area-inset-right, 0px) + 8px));
+    --hospelia-shortcut-bottom: max(12px, calc(env(safe-area-inset-bottom, 0px) + 8px));
+  }
+}
+[data-whatsapp-launcher] {
+  position: fixed;
+  right: var(--hospelia-shortcut-right);
+  bottom: var(--hospelia-shortcut-bottom);
+  width: var(--hospelia-shortcut-size);
+  height: var(--hospelia-shortcut-size);
+  display: grid;
+  place-items: center;
+}
+[data-whatsapp-panel] {
+  right: var(--hospelia-shortcut-right);
+  bottom: calc(var(--hospelia-shortcut-bottom) + var(--hospelia-shortcut-size) + 12px);
+  width: min(384px, calc(100vw - var(--hospelia-shortcut-right) - 12px));
+  max-height: calc(100dvh - var(--hospelia-shortcut-bottom) - var(--hospelia-shortcut-size) - 24px);
+  overflow: auto;
+}
+
+@media (max-width: 767px) {
+  [data-whatsapp-panel] { left: max(12px, env(safe-area-inset-left, 0px)); width: auto; }
 }

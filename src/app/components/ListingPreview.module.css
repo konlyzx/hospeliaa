@@ -1,0 +1,70 @@
+
+.previewButton {
+  position: absolute;
+  z-index: 2;
+  bottom: 8px;
+  left: 8px;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 8px;
+  background: #fff;
+  color: #102c52;
+  cursor: pointer;
+}
+.previewButton:hover { background: #edf3ff; color: #184db2; }
+.panel {
+  position: fixed;
+  z-index: 80;
+  visibility: hidden;
+  inset: 0 auto auto 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: #fff;
+  color: #102c52;
+  border: 1px solid #e2ebf5;
+  border-radius: 10px;
+  box-shadow: 0 14px 40px #102c5238;
+  animation: appearPreview 170ms ease-out;
+}
+@keyframes appearPreview { from { opacity: 0; } }
+.photo { position: relative; aspect-ratio: 1.68; background: #edf2fa; overflow: hidden; }
+.photo img { width: 100%; height: 100%; object-fit: cover; animation: appearPreview 230ms ease-out; }
+.photo img[data-cached] { animation: none; }
+.close, .gallery button {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 7px;
+  background: #fff;
+  color: #102c52;
+  cursor: pointer;
+}
+.close { position: absolute; right: 8px; top: 8px; }
+.gallery {
+  position: absolute;
+  inset: auto 8px 8px auto;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px;
+  border-radius: 8px;
+  background: rgb(255 255 255 / .94);
+  font-size: .78rem;
+  font-weight: 700;
+}
+.gallery span { min-width: 32px; text-align: center; }
+.gallery button:hover, .close:hover { background: #eaf1ff; }
+.body { padding: 14px 16px; }
+.body h3 { font-weight: 760; line-height: 1.2; font-size: 1.13rem; margin: 0 0 10px; }
+.body h4 { font-size: .84rem; font-weight: 750; margin: 10px 0 4px; }
+.body p { margin: 0; color: #536880; font-size: .86rem; line-height: 1.4; }
+.features { display: flex; flex-wrap: wrap; gap: 5px; padding: 0; margin: 0; list-style: none; }
+.features li { font-size: .75rem; border-radius: 6px; background: #edf3ff; color: #163d71; padding: 4px 7px; }
+.detail { display: inline-flex; gap: 5px; align-items: center; margin-top: 10px; min-height: 32px; color: #1d4ed8; font-size: .86rem; font-weight: 730; }
+.detail:hover { text-decoration: underline; }
+.panel :focus-visible, .previewButton:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .panel, .photo img { animation: none; } }
+

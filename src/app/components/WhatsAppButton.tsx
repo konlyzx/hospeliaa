@@ -1,105 +1,67 @@
 "use client";
 
-import React, { useState } from 'react';
-import { FaWhatsapp } from 'react-icons/fa';
-import { IoMdClose } from 'react-icons/io';
-import { motion, AnimatePresence } from 'framer-motion';
-import { trackWhatsAppConversion } from '@/utils/googleAds';
+import { useEffect, useId, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
+import { ArrowUpRight, X } from "lucide-react";
+import { FaWhatsapp } from "react-icons/fa";
+import { useLanguage } from "@/contexts/LanguageContext";
+import { trackWhatsAppConversion } from "@/utils/googleAds";
+import { activateFloatingPanel, useFloatingDismiss } from "./useFloatingDismiss";
+import styles from "./WhatsAppButton.module.css";
 
-const WhatsAppButton = () => {
-  const [isModalOpen, setIsModalOpen] = useState(false);
+const whatsappLink = "https://wa.me/573017546634?text=" + encodeURIComponent("Hola, me interesa consultar por un alojamiento de Hospelia en Cali.");
 
-  const whatsappLink = "https://api.whatsapp.com/send?phone=573017546634&text=%C2%A1Hola,%20equipo%20de%20HOSPELIA!%20Estoy%20buscando%20alquilar%20un%20apartamento%20amoblado%20en%20Cali%20quisiera%20m%C3%A1s%20INFORMACI%C3%93N.";
+export default function WhatsAppButton() {
+  const { language } = useLanguage();
+  const en = language === "en";
+  const id = useId();
+  const pathname = usePathname();
+  const launcher = useRef<HTMLButtonElement>(null);
+  const closeButton = useRef<HTMLButtonElement>(null);
+  const panel = useRef<HTMLElement>(null);
+  const [open, setOpen] = useState(false);
 
-  const modalVariants = {
-    hidden: {
-      opacity: 0,
-      y: 50, // Empieza un poco abajo
-      scale: 0.95,
-      transition: { duration: 0.3, ease: "easeOut" }
-    },
-    visible: {
-      opacity: 1,
-      y: 0,
-      scale: 1,
-      transition: { duration: 0.3, ease: "easeIn" }
-    },
-    exit: {
-      opacity: 0,
-      y: 50,
-      scale: 0.95,
-      transition: { duration: 0.2, ease: "easeOut" }
-    }
-  };
+  function close(restoreFocus = true) {
+    setOpen(false);
+    if (restoreFocus) launcher.current?.focus({ preventScroll: true });
+  }
 
-  const buttonIconVariants = {
-    closed: { rotate: 0 },
-    open: { rotate: 180 }
-  };
+  useFloatingDismiss("whatsapp", open, launcher, panel, close);
+
+  useEffect(() => {
+    if (!open) return;
+    const frame = requestAnimationFrame(() => closeButton.current?.focus({ preventScroll: true }));
+    return () => cancelAnimationFrame(frame);
+  }, [open]);
+
+  useEffect(() => { setOpen(false); }, [pathname]);
+
+  function toggle() {
+    if (open) return close();
+    activateFloatingPanel("whatsapp");
+    setOpen(true);
+  }
 
   return (
     <>
-      <AnimatePresence>
-        {isModalOpen && (
-          <motion.div
-            key="whatsapp-modal"
-            variants={modalVariants}
-            initial="hidden"
-            animate="visible"
-            exit="exit"
-            className="fixed bottom-40 md:bottom-24 right-6 w-80 md:w-96 bg-white rounded-xl shadow-2xl p-0 overflow-hidden z-[1000] cursor-pointer"
-          >
-            <div className="bg-green-500 text-white p-4">
-              <div className="flex items-center mb-2">
-                <FaWhatsapp size={24} className="mr-3" />
-                <h3 className="text-lg font-semibold">Iniciar una conversación</h3>
-              </div>
-              <p className="text-sm">
-                ¡Hola! Haga clic en uno de nuestros miembros a continuación para chatear por WhatsApp
-              </p>
-            </div>
-            <div className="p-4">
-              <p className="text-xs text-gray-500 mb-3 text-center">
-                El equipo suele responder en unos minutos.
-              </p>
-              <a
-                href={whatsappLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center p-3 bg-gray-50 hover:bg-gray-100 rounded-lg border border-gray-200 transition-colors duration-200 group"
-                onClick={() => {
-                  setIsModalOpen(false);
-                  trackWhatsAppConversion(whatsappLink);
-                }}
-              >
-                <div className="w-1.5 h-10 bg-green-500 rounded-full mr-3"></div>
-                <FaWhatsapp size={28} className="text-green-500 mr-3" />
-                <div className="flex-grow">
-                  <p className="font-semibold text-gray-800 group-hover:text-green-600">Asesoría Hospelia</p>
-                  <p className="text-sm text-gray-600">Asesoría Hospelia</p>
-                </div>
-                <FaWhatsapp size={20} className="text-green-400" />
-              </a>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      <button
-        onClick={() => setIsModalOpen(!isModalOpen)}
-        className="fixed bottom-24 md:bottom-6 right-6 bg-green-500 text-white p-4 rounded-full shadow-lg hover:bg-green-600 transition-all duration-300 ease-out z-[1001] focus:outline-none transform hover:scale-110 active:scale-100"
-        aria-label={isModalOpen ? "Cerrar modal de WhatsApp" : "Abrir chat de WhatsApp"}
-      >
-        <motion.div
-          variants={buttonIconVariants}
-          animate={isModalOpen ? "open" : "closed"}
-          transition={{ duration: 0.3 }}
-        >
-          {isModalOpen ? <IoMdClose size={24} /> : <FaWhatsapp size={24} />}
-        </motion.div>
+      <button ref={launcher} type="button" className={styles.launcher} data-floating-shortcut
+        onClick={toggle} aria-expanded={open} aria-controls={id}
+        aria-label={open ? (en ? "Close WhatsApp options" : "Cerrar opciones de WhatsApp") : (en ? "Contact on WhatsApp" : "Contactar por WhatsApp")}>
+        {open ? <X size={22} aria-hidden /> : <FaWhatsapp size={25} aria-hidden />}
       </button>
+      <section ref={panel} id={id} className={styles.panel} role="dialog" aria-labelledby={id + "-title"}
+        data-open={open} aria-hidden={!open} inert={!open}>
+        <header>
+          <span className={styles.mark}><FaWhatsapp size={20} aria-hidden /></span>
+          <h2 id={id + "-title"}>{en ? "Hospelia on WhatsApp" : "Hospelia por WhatsApp"}</h2>
+          <button ref={closeButton} type="button" className={styles.close}
+            aria-label={en ? "Close WhatsApp panel" : "Cerrar panel de WhatsApp"} onClick={() => close()}><X size={20} aria-hidden /></button>
+        </header>
+        <p>{en ? "Ask our team about a stay, availability or an existing booking." : "Consulta con el equipo por un alojamiento, disponibilidad o una reserva."}</p>
+        <a href={whatsappLink} target="_blank" rel="noopener noreferrer" onClick={() => { close(false); trackWhatsAppConversion(whatsappLink); }}>
+          {en ? "Open WhatsApp" : "Abrir WhatsApp"}<ArrowUpRight size={16} aria-hidden />
+        </a>
+      </section>
     </>
   );
-};
-
-export default WhatsAppButton; 
+}

@@ -1,0 +1,95 @@
+.holidaySprite {
+  --sprite-frame: 20px;
+  width: var(--sprite-frame);
+  height: var(--sprite-frame);
+  position: absolute;
+  inset-inline-start: -8.5px;
+  top: -5.8px;
+  z-index: 1;
+  pointer-events: none;
+  background: url("/img/hospelia-holiday-sprite.svg") no-repeat 0 0 / 2400% 100%;
+  opacity: 0;
+  animation: holidayFrames 920ms steps(23, end) both, holidayVisibility 1450ms linear both;
+}
+@keyframes holidayFrames {
+  to { background-position-x: calc(-23 * var(--sprite-frame)); }
+}
+@keyframes holidayVisibility {
+  0%, 82% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .holidaySprite {
+    animation: holidayVisibility 1450ms linear both;
+    background-position-x: calc(-23 * var(--sprite-frame));
+  }
+}
+
+.siteHeader {
+  --site-gutter: clamp(8px, 1.35vw, 24px);
+  position: fixed;
+  z-index: 50;
+  inset: 0 0 auto;
+  color: #102c52;
+  background: rgb(255 255 255 / .7);
+  backdrop-filter: blur(24px);
+  transition: top .24s ease, background-color .24s ease, color .24s ease;
+}
+.siteHeader[data-over-image] {
+  top: calc(var(--site-gutter) + 8px);
+  background: transparent;
+  backdrop-filter: none;
+  color: #fff;
+}
+.siteHeader[data-over-image] .logo { filter: brightness(0) invert(1); }
+.headerInner {
+  padding: 0 calc(var(--site-gutter) + clamp(10px, 2.7vw, 40px));
+}
+.headerInner > div { height: clamp(57px, 4.9vw, 69px); }
+.navigation {
+  display: none;
+  isolation: isolate;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: clamp(246px, 26vw, 310px);
+  padding: 4px;
+  border: 0;
+  border-radius: 999px;
+  background: rgb(224 232 243 / .56);
+  color: #102c52;
+}
+.siteHeader[data-over-image] .navigation {
+  background: rgb(12 26 45 / .38);
+  backdrop-filter: blur(12px);
+  color: #fff;
+}
+.navLink {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 39px;
+  font-size: .875rem;
+  font-weight: 650;
+  white-space: nowrap;
+  border-radius: 999px;
+}
+.navLink[aria-current] { color: #1548a3; }
+.navRail { position: absolute; inset: 4px; pointer-events: none; }
+.navActive {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: calc(100% / 3);
+  border-radius: 999px;
+  background: #fff;
+  opacity: 1;
+  transition: transform 250ms cubic-bezier(.22,.78,.22,1), opacity 150ms ease;
+}
+.navActive[data-visible="false"] { opacity: 0; }
+.navLabel { position: relative; }
+.menuToggle { color: inherit; background: rgb(88 130 189 / .10); }
+.siteHeader[data-over-image] .menuToggle { background: rgb(255 255 255 / .14); }
+@media (min-width: 768px) { .navigation { display: grid; } }
+@media (prefers-reduced-motion: reduce) { .siteHeader, .navActive { transition: none; } }

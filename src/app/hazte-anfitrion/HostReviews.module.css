@@ -1,0 +1,24 @@
+.section { color: #102c52; max-width: 896px; margin: auto; padding: clamp(2rem, 5vw, 4rem) 1rem; }
+.heading { text-align: center; margin-bottom: 1.25rem; }
+.heading h2 { margin: 0; font-size: clamp(1.45rem, 3vw, 2rem); font-weight: 800; letter-spacing: -.035em; line-height: 1.2; }
+.rating { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .4rem; margin: .5rem 0 0; font-size: .875rem; color: #52657d; }
+.rating svg, .stars { color: #b56803; }
+.rating strong { color: #102c52; }
+.card { border: 1px solid #e1e8f0; border-radius: 10px; padding: clamp(.9rem, 3vw, 1.5rem); background: white; }
+.viewport { overflow: hidden; }
+.track { display: flex; width: 100%; transition: transform .26s ease; }
+.slide { flex: 0 0 100%; min-width: 0; }
+.author { display: flex; align-items: center; gap: .7rem; }
+.author h3 { margin: 0; font-size: 1rem; font-weight: 800; }
+.author p { margin: .13rem 0 0; color: #52657d; font-size: .8125rem; }
+.initial { display: grid; place-items: center; flex: 0 0 40px; height: 40px; border-radius: 50%; background: #eef4ff; color: #1956bf; font-weight: 800; }
+.stars { display: flex; gap: .16rem; margin-top: .9rem; }
+.slide blockquote { margin: .5rem 0 1rem; font-size: clamp(.98rem, 2vw, 1.125rem); line-height: 1.5; }
+.footer { display: flex; align-items: center; justify-content: space-between; gap: .6rem; flex-wrap: wrap; border-top: 1px solid #e1e8f0; padding-top: .65rem; }
+.footer a { display: inline-flex; align-items: center; gap: .25rem; font-size: .875rem; font-weight: 700; color: #1956bf; }
+.footer a:hover { text-decoration: underline; text-underline-offset: .15em; }
+.controls { display: flex; align-items: center; gap: .4rem; margin-left: auto; font-size: .8125rem; color: #52657d; white-space: nowrap; }
+.controls button { display: grid; width: 40px; height: 40px; place-items: center; border-radius: 8px; color: #102c52; background: #f0f3f7; cursor: pointer; }
+.controls button:hover { background: #eaf1fc; }
+.footer :is(button,a):focus-visible { outline: 2px solid #1956bf; outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .track { transition: none; } }

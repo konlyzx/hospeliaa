@@ -1,468 +1,289 @@
 "use client";
 
-import React, { useState, useRef, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useEffect, useId, useRef, useState, type FormEvent } from "react";
+import { ArrowUp, ArrowUpRight, X } from "lucide-react";
+import Image from "next/image";
+import { usePathname } from "next/navigation";
+import { activateFloatingPanel, useFloatingDismiss } from "./useFloatingDismiss";
+import { useLanguage } from "@/contexts/LanguageContext";
+import styles from "./Chatbot.module.css";
+import { areaFrom, budgetFrom, findLodgings, type CatalogPreferences } from "./chatbot-catalog";
 
-interface Message {
-  id: string;
-  text: string;
-  isUser: boolean;
-  timestamp: Date;
-  quickReplies?: QuickReply[];
-}
+type Intent = "catalog" | "zones" | "north" | "south" | "booking" | "price" | "amenities" | "pets" | "host" | "contact" | "fallback";
+type Action = { label: string; href: string };
+type Reply = { text: string; actions?: Action[] };
+type Message = { id: number; question: string; intent: Intent; answer?: Reply; looking?: boolean };
+type Reveal = { id: number; fraction: number };
 
-interface QuickReply {
-  id: string;
-  text: string;
-  value: string;
-}
-
-interface ChatbotKnowledge {
-  [key: string]: {
-    response: string;
-    quickReplies?: QuickReply[];
-  };
-}
-
-const hospeliaChatbot: ChatbotKnowledge = {
-  // Saludo inicial
-  "inicio": {
-    response: "¡Hola! 😊 Soy el asistente virtual de **Hospelia**.\n\nTe ayudo con información sobre nuestros apartamentos amoblados en Cali. ¿Qué te interesa saber?",
-    quickReplies: [
-      { id: "precios", text: "💰 Ver precios", value: "precios" },
-      { id: "ubicaciones", text: "📍 Ubicaciones", value: "zonas" },
-      { id: "servicios", text: "🏨 Servicios", value: "servicios" },
-      { id: "reservar", text: "📅 Cómo reservar", value: "como reservar" }
-    ]
+const replies: Record<"es" | "en", Record<Intent, Reply>> = {
+  es: {
+    catalog: { text: "Empieza por el catálogo. Puedes filtrar por zona y presupuesto, y comparar las opciones en la ficha de cada alojamiento.", actions: [{ label: "Ver alojamientos", href: "/#propiedades" }] },
+    zones: { text: "Puedes explorar el norte o el sur de Cali desde el catálogo.", actions: [{ label: "Norte de Cali", href: "/#propiedades/norte" }, { label: "Sur de Cali", href: "/#propiedades/sur" }] },
+    north: { text: "Aquí puedes ver las opciones del norte de Cali que aparecen en el catálogo.", actions: [{ label: "Ver norte de Cali", href: "/#propiedades/norte" }] },
+    south: { text: "Aquí puedes ver las opciones del sur de Cali que aparecen en el catálogo.", actions: [{ label: "Ver sur de Cali", href: "/#propiedades/sur" }] },
+    booking: { text: "Abre la ficha del alojamiento y consulta por tus fechas. Si ya reservaste, el equipo puede ayudarte a revisar las condiciones de tu reserva.", actions: [{ label: "Ver alojamientos", href: "/#propiedades" }, { label: "Contactar al equipo", href: "/contacto" }] },
+    price: { text: "El precio publicado aparece en cada ficha. Antes de reservar, confirma con el equipo el total para tus fechas y qué incluye.", actions: [{ label: "Ver de menor a mayor precio", href: "/#propiedades/menor-precio" }] },
+    amenities: { text: "El mobiliario, el internet y otros servicios dependen del alojamiento. Revisa su ficha y confirma con el equipo lo que necesitas antes de reservar.", actions: [{ label: "Ver alojamientos", href: "/#propiedades" }] },
+    pets: { text: "La política de mascotas puede variar por alojamiento. Consulta con el equipo indicando la propiedad y el tipo de mascota.", actions: [{ label: "Contactar al equipo", href: "/contacto" }] },
+    host: { text: "En Hazte anfitrión puedes compartir los datos de tu propiedad para que el equipo revise tu solicitud.", actions: [{ label: "Hazte anfitrión", href: "/hazte-anfitrion" }] },
+    contact: { text: "Puedes hablar con el equipo por WhatsApp o ver todos los canales de contacto.", actions: [{ label: "Abrir WhatsApp", href: "https://wa.me/573017546634" }, { label: "Ver contacto", href: "/contacto" }] },
+    fallback: { text: "No tengo una respuesta segura para esa consulta. Prueba con «precios», «zonas» o «reservas», o pregunta al equipo de Hospelia.", actions: [{ label: "Contactar al equipo", href: "/contacto" }] },
   },
-
-  // Información de precios
-  "precios": {
-    response: "💰 **Nuestros Precios Mensuales:**\n\n🏠 **Zona Norte:** $3,000,000 - $4,500,000\n🏠 **Zona Sur:** $3,500,000 - $4,300,000\n🏠 **Zona Oeste:** $3,800,000 aprox.\n\n✨ *Todos incluyen servicios y están completamente amoblados*",
-    quickReplies: [
-      { id: "zona_norte", text: "🌟 Zona Norte", value: "zona norte" },
-      { id: "zona_sur", text: "🌆 Zona Sur", value: "zona sur" },
-      { id: "incluye", text: "❓ ¿Qué incluye?", value: "servicios" },
-      { id: "reservar", text: "📞 Contactar", value: "contacto" }
-    ]
+  en: {
+    catalog: { text: "Start with the catalog. You can filter by area or budget and compare options on their listing pages.", actions: [{ label: "Browse properties", href: "/#propiedades" }] },
+    zones: { text: "You can browse listings in the north or south of Cali.", actions: [{ label: "North Cali", href: "/#propiedades/norte" }, { label: "South Cali", href: "/#propiedades/sur" }] },
+    north: { text: "Here are the listings in the north of Cali.", actions: [{ label: "Browse North Cali", href: "/#propiedades/norte" }] },
+    south: { text: "Here are the listings in the south of Cali.", actions: [{ label: "Browse South Cali", href: "/#propiedades/sur" }] },
+    booking: { text: "Open the listing and ask about your dates. If you've already booked, the team can help you check your booking terms.", actions: [{ label: "Browse properties", href: "/#propiedades" }, { label: "Contact the team", href: "/contacto" }] },
+    price: { text: "Check the advertised price on the listing. Before booking, confirm the total for your dates and what it includes.", actions: [{ label: "Browse by lowest price", href: "/#propiedades/menor-precio" }] },
+    amenities: { text: "Furnishings, Wi-Fi and other amenities vary by listing. Check the property details and confirm what you need before booking.", actions: [{ label: "Browse properties", href: "/#propiedades" }] },
+    pets: { text: "Pet policies depend on the property. Tell the team which listing you’re considering and what kind of pet you have.", actions: [{ label: "Contact the team", href: "/contacto" }] },
+    host: { text: "Share your property information on the host page and the team will review your request.", actions: [{ label: "Become a host", href: "/hazte-anfitrion" }] },
+    contact: { text: "You can reach the team on WhatsApp or view all contact options.", actions: [{ label: "Open WhatsApp", href: "https://wa.me/573017546634" }, { label: "Contact options", href: "/contacto" }] },
+    fallback: { text: "I don’t have a reliable answer for that. Try asking about prices, areas or bookings, or contact the Hospelia team.", actions: [{ label: "Contact the team", href: "/contacto" }] },
   },
-
-  // Zonas
-  "zonas": {
-    response: "📍 **Nuestras Ubicaciones en Cali:**\n\n🌟 **Zona Norte** - 4 propiedades\n• La Flora Norte\n• San Vicente\n\n🌆 **Zona Sur** - 19 propiedades\n• Bochalema\n• Valle del Lili\n\n🏙️ **Zona Oeste** - 1 propiedad\n\n*Todas en las zonas más exclusivas de la ciudad*",
-    quickReplies: [
-      { id: "zona_norte_info", text: "🌟 Ver Zona Norte", value: "zona norte" },
-      { id: "zona_sur_info", text: "🌆 Ver Zona Sur", value: "zona sur" },
-      { id: "precios_zona", text: "💰 Precios por zona", value: "precios" },
-      { id: "mascotas", text: "🐕 ¿Permiten mascotas?", value: "mascotas" }
-    ]
-  },
-
-  "zona norte": {
-    response: "🌟 **Zona Norte de Cali:**\n\n🏠 **4 propiedades disponibles**\n📍 Ubicaciones: La Flora Norte, San Vicente\n💰 Precios: $3,000,000 - $4,500,000/mes\n\n✨ Apartamentos modernos con excelente conectividad y cerca de centros comerciales",
-    quickReplies: [
-      { id: "caracteristicas", text: "🏠 Características", value: "amoblados" },
-      { id: "servicios", text: "🏨 Servicios incluidos", value: "servicios" },
-      { id: "otras_zonas", text: "📍 Otras zonas", value: "zonas" },
-      { id: "reservar", text: "📞 Quiero reservar", value: "como reservar" }
-    ]
-  },
-
-  "zona sur": {
-    response: "🌆 **Zona Sur de Cali:**\n\n🏠 **19 propiedades disponibles**\n📍 Ubicaciones: Bochalema, Valle del Lili\n💰 Precios: $3,500,000 - $4,300,000/mes\n\n✨ Nuestra mayor oferta, zona premium con excelente infraestructura",
-    quickReplies: [
-      { id: "disponibilidad", text: "📅 Disponibilidad", value: "visita" },
-      { id: "servicios", text: "🏨 ¿Qué incluye?", value: "servicios" },
-      { id: "otras_zonas", text: "📍 Otras zonas", value: "zonas" },
-      { id: "contacto", text: "📞 Contactar ahora", value: "contacto" }
-    ]
-  },
-
-  // Servicios
-  "servicios": {
-    response: "🏨 **Servicios Incluidos:**\n\n✅ Apartamentos completamente amoblados\n✅ Internet de alta velocidad\n✅ Servicios públicos incluidos\n✅ Mantenimiento y seguridad\n✅ Limpieza según la unidad\n✅ **100% Pet-friendly** 🐕\n\n*Todo incluido como un hotel, pero con la privacidad de tu hogar*",
-    quickReplies: [
-      { id: "mascotas_info", text: "🐕 Info mascotas", value: "mascotas" },
-      { id: "amoblado", text: "🛏️ ¿Qué incluye amoblado?", value: "amoblados" },
-      { id: "contrato", text: "📄 Duración contrato", value: "contrato" },
-      { id: "reservar", text: "📅 Quiero reservar", value: "como reservar" }
-    ]
-  },
-
-  "mascotas": {
-    response: "🐕 **¡Sí, somos Pet-Friendly!**\n\n✅ Aceptamos mascotas en **TODOS** nuestros apartamentos\n✅ Sin restricciones de tamaño o raza\n✅ Ambiente seguro para tu mascota\n✅ Espacios apropiados para paseos\n\n*¡Tu familia completa es bienvenida en Hospelia!* 🐾",
-    quickReplies: [
-      { id: "requisitos_mascotas", text: "📋 ¿Hay requisitos?", value: "contrato" },
-      { id: "zonas_mascotas", text: "📍 Mejores zonas", value: "zonas" },
-      { id: "servicios", text: "🏨 Otros servicios", value: "servicios" },
-      { id: "reservar", text: "📞 Reservar ahora", value: "contacto" }
-    ]
-  },
-
-  // Proceso de reserva
-  "como reservar": {
-    response: "📅 **Proceso de Reserva (4 pasos):**\n\n1️⃣ **Elige** tu apartamento ideal\n2️⃣ **Reserva** con solo unos clics\n3️⃣ **Paga** de manera segura\n4️⃣ **Disfruta** tu nueva experiencia\n\n⚡ *Proceso rápido y seguro garantizado*",
-    quickReplies: [
-      { id: "contacto_directo", text: "📞 Hablar con asesor", value: "contacto" },
-      { id: "visita", text: "👀 Agendar visita", value: "visita" },
-      { id: "pago", text: "💳 Formas de pago", value: "pago anticipado" },
-      { id: "duracion", text: "📄 Duración mínima", value: "contrato" }
-    ]
-  },
-
-  "contrato": {
-    response: "📄 **Información del Contrato:**\n\n⏰ **Duración mínima:** 1 mes\n💳 **Pago anticipado** asegura tu reserva\n📋 Flexibilidad para tus necesidades\n✅ Contrato transparente y claro\n\n*Nos adaptamos a tu situación específica*",
-    quickReplies: [
-      { id: "pago_info", text: "💳 Info de pagos", value: "pago anticipado" },
-      { id: "visita", text: "👀 Ver antes de firmar", value: "visita" },
-      { id: "contacto", text: "📞 Hablar con asesor", value: "contacto" },
-      { id: "servicios", text: "🏨 ¿Qué incluye?", value: "servicios" }
-    ]
-  },
-
-  "visita": {
-    response: "👀 **¡Por supuesto puedes visitarnos!**\n\n✅ Agenda una visita **sin compromiso**\n✅ Conoce el apartamento en persona\n✅ Confirma que es ideal para ti\n✅ Resuelve todas tus dudas\n\n*Ver es creer - ¡Te esperamos!* 🏠",
-    quickReplies: [
-      { id: "contacto_visita", text: "📞 Agendar ahora", value: "contacto" },
-      { id: "horarios", text: "🕐 ¿Horarios?", value: "contacto" },
-      { id: "requisitos", text: "📋 ¿Qué necesito?", value: "contrato" },
-      { id: "zonas", text: "📍 Ver ubicaciones", value: "zonas" }
-    ]
-  },
-
-  // Contacto
-  "contacto": {
-    response: "📞 **Contáctanos Ahora:**\n\n📱 **WhatsApp/Teléfono:** (+57) 301 7546 634\n📧 **Email:** hospelia007@gmail.com\n\n⚡ **Respuesta rápida garantizada**\n🕐 Horario de atención: Lunes a Domingo\n\n*¡Estamos aquí para ayudarte!*",
-    quickReplies: [
-      { id: "whatsapp", text: "💬 Abrir WhatsApp", value: "whatsapp" },
-      { id: "email", text: "📧 Enviar email", value: "email" },
-      { id: "mas_info", text: "ℹ️ Más información", value: "servicios" },
-      { id: "inicio", text: "🏠 Menú principal", value: "inicio" }
-    ]
-  },
-
-  "whatsapp": {
-    response: "💬 **¡Perfecto!**\n\nTe voy a conectar con nuestro WhatsApp donde un asesor real te atenderá inmediatamente.\n\n📱 **Número:** (+57) 301 7546 634\n\n*¡Haz clic en el botón verde de WhatsApp! 🟢*",
-    quickReplies: [
-      { id: "email_alt", text: "📧 Prefiero email", value: "email" },
-      { id: "mas_preguntas", text: "❓ Más preguntas", value: "inicio" },
-      { id: "servicios", text: "🏨 Ver servicios", value: "servicios" }
-    ]
-  }
 };
 
-const Chatbot: React.FC = () => {
-  const [isOpen, setIsOpen] = useState(false);
-  const [messages, setMessages] = useState<Message[]>([
-    {
-      id: '1',
-      text: hospeliaChatbot.inicio.response,
-      isUser: false,
-      timestamp: new Date(),
-      quickReplies: hospeliaChatbot.inicio.quickReplies
-    }
-  ]);
-  const [inputText, setInputText] = useState('');
-  const [isTyping, setIsTyping] = useState(false);
-  const messagesEndRef = useRef<HTMLDivElement>(null);
+function findIntent(question: string): Intent {
+  const query = question.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  if (/\b(mascot\w*|perr\w*|gat\w*|pets?|dogs?|cats?)\b/.test(query)) return "pets";
+  if (/\b(whatsapp|contact\w*|asesor\w*|telefono|llamar|correo|email|phone)\b/.test(query)) return "contact";
+  if (/\b(anfitrion\w*|publicar|anunciar|host|hosting)\b/.test(query)) return "host";
+  if (/\b(preci\w*|cuanto|cost\w*|presupuesto|prices?|budget)\b/.test(query)) return "price";
+  if (/\b(servicio\w*|amoblado\w*|internet|wifi|parqueadero|parking|amenities)\b/.test(query)) return "amenities";
+  if (/\b(reserv\w*|disponib\w*|fecha\w*|cancel\w*|visit\w*|book\w*|dates?|availab\w*)\b/.test(query)) return "booking";
+  if (/\b(norte|north)\b/.test(query)) return "north";
+  if (/\b(sur|south)\b/.test(query)) return "south";
+  if (/\b(zona\w*|barri\w*|ubicac\w*|donde|area\w*|neighborhood\w*|location\w*)\b/.test(query)) return "zones";
+  if (/\b(alojamiento\w*|apartamento\w*|catalogo|alquiler|rent\w*|apartments?|catalog|propiedad\w*|listings?)\b/.test(query)) return "catalog";
+  return "fallback";
+}
 
-  const scrollToBottom = () => {
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-  };
+function Mascot() {
+  const [failed, setFailed] = useState(false);
+  return <span className={styles.avatar} aria-hidden="true">
+    {failed ? "H" : <Image src="/img/home/hospelia-quokka.webp" alt="" width={56} height={56} unoptimized onError={() => setFailed(true)} />}
+  </span>;
+}
+
+export default function Chatbot() {
+  const { language } = useLanguage();
+  const en = language === "en";
+  const id = useId();
+  const pathname = usePathname();
+  const panel = useRef<HTMLElement>(null);
+  const launcher = useRef<HTMLButtonElement>(null);
+  const closeButton = useRef<HTMLButtonElement>(null);
+  const log = useRef<HTMLDivElement>(null);
+  const sequence = useRef(0);
+  const controller = useRef<AbortController | null>(null);
+  const preferences = useRef<CatalogPreferences | null>(null);
+  useEffect(() => () => controller.current?.abort(), []);
+  const [open, setOpen] = useState(false);
+  const [input, setInput] = useState("");
+  const [messages, setMessages] = useState<Message[]>([]);
+  const [reveal, setReveal] = useState<Reveal | null>(null);
+  const [announcement, setAnnouncement] = useState("");
+  const pending = reveal !== null;
+  const pendingId = reveal?.id;
+  const lastMessage = messages.at(-1);
+  const currentReply = pending && lastMessage && !lastMessage.looking ? (lastMessage.answer ?? replies[en ? "en" : "es"][lastMessage.intent]).text : "";
+  const suggested: { label: string; intent: Intent }[] = [
+    { label: en ? "Browse properties" : "Buscar alojamiento", intent: "catalog" },
+    { label: en ? "Areas of Cali" : "Zonas de Cali", intent: "zones" },
+    { label: en ? "How do I book?" : "¿Cómo reservo?", intent: "booking" },
+  ];
 
   useEffect(() => {
-    scrollToBottom();
-  }, [messages]);
+    if (!open) return;
+    const frame = window.requestAnimationFrame(() => closeButton.current?.focus({ preventScroll: true }));
+    return () => window.cancelAnimationFrame(frame);
+  }, [open]);
 
-  const findBestResponse = (userInput: string): { response: string; quickReplies?: QuickReply[] } => {
-    const input = userInput.toLowerCase();
-    
-    // Buscar coincidencias exactas primero
-    for (const [key, data] of Object.entries(hospeliaChatbot)) {
-      if (input.includes(key)) {
-        return data;
-      }
-    }
+  useEffect(() => {
+    if (open && log.current) log.current.scrollTop = log.current.scrollHeight;
+  }, [messages, open, reveal]);
 
-    // Palabras clave relacionadas
-    if (input.includes('precio') || input.includes('costo') || input.includes('valor')) {
-      return hospeliaChatbot.precios;
+  useEffect(() => {
+    if (!open || pendingId === undefined || !currentReply) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let timer = 0;
+    function finish() {
+      setReveal(null);
+      setAnnouncement(currentReply);
     }
-    
-    if (input.includes('ubicacion') || input.includes('donde') || input.includes('zona')) {
-      return hospeliaChatbot.zonas;
+    if (reduce) {
+      timer = window.setTimeout(finish, 120);
+    } else {
+      timer = window.setTimeout(() => {
+        let step = 0;
+        const steps = Math.max(6, Math.min(14, Math.ceil(currentReply.length / 14)));
+        function next() {
+          if (++step >= steps) { finish(); return; }
+          setReveal({ id: pendingId!, fraction: step / steps });
+          timer = window.setTimeout(next, 60);
+        }
+        next();
+      }, 440);
     }
-    
-    if (input.includes('servicio') || input.includes('incluye') || input.includes('que incluye')) {
-      return hospeliaChatbot.servicios;
-    }
-    
-    if (input.includes('mascota') || input.includes('perro') || input.includes('gato') || input.includes('pet')) {
-      return hospeliaChatbot.mascotas;
-    }
+    return () => window.clearTimeout(timer);
+  }, [open, pendingId, currentReply]);
 
-    if (input.includes('reservar') || input.includes('reserva') || input.includes('booking')) {
-      return hospeliaChatbot["como reservar"];
-    }
+  function close(restoreFocus = true) {
+    setOpen(false);
+    setReveal(null);
+    setAnnouncement("");
+    if (restoreFocus) launcher.current?.focus({ preventScroll: true });
+  }
 
-    if (input.includes('contacto') || input.includes('telefono') || input.includes('llamar')) {
-      return hospeliaChatbot.contacto;
-    }
+  useFloatingDismiss("assistant", open, launcher, panel, close);
+  useEffect(() => { setOpen(false); setReveal(null); setAnnouncement(""); }, [pathname]);
 
-    // Respuesta por defecto
-    return {
-      response: "🤔 No estoy seguro de entender eso específicamente.\n\n¿Te puedo ayudar con alguno de estos temas?",
-      quickReplies: [
-        { id: "precios", text: "💰 Precios", value: "precios" },
-        { id: "ubicaciones", text: "📍 Ubicaciones", value: "zonas" },
-        { id: "servicios", text: "🏨 Servicios", value: "servicios" },
-        { id: "contacto", text: "📞 Contacto", value: "contacto" }
-      ]
+  function toggle() {
+    if (open) return close();
+    activateFloatingPanel("assistant");
+    setOpen(true);
+  }
+
+  function send(question: string, intent?: Intent) {
+    const text = question.trim();
+    if (!text || pending) return;
+    const next = intent ?? findIntent(text);
+    const askingCatalog = next === "catalog" || next === "north" || next === "south";
+    const zone = areaFrom(text);
+    const budget = budgetFrom(text);
+    const current = preferences.current;
+    const followUp = Boolean(current && (zone || budget || next === "fallback"));
+    const areaQuestion = en ? "What part of Cali would you like to stay in? Tell me a neighborhood, north or south, or say anywhere." : "¿En qué zona de Cali te gustaría quedarte? Dime el barrio, norte o sur, o si te sirve cualquier zona.";
+    const suppliedArea = Boolean(zone || (next === "north" || next === "south"));
+    const looking = (askingCatalog && suppliedArea) || (followUp && (Boolean(current?.area || zone) || (next === "fallback" && !budget))) || (askingCatalog && next === "catalog" && /\b(en|in)\s+\S+/i.test(text));
+    if (askingCatalog || followUp) {
+      preferences.current = { ...current, ...(zone ? { area: zone } : {}), ...(budget ? { budget } : {}) };
+    }
+    const message: Message = {
+      id: ++sequence.current, question: text, intent: next,
+      looking,
+      answer: !looking && (askingCatalog || followUp) ? { text: areaQuestion } : undefined,
     };
-  };
+    setMessages((previous) => [...previous.slice(-19), message]);
+    setInput("");
+    setAnnouncement(en ? "Preparing a reply." : "Preparando respuesta.");
+    setReveal({ id: message.id, fraction: 0 });
+    if (!looking) return;
+    const request = new AbortController();
+    controller.current?.abort();
+    controller.current = request;
+    const prefs = preferences.current ?? {};
+    const update = (answer: Reply) => setMessages(previous => previous.map(row => row.id === message.id ? { ...row, looking: false, answer } : row));
+    void findLodgings(prefs, text, AbortSignal.any([request.signal, AbortSignal.timeout(8500)]))
+      .then(({ area, results }) => {
+        if (request.signal.aborted) return;
+        if (!area) {
+          update({ text: areaQuestion });
+          return;
+        }
+        preferences.current = { ...prefs, area };
+        const areaName = { cali: "Cali", norte: en ? "North Cali" : "el norte de Cali", sur: en ? "South Cali" : "el sur de Cali" }[area] ?? area;
+        const confirm = en ? "Confirm availability on the property page." : "Confirma la disponibilidad en la ficha.";
+        const prompt = !prefs.budget ? (en ? "What's your maximum monthly budget in COP?" : "¿Cuál es tu presupuesto máximo mensual en pesos colombianos?")
+          : (en ? "Would you like to try a different area or budget?" : "¿Quieres probar con otra zona o ajustar tu presupuesto?");
+        update(results.length ? {
+          text: (en ? "Here are a few listings I found in " : "Encontré estas opciones en ") + areaName + ". " + confirm + " " + prompt,
+          actions: results,
+        } : {
+          text: (en ? "I didn't find matching listings in " : "No encontré coincidencias en ") + areaName + (prefs.budget ? (en ? " within that budget. " : " dentro de ese presupuesto. ") : ". ") + prompt,
+          actions: [{ label: en ? "Browse the catalog" : "Ver todo el catálogo", href: "/#propiedades" }],
+        });
+      }).catch(() => {
+        if (!request.signal.aborted) update({
+          text: en ? "I couldn’t load listings just now. Try the catalog or contact the team." : "No pude cargar los alojamientos en este momento. Puedes abrir el catálogo o contactar al equipo.",
+          actions: [{ label: en ? "Browse the catalog" : "Abrir catálogo", href: "/#propiedades" }],
+        });
+      });
+  }
 
-  const handleSendMessage = async (messageText?: string) => {
-    const textToSend = messageText || inputText;
-    if (!textToSend.trim()) return;
+  function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    send(input);
+  }
 
-    const userMessage: Message = {
-      id: Date.now().toString(),
-      text: textToSend,
-      isUser: true,
-      timestamp: new Date()
-    };
-
-    setMessages(prev => [...prev, userMessage]);
-    setInputText('');
-    setIsTyping(true);
-
-    // Simular tiempo de respuesta
-    setTimeout(() => {
-      const botResponseData = findBestResponse(textToSend);
-      const botResponse: Message = {
-        id: (Date.now() + 1).toString(),
-        text: botResponseData.response,
-        isUser: false,
-        timestamp: new Date(),
-        quickReplies: botResponseData.quickReplies
-      };
-
-      setMessages(prev => [...prev, botResponse]);
-      setIsTyping(false);
-    }, 1200);
-  };
-
-  const handleQuickReply = (reply: QuickReply) => {
-    handleSendMessage(reply.value);
-  };
-
-  const handleKeyPress = (e: React.KeyboardEvent) => {
-    if (e.key === 'Enter' && !e.shiftKey) {
-      e.preventDefault();
-      handleSendMessage();
-    }
-  };
-
-  const formatMessage = (text: string) => {
-    // Convertir markdown básico a JSX
-    const parts = text.split(/(\*\*.*?\*\*)/g);
-    return parts.map((part, index) => {
-      if (part.startsWith('**') && part.endsWith('**')) {
-        return <strong key={index} className="font-bold text-gray-900">{part.slice(2, -2)}</strong>;
-      }
-      return part;
-    });
-  };
+  function onAction(href: string) {
+    if (!href.startsWith("/")) return;
+    // Native fragment navigation also works on the current page.
+    setOpen(false);
+  }
 
   return (
     <>
-      {/* Botón del chatbot */}
-      <motion.button
-        onClick={() => setIsOpen(!isOpen)}
-        className="fixed bottom-6 right-[88px] z-50 bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 text-white p-4 rounded-full shadow-lg hover:shadow-xl transition-all duration-300 hidden md:block"
-        whileHover={{ scale: 1.1 }}
-        whileTap={{ scale: 0.9 }}
-      >
-        <AnimatePresence mode="wait">
-          {isOpen ? (
-            <motion.svg
-              key="close"
-              initial={{ rotate: 180 }}
-              animate={{ rotate: 0 }}
-              exit={{ rotate: 180 }}
-              className="w-6 h-6"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-            >
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-            </motion.svg>
-          ) : (
-            <motion.svg
-              key="chat"
-              initial={{ rotate: -180 }}
-              animate={{ rotate: 0 }}
-              exit={{ rotate: -180 }}
-              className="w-6 h-6"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-            >
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
-            </motion.svg>
-          )}
-        </AnimatePresence>
-      </motion.button>
-
-      {/* Ventana del chat */}
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: 100, scale: 0.8 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 100, scale: 0.8 }}
-            className="fixed bottom-24 right-6 z-50 w-96 h-[600px] bg-white rounded-2xl shadow-2xl border border-gray-200 flex flex-col overflow-hidden"
-          >
-            {/* Header mejorado */}
-            <div className="bg-gradient-to-r from-blue-600 to-blue-700 p-4 text-white">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center space-x-3">
-                  <div className="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center backdrop-blur-sm">
-                    <span className="text-lg font-bold">H</span>
-                  </div>
-                  <div>
-                    <h3 className="font-bold text-lg">Hospelia Assistant</h3>
-                    <div className="flex items-center space-x-1">
-                      <div className="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
-                      <p className="text-xs opacity-90">En línea • Apartamentos amoblados</p>
-                    </div>
+      <button ref={launcher} type="button" className={styles.launcher} data-floating-shortcut
+        aria-expanded={open} aria-controls={id}
+        aria-label={open ? (en ? "Close Hospelia assistant" : "Cerrar asistente de Hospelia") : (en ? "Open Hospelia assistant" : "Abrir asistente de Hospelia")}
+        onClick={toggle}>
+        {open ? <X size={21} aria-hidden /> : <Mascot />}
+      </button>
+      <section ref={panel} id={id} role="dialog" aria-labelledby={id + "-title"} className={styles.panel}
+          data-open={open} aria-hidden={!open} inert={!open}>
+          <header className={styles.header}>
+            <span className={styles.mark}><Mascot /></span>
+            <div>
+              <h2 id={id + "-title"}>{en ? "Hospelia Assistant" : "Asistente de Hospelia"}</h2>
+              <p>{en ? "Automated help" : "Guía automática"}</p>
+            </div>
+            <button ref={closeButton} type="button" className={styles.iconButton}
+              aria-label={en ? "Close chat" : "Cerrar chat"} onClick={() => close()}><X size={20} aria-hidden /></button>
+          </header>
+          <div ref={log} className={styles.log} role="log" aria-live="off" aria-label={en ? "Conversation" : "Conversación"}>
+            <div className={styles.answer}>
+              {en ? "Hi. I can help you browse stays in Cali, understand how to book or find the right contact." : "Hola. Puedo orientarte para buscar alojamiento en Cali, consultar cómo reservar o contactar al equipo."}
+            </div>
+            {messages.map(({ id: messageId, question, intent, answer, looking }) => {
+              const reply = answer ?? replies[en ? "en" : "es"][intent];
+              const active = reveal?.id === messageId || looking;
+              const words = reply.text.split(" ");
+              const preview = active ? words.slice(0, Math.max(1, Math.ceil(words.length * (reveal?.fraction ?? 0)))).join(" ") : reply.text;
+              return (
+                <div className={styles.exchange} key={messageId}>
+                  <p className={styles.question}>{question}</p>
+                  <div className={styles.answer}>
+                    <p aria-hidden={active || undefined}>
+                      {active && (reveal?.fraction ?? 0) === 0 ? (
+                        <span className={styles.preparing}>
+                          <span className={styles.dots}><i /><i /><i /></span>
+                          {en ? "Preparing a reply" : "Preparando respuesta"}
+                        </span>
+                      ) : preview}
+                    </p>
+                    {!active && reply.actions?.map(({ label, href }) => (
+                      <a key={href} className={styles.action} href={href}
+                        target={href.startsWith("https://") ? "_blank" : undefined}
+                        rel={href.startsWith("https://") ? "noopener noreferrer" : undefined}
+                        onClick={() => onAction(href)}>
+                        {label}<ArrowUpRight size={14} aria-hidden />
+                      </a>
+                    ))}
                   </div>
                 </div>
-                <button
-                  onClick={() => setIsOpen(false)}
-                  className="text-white/80 hover:text-white transition-colors p-1 rounded-full hover:bg-white/10"
-                >
-                  <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                  </svg>
-                </button>
+              );
+            })}
+          </div>
+          <span role="status" aria-atomic="true" style={{ position: "absolute", width: 1, height: 1, maxWidth: 1, maxHeight: 1, overflow: "hidden", clip: "rect(0, 0, 0, 0)", clipPath: "inset(50%)", whiteSpace: "nowrap", margin: -1, padding: 0, border: 0 }}>{announcement}</span>
+          <div className={styles.bottom}>
+            {messages.length === 0 && (
+              <div className={styles.suggestions} aria-label={en ? "Suggested questions" : "Preguntas sugeridas"}>
+                {suggested.map(({ intent, label }) => <button key={intent} type="button" onClick={() => send(label, intent)}>{label}</button>)}
               </div>
-            </div>
-
-            {/* Messages mejorados */}
-            <div className="flex-1 overflow-y-auto p-4 space-y-4 bg-gray-50">
-              {messages.map((message) => (
-                <motion.div
-                  key={message.id}
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  className={`flex ${message.isUser ? 'justify-end' : 'justify-start'}`}
-                >
-                  <div className="flex items-end space-x-2 max-w-[85%]">
-                    {!message.isUser && (
-                      <div className="w-8 h-8 bg-gradient-to-r from-blue-600 to-blue-700 rounded-full flex items-center justify-center text-white text-xs font-bold flex-shrink-0">
-                        H
-                      </div>
-                    )}
-                    <div className="flex flex-col">
-                      <div
-                        className={`px-4 py-3 rounded-2xl shadow-sm ${
-                          message.isUser
-                            ? 'bg-gradient-to-r from-blue-600 to-blue-700 text-white rounded-br-md'
-                            : 'bg-white text-gray-800 border border-gray-200 rounded-bl-md'
-                        }`}
-                      >
-                        <div className={`text-sm leading-relaxed ${!message.isUser ? 'whitespace-pre-line' : ''}`}>
-                          {message.isUser ? message.text : formatMessage(message.text)}
-                        </div>
-                      </div>
-                      
-                      {/* Quick Replies */}
-                      {message.quickReplies && (
-                        <motion.div
-                          initial={{ opacity: 0, y: 10 }}
-                          animate={{ opacity: 1, y: 0 }}
-                          transition={{ delay: 0.5 }}
-                          className="flex flex-wrap gap-2 mt-3 pl-10"
-                        >
-                          {message.quickReplies.map((reply) => (
-                            <motion.button
-                              key={reply.id}
-                              onClick={() => handleQuickReply(reply)}
-                              className="bg-white hover:bg-blue-50 text-blue-600 border-2 border-blue-200 hover:border-blue-400 px-3 py-2 rounded-full text-xs font-medium transition-all duration-200 shadow-sm hover:shadow-md"
-                              whileHover={{ scale: 1.05 }}
-                              whileTap={{ scale: 0.95 }}
-                            >
-                              {reply.text}
-                            </motion.button>
-                          ))}
-                        </motion.div>
-                      )}
-                    </div>
-                    {message.isUser && (
-                      <div className="w-8 h-8 bg-gradient-to-r from-gray-400 to-gray-500 rounded-full flex items-center justify-center text-white text-xs font-bold flex-shrink-0">
-                        TÚ
-                      </div>
-                    )}
-                  </div>
-                </motion.div>
-              ))}
-              
-              {isTyping && (
-                <motion.div
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  className="flex justify-start"
-                >
-                  <div className="flex items-end space-x-2">
-                    <div className="w-8 h-8 bg-gradient-to-r from-blue-600 to-blue-700 rounded-full flex items-center justify-center text-white text-xs font-bold">
-                      H
-                    </div>
-                    <div className="bg-white px-4 py-3 rounded-2xl rounded-bl-md shadow-sm border border-gray-200">
-                      <div className="flex space-x-1">
-                        <div className="w-2 h-2 bg-blue-400 rounded-full animate-bounce"></div>
-                        <div className="w-2 h-2 bg-blue-400 rounded-full animate-bounce" style={{ animationDelay: '0.1s' }}></div>
-                        <div className="w-2 h-2 bg-blue-400 rounded-full animate-bounce" style={{ animationDelay: '0.2s' }}></div>
-                      </div>
-                    </div>
-                  </div>
-                </motion.div>
-              )}
-              <div ref={messagesEndRef} />
-            </div>
-
-            {/* Input mejorado */}
-            <div className="p-4 border-t border-gray-200 bg-white">
-              <div className="flex space-x-3">
-                <input
-                  type="text"
-                  value={inputText}
-                  onChange={(e) => setInputText(e.target.value)}
-                  onKeyPress={handleKeyPress}
-                  placeholder="Escribe tu pregunta..."
-                  className="flex-1 px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm bg-gray-50 focus:bg-white transition-colors"
-                />
-                <motion.button
-                  onClick={() => handleSendMessage()}
-                  disabled={!inputText.trim()}
-                  className="bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 disabled:from-gray-300 disabled:to-gray-400 text-white p-3 rounded-xl transition-all duration-200 shadow-sm hover:shadow-md"
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                >
-                  <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
-                  </svg>
-                </motion.button>
-              </div>
-              <p className="text-xs text-gray-500 mt-2 text-center">
-                💡 Usa los botones para respuestas rápidas
-              </p>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+            )}
+            <form onSubmit={submit} className={styles.form}>
+              <input aria-label={en ? "Your question" : "Tu pregunta"} placeholder={en ? "Write a question" : "Escribe una pregunta"}
+                value={input} onChange={(event) => setInput(event.target.value)} maxLength={280} autoComplete="off" />
+              <button type="submit" disabled={!input.trim() || pending} aria-label={en ? "Send question" : "Enviar pregunta"}><ArrowUp size={19} aria-hidden /></button>
+            </form>
+            <a className={styles.contact} href="/contacto" onClick={() => onAction("/contacto")}>
+              {en ? "Talk to the Hospelia team" : "Hablar con el equipo"}
+              <ArrowUpRight size={13} aria-hidden />
+            </a>
+          </div>
+      </section>
     </>
   );
-};
-
-export default Chatbot; 
+}

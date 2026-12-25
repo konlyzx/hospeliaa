@@ -2,7 +2,6 @@ import { wasiService } from '@/services/wasi';
 import Link from 'next/link';
 import VisitCounter from '@/app/components/VisitCounter';
 import PaginationControls from '@/app/components/ui/PaginationControls';
-import Header from '@/app/components/Header';
 import Footer from '@/app/components/Footer';
 import { toDestProperty } from '@/utils/propertyUtils';
 import PropertyCard from '@/components/PropertyCard';
@@ -59,7 +58,6 @@ export default async function LandingPageTemplate({
 
   return (
     <div className="bg-gray-50 min-h-screen">
-      <Header />
       <section className="relative bg-gradient-to-r from-blue-700 to-indigo-800 text-white min-h-[400px] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 bg-black/20 z-10"></div>
         {/* Decorative elements */}

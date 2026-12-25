@@ -1,0 +1,131 @@
+.launcher {
+  position: fixed;
+  bottom: var(--hospelia-shortcut-bottom, 24px);
+  right: calc(var(--hospelia-shortcut-right, 24px) + var(--hospelia-shortcut-gap, 8px) + var(--hospelia-shortcut-size, 56px));
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  width: var(--hospelia-shortcut-size);
+  height: var(--hospelia-shortcut-size);
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: white;
+  background: #eaf0fb;
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: 0 4px 12px #102c5229;
+}
+
+.launcher:hover { background: #dce8fb; }
+.launcher[aria-expanded="true"] { color: #174aac; }
+.launcher:focus-visible, .panel :is(button, input, a):focus-visible {
+  outline: 2px solid #2059cd;
+  outline-offset: 2px;
+}
+
+.panel {
+  position: fixed;
+  z-index: 1002;
+  inset: auto var(--hospelia-shortcut-right, 24px) calc(var(--hospelia-shortcut-bottom, 24px) + var(--hospelia-shortcut-size, 56px) + 12px) auto;
+  width: min(390px, calc(100vw - 32px));
+  height: min(505px, calc(100vh - 108px));
+  height: min(505px, calc(100dvh - 108px - env(safe-area-inset-bottom, 0px)));
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: #fff;
+  color: #102c52;
+  box-shadow: 0 16px 42px #102c5226;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(8px) scale(.985);
+  transform-origin: bottom right;
+  transition: opacity 180ms ease, transform 220ms cubic-bezier(.2,.65,.3,1), visibility 0s linear 220ms;
+}
+
+.panel[data-open="true"] {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+  transition-delay: 0s;
+}
+
+.header {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr) 44px;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px 12px 16px;
+  border-bottom: 1px solid #e7ecf2;
+}
+.header h2 { margin: 0; font-size: 16px; font-weight: 800; }
+.header p { margin: 2px 0 0; color: #53657c; font-size: 12px; }
+.mark, .iconButton { display: grid; place-items: center; border-radius: 10px; }
+.mark { width: 40px; height: 40px; background: #eaf0fb; overflow: hidden; }
+.avatar { display: grid; place-items: center; width: 100%; height: 100%; color: #1d55be; font-weight: 800; }
+.avatar img { display: block; width: 100%; height: 100%; min-width: 0; object-fit: contain; }
+.launcher .avatar { width: calc(var(--hospelia-shortcut-size, 56px) - 12px); height: calc(var(--hospelia-shortcut-size, 56px) - 12px); border-radius: 50%; overflow: hidden; }
+.launcher .avatar img { width: calc(var(--hospelia-shortcut-size, 56px) - 16px); height: calc(var(--hospelia-shortcut-size, 56px) - 16px); }
+.mark .avatar img { width: 34px; height: 34px; }
+@media (prefers-reduced-motion: no-preference) {
+  .launcher:is(:hover, :focus-visible) .avatar img { animation: mascot-greet 520ms ease-in-out; }
+}
+@keyframes mascot-greet {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  45% { transform: translateY(-1.5px) rotate(-4deg); }
+  75% { transform: translateY(0) rotate(2deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .panel { transform: none; transition: none; }
+}
+.iconButton { height: 44px; border: 0; background: transparent; cursor: pointer; }
+.iconButton:hover { background: #f0f4f9; }
+.log { display: flex; flex-direction: column; gap: 14px; overflow: auto; overscroll-behavior: contain; padding: 16px; }
+.exchange { display: flex; flex-direction: column; gap: 9px; }
+.answer, .question { margin: 0; max-width: 95%; border-radius: 10px; padding: 10px 12px; font-size: 14px; line-height: 1.55; overflow-wrap: anywhere; }
+.answer { align-self: flex-start; background: #eff3f8; }
+.answer p { margin: 0; }
+.question { align-self: flex-end; background: #e4edff; }
+.action, .contact { display: inline-flex; align-items: center; gap: 5px; color: #1d50b4; font-weight: 700; }
+.action { margin-top: 8px; margin-right: 12px; font-size: 13px; min-height: 32px; }
+.action:hover, .contact:hover { text-decoration: underline; text-underline-offset: 3px; }
+.bottom { padding: 10px 14px 8px; border-top: 1px solid #e7ecf2; }
+.suggestions { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.suggestions button { padding: 5px 9px; min-height: 38px; border: 1px solid #dbe3ee; border-radius: 8px; background: #fff; font-size: 12px; cursor: pointer; }
+.suggestions button:hover { background: #eff3f8; }
+.form { display: flex; align-items: center; gap: 8px; }
+.form input { min-width: 0; min-height: 44px; flex: 1; border: 1px solid #dbe3ee; border-radius: 8px; padding: 0 11px; background: #f7f9fc; color: #102c52; font-size: 16px; }
+.form button { display: grid; width: 44px; height: 44px; place-items: center; border: 0; border-radius: 8px; background: #2059cd; color: #fff; cursor: pointer; }
+.form button:disabled { background: #eaf0f8; color: #64778f; cursor: default; }
+.contact { min-height: 34px; margin-top: 2px; font-size: 12px; }
+
+@media (max-width: 767px) {
+  .launcher .avatar { width: 40px; height: 40px; }
+  .launcher .avatar img { width: 36px; height: 36px; }
+  .panel {
+    inset: auto var(--hospelia-shortcut-right) calc(var(--hospelia-shortcut-bottom) + var(--hospelia-shortcut-size) + 10px) max(12px, env(safe-area-inset-left, 0px));
+    width: auto;
+    height: min(480px, calc(100dvh - var(--hospelia-shortcut-bottom) - var(--hospelia-shortcut-size) - 24px));
+  }
+}
+
+@media (max-height: 520px) and (max-width: 767px) {
+  .panel { inset: 6px 6px max(6px, env(safe-area-inset-bottom, 0px)); height: auto; }
+}
+
+.preparing { display: inline-flex; align-items: center; gap: 8px; color: #53657c; }
+.dots { display: inline-flex; gap: 3px; }
+.dots i { width: 4px; height: 4px; border-radius: 50%; background: currentColor; }
+@media (prefers-reduced-motion: no-preference) {
+  .dots i { animation: pulse 850ms ease-in-out infinite alternate; }
+  .dots i:nth-child(2) { animation-delay: 95ms; }
+  .dots i:nth-child(3) { animation-delay: 190ms; }
+}
+@keyframes pulse { from { opacity: .35; } to { opacity: 1; } }
+.srOnly { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

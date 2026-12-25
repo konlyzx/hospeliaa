@@ -1,16 +1,12 @@
-// app/robots.ts
-import type { MetadataRoute } from 'next'
+import type { MetadataRoute } from "next";
+import { absoluteSiteUrl, isIndexableEnvironment } from "@/lib/seo";
 
 export default function robots(): MetadataRoute.Robots {
-  return {
-    rules: [
-      {
-        userAgent: '*',
-        allow: '/',
-        disallow: ['/api/', '/admin/', '/.well-known/'],
-      },
-    ],
-    sitemap: 'https://hospelia.co/sitemap.xml',
-    host: 'https://hospelia.co',
+  if (!isIndexableEnvironment) {
+    return { rules: { userAgent: "*", disallow: "/" } };
   }
+  return {
+    rules: { userAgent: "*", allow: "/", disallow: ["/api/", "/admin/"] },
+    sitemap: absoluteSiteUrl("/sitemap.xml"),
+  };
 }

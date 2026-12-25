@@ -63,24 +63,7 @@ const nextConfig = {
     deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 3840],
   },
 
-  // Headers para optimización de cache y Content Security Policy
-  async headers() {
-    return [
-      // NOTA: no cachear /api/* aquí — los POST de formularios (ej. /api/wasi/client)
-      // se perderían con respuestas cacheadas. El cache de GETs lo maneja middleware.ts.
-      {
-        source: '/_next/static/:path*',
-        headers: [
-          {
-            key: 'Cache-Control',
-            value: 'public, max-age=31536000, immutable'
-          }
-        ]
-      },
-
-    ]
-  },
-
+  // Next manages immutable hashed assets in production; development chunks must not be cached.
   typescript: {
     ignoreBuildErrors: false,
   },
@@ -97,7 +80,7 @@ const nextConfig = {
         permanent: true,
       },
       {
-        source: '/contacto',
+        source: '/centro-ayuda',
         destination: '/ayuda',
         permanent: true,
       },
@@ -116,6 +99,21 @@ const nextConfig = {
         destination: '/recursos-anfitriones',
         permanent: true,
       },
+      ...[
+        ["/apartamentos-amoblados-en-cali","/#propiedades/amoblados"],
+        ["/apartamentos-por-dias-en-cali","/#propiedades/por-dias"],
+        ["/alquiler-temporal-en-cali","/#propiedades/temporal"],
+        ["/apartamentos-amoblados-economicos-cali","/#propiedades/menor-precio"],
+        ["/apartamentos-amoblados-cali-norte","/#propiedades/norte"],
+        ["/apartamentos-amoblados-cali-sur","/#propiedades/sur"],
+        ["/apartamentos-en-bochalema","/#propiedades/bochalema"],
+        ["/apartamentos-cerca-de-univalle","/#propiedades/univalle"],
+        ["/alojamiento-amoblado-en-cali","/#propiedades/amoblados"],
+        ["/alquiler-apartamentos-turisticos-cali","/#propiedades/por-dias"],
+        ["/airbnb-en-cali","/#propiedades/por-dias"],
+        ["/apartamentos-en-el-sur-de-cali","/#propiedades/sur"]
+      ].map(([source, destination]) => ({ source, destination, permanent: true })),
+      { source: '/mapa-del-sitio', destination: '/sitemap.xml', permanent: true },
       // Broken Blog Links
       {
         source: '/blog/como-elegir-apartamento-cali',

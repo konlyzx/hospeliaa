@@ -1,7 +1,6 @@
 'use client';
 
 import React from 'react';
-import Header from '@/app/components/Header';
 import Footer from '@/app/components/Footer';
 import { motion } from 'framer-motion';
 
@@ -65,7 +64,6 @@ export default function CompaniaPage() {
 
   return (
     <div className="min-h-screen bg-white">
-      <Header />
       
       <main className="pt-20">
         {/* Hero Section */}
