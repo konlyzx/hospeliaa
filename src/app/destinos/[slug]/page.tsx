@@ -67,9 +67,15 @@ function slugToQuery(slug: string) {
 
 export async function generateMetadata(props: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const params = await props.params;
-  const title = `Destinos: ${params.slug.replace(/-/g,' ')}`
+  const metadata: Record<string, { title: string, description: string }> = {
+    'apartamentos-en-el-sur-de-cali': { title: 'Apartamentos amoblados en el sur de Cali', description: 'Consulta apartamentos en arriendo en el sur de Cali. Compara alojamientos disponibles en Bochalema, Valle del Lili, Pance y Ciudad Jardín.' },
+    'apartamentos-por-dias-en-cali': { title: 'Apartamentos por días en Cali | Consulta disponibilidad', description: 'Consulta si hay apartamentos amoblados disponibles por días en Cali. Revisa las opciones vigentes y alternativas de alquiler mensual.' },
+    'apartamentos-en-bochalema': { title: 'Apartamentos amoblados en Bochalema, Cali', description: 'Encuentra apartamentos en alquiler en Bochalema, Cali. Compara alojamientos disponibles, consulta condiciones y solicita una reserva.' },
+    'apartamentos-cerca-de-univalle': { title: 'Apartamentos amoblados cerca de Univalle, Cali', description: 'Consulta apartamentos disponibles en el sector de Univalle y zonas cercanas. Revisa la ubicación y confirma el trayecto a tu destino.' },
+  }
+  const current = metadata[params.slug]
   const url = `https://hospelia.co/destinos/${params.slug}`
-  return { title, description: `Explora propiedades en ${title}`, alternates: { canonical: url } }
+  return { ...current, alternates: { canonical: url } }
 }
 
 export default async function DestinoSlugPage(props: { params: Promise<{ slug: string }>, searchParams: Promise<{ page?: string, order?: string }> }) {

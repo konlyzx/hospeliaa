@@ -6,9 +6,9 @@ export const dynamic = 'force-static'
 const baseUrl = 'https://hospelia.co'
 
 export const metadata: Metadata = {
-  title: 'Blog de apartamentos amoblados en Cali | Hospelia',
+  title: 'Blog de apartamentos amoblados en Cali',
   description:
-    'Guías, consejos y recomendaciones sobre apartamentos amoblados en Cali, alquiler por días, zonas seguras y alojamientos temporales.',
+    'Guías, consejos y recomendaciones sobre apartamentos amoblados en Cali, precios de alquiler mensual, zonas y recomendaciones para reservar.',
   keywords: [
     'apartamentos amoblados en Cali',
     'apartamentos por días en Cali',
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Blog de apartamentos amoblados en Cali | Hospelia',
     description:
-      'Guías, consejos y recomendaciones sobre apartamentos amoblados en Cali, alquiler por días, zonas seguras y alojamientos temporales.',
+      'Guías, consejos y recomendaciones sobre apartamentos amoblados en Cali, precios de alquiler mensual, zonas y recomendaciones para reservar.',
     url: `${baseUrl}/blog`,
     siteName: 'Hospelia',
     type: 'website',
@@ -32,7 +32,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Blog de apartamentos amoblados en Cali | Hospelia',
     description:
-      'Guías, consejos y recomendaciones sobre apartamentos amoblados en Cali, alquiler por días, zonas seguras y alojamientos temporales.',
+      'Guías, consejos y recomendaciones sobre apartamentos amoblados en Cali, precios de alquiler mensual, zonas y recomendaciones para reservar.',
   },
 }
 

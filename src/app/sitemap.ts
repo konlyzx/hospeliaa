@@ -22,7 +22,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   INDEXABLE_STATIC_PATHS.forEach((path) => add(path));
   categories.forEach((category) => add(`/blog/categoria/${encodeURIComponent(category)}`));
-  posts.forEach((post) => add(`/blog/${encodeURIComponent(post.slug)}`, post.date));
+  posts.forEach((post) => add(`/blog/${encodeURIComponent(post.slug)}`, post.updatedAt ?? post.date));
 
   const results = await Promise.allSettled(
     (["created_at", "visits"] as const).map((order_by) =>

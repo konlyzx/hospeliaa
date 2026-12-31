@@ -1,10 +1,13 @@
 import { editorialPosts } from './editorial'
+import { monthlyGuides } from './monthly-guides'
 
 export type BlogPost = {
   slug: string
   title: string
+  seoTitle?: string
   category: string
   date: string
+  updatedAt?: string
   excerpt: string
   cover: string
   coverAlt?: string
@@ -14,12 +17,14 @@ export type BlogPost = {
 }
 
 export const posts: BlogPost[] = [
+  ...monthlyGuides,
   ...editorialPosts,
   {
     slug: 'arriendo-apartamentos-cali-sur',
     title: 'Arriendo de apartamentos en el sur de Cali: cuatro zonas para comparar',
     category: 'zonas',
     date: '2026-07-20',
+    updatedAt: '2026-12-31',
     excerpt: 'Compara Ciudad Jardín, Pance, Bochalema y Valle del Lili según el trayecto que repites, lo que incluye el arriendo y el costo total de la estancia.',
     cover: "/img/blog/felt/arriendo-apartamentos-cali-sur.webp",
     coverAlt: "Edificios residenciales entre caminos y colinas verdes, representados en una maqueta de fieltro.",
@@ -39,6 +44,7 @@ export const posts: BlogPost[] = [
       <dd>Si vas a una consulta o acompañas a alguien, coteja la dirección con la <a href="https://valledellili.org/sedes/sede-principal/">sede principal de la Fundación Valle del Lili</a> o con la sede que aparezca en la cita. Pregunta por acceso desde la calle, ascensor y posibilidad de extender fechas.</dd>
     </dl>
     <h2 id="precio-real">Cómo comparar dos precios sin mezclar noche y mes</h2>
+    <p>En el catálogo de Hospelia consultado el 31 de diciembre de 2026, los alojamientos mensuales anunciados en Bochalema estaban entre $3.400.000 y $3.600.000 COP; Valle del Lili, $3.200.000 a $6.200.000; Ciudad Jardín, $6.500.000 a $6.800.000; y Pance, $4.600.000 a $7.000.000. Son referencias de nuestro inventario de esa fecha, no tarifas de todo el barrio ni disponibilidad garantizada. Consulta la <a href="/blog/precio-apartamento-amoblado-mes-cali">guía de precios mensuales</a> y las <a href="/destinos/apartamentos-en-el-sur-de-cali">opciones actuales del sur</a>.</p>
     <p>Pide la misma duración y el mismo número de huéspedes. Compara cuánto pagarías por toda la estancia con aseo, impuestos o cargos y servicios, cuando apliquen. Anota por separado el depósito que sea reembolsable. Si cotizas por mes, comprueba si es un mes calendario o un número de noches y qué pasa si debes salir antes.</p>
     <h2 id="checklist-reserva">Lista corta para revisar antes de pagar</h2>
     <ol>
@@ -267,33 +273,20 @@ export const posts: BlogPost[] = [
   },
   {
     slug: 'alojamientos-en-cali-guia-completa',
-    title: 'Alojamientos en Cali: Guía completa 2025',
+    title: 'Alojamientos en Cali: guía para elegir zona y presupuesto en 2027',
     category: 'guia',
     date: '2025-01-05',
-    excerpt: 'Descubre las mejores opciones de hospedaje en Cali. Desde zonas exclusivas hasta consejos de seguridad y precios para tu estancia perfecta.',
+    updatedAt: '2026-12-31',
+    excerpt: 'Compara tipos de alojamiento, zonas, precios mensuales y condiciones de reserva en Cali con referencias del catálogo de Hospelia.',
     cover: "/img/blog/felt/alojamientos-en-cali-guia-completa.webp",
     coverAlt: "Sala de un apartamento amoblado en fieltro, con cocina abierta y montañas verdes al fondo.",
     tags: ['alojamientos', 'cali', 'turismo', 'guia', 'seguridad'],
     featured: true,
-    content: `<p>Cali, la vibrante "Sucursal del Cielo", se ha consolidado como uno de los destinos más atractivos de Colombia, no solo por ser la Capital Mundial de la Salsa, sino también por su creciente turismo médico, de negocios y ecológico. Si estás planeando tu visita en 2025, elegir el <strong>alojamiento en Cali</strong> adecuado es crucial para disfrutar de una experiencia inolvidable.</p>
-
-<h3>¿Por qué elegir un Apartamento Amoblado sobre un Hotel?</h3>
-
-<p>La tendencia en <strong>hospedaje en Cali</strong> ha cambiado drásticamente. Cada vez más viajeros optan por <strong>apartamentos amoblados</strong> en lugar de hoteles tradicionales. ¿La razón? Privacidad, espacio y economía. Alquilar un apartamento te permite vivir como un local, cocinar tus propias comidas (ahorrando significativamente en restaurantes) y disfrutar de áreas sociales más amplias, ideal si viajas en familia o grupo. En Hospelia, ofrecemos propiedades verificadas que combinan la comodidad de un hogar con servicios de primera calidad.</p>
-
-<h3>Factores Clave al Buscar Alojamiento</h3>
-
-<ol>
-  <li><strong>Ubicación y Seguridad:</strong> En el <strong>sur de Cali</strong> puedes buscar cerca de tus compromisos en Ciudad Jardín, Pance, Bochalema o Valle del Lili. Si la mayoría de tus planes son en El Peñón o San Antonio, compara los trayectos desde el <strong>oeste</strong>. No asumas que todo un sector tiene las mismas condiciones: comprueba la cuadra, el acceso al edificio y las rutas que usarás de día y de noche.</li>
-  <li><strong>Movilidad:</strong> Verifica la cercanía a estaciones del MIO o vías principales. Zonas como Bochalema tienen excelente conexión con universidades y el sur de la ciudad.</li>
-  <li><strong>Clima y Comodidades:</strong> El clima de Cali es cálido. Asegúrate de que tu alojamiento cuente con buena ventilación o aire acondicionado. Además, el <strong>WiFi de alta velocidad</strong> es innegociable si eres un nómada digital.</li>
-</ol>
-
-<h3>Precios Promedio en 2025</h3>
-
-<p>Para conocer el costo, cotiza con las mismas fechas y el mismo número de viajeros. Verifica si el total incluye aseo, servicios o parqueadero. Para estadías largas, compara el precio del periodo completo y sus condiciones, no solo el precio anunciado por noche.</p>
-
-<p>En conclusión, tu elección dependerá del propósito de tu viaje. Ya sea que vengas por una cirugía, estudios o simplemente a bailar salsa, en <strong>Hospelia</strong> tenemos el espacio ideal esperando por ti.</p>`
+    content: `<p>Si planeas una estancia en Cali, empieza por definir para qué viajas, cuántas personas se alojarán contigo y durante cuánto tiempo. Eso permite comparar ubicaciones y modalidades de alquiler con las mismas condiciones, en lugar de elegir solo por las fotos.</p>
+<h2 id="tipo">¿Hotel o apartamento amoblado?</h2><p>Para una visita breve puede importar más el horario de llegada; para una estancia prolongada, una cocina funcional, dormitorios adecuados y espacio de trabajo pueden ser decisivos. Pide una cotización de ambas opciones con las mismas fechas. Consulta nuestra <a href="/blog/hotel-o-apartamento-amoblado-cali">comparación entre hotel y apartamento</a>.</p>
+<h2 id="ubicacion">Elige una zona según tus desplazamientos</h2><p>Para estudiar o trabajar en el sur, compara Ciudad Jardín, Pance, Bochalema y Valle del Lili según tu destino y el trayecto que repetirás. En el norte y el oeste, revisa accesos a tus compromisos y las opciones de transporte. No asumas que todo un sector tiene idénticas condiciones; confirma el acceso al edificio y revisa la ubicación de la unidad. La <a href="/blog/arriendo-apartamentos-cali-sur">guía del sur de Cali</a> te ayuda a empezar.</p>
+<h2 id="presupuesto">Precios y modalidades de alojamiento</h2><p>Al consultar Hospelia el 31 de diciembre de 2026 había 28 alojamientos disponibles en Cali con modalidad mensual, con valores publicados entre $2.800.000 y $8.200.000 COP por mes. Es una fotografía de nuestro catálogo, no un rango del mercado ni una promesa de tarifa. Revisa el <a href="/#propiedades/mensual">inventario vigente</a> y la <a href="/blog/precio-apartamento-amoblado-mes-cali">guía de precios mensuales por zona</a>. Si necesitas noches sueltas, comprueba primero la <a href="/destinos/apartamentos-por-dias-en-cali">disponibilidad por días</a>; no conviertas una tarifa mensual en una oferta nocturna.</p>
+<h2 id="reserva">Antes de reservar</h2><p>Confirma la duración, los huéspedes, la dotación, internet si lo necesitas y los cargos incluidos. Si tus fechas pueden cambiar, acuerda por escrito cómo se gestionan las extensiones. Revisa los pasos de nuestra <a href="/blog/como-arrendar-apartamento-amoblado-cali">guía para arrendar directamente</a> y solicita una cotización desde la ficha del alojamiento.</p>`
   },
   {
     slug: 'mejores-zonas-para-alojarte-en-cali',
@@ -341,33 +334,17 @@ export const posts: BlogPost[] = [
     title: 'Apartamentos por días en Cali: Ventajas y qué debes saber',
     category: 'consejos',
     date: '2025-01-15',
-    excerpt: 'Todo lo que necesitas saber antes de rentar un apartamento por días. Evita estafas y asegura tu comodidad.',
+    updatedAt: '2026-12-31',
+    excerpt: 'Consulta cómo verificar disponibilidad por días, comparar el precio por noches y elegir alternativas de alquiler mensual en Cali.',
     cover: "/img/blog/felt/apartamentos-por-dias-en-cali.webp",
     coverAlt: "Bolso de viaje y llave sobre la mesa de una sala en miniatura, hechos de fieltro.",
     tags: ['alquiler temporal', 'por dias', 'consejos', 'ahorro'],
     featured: false,
-    content: `<p>El mercado de <strong>apartamentos por días en Cali</strong> ha explotado en los últimos años. Plataformas como Airbnb y Booking han popularizado esta modalidad, pero reservar directamente con operadores locales confiables como <strong>Hospelia</strong> te ofrece garantías adicionales. Aquí te contamos por qué esta es la opción inteligente para tu próximo viaje.</p>
-
-<h3>Ventajas del Alquiler Temporal</h3>
-
-<ul>
-  <li><strong>Economía para Grupos:</strong> Si viajas con 3 o 4 personas, pagar un hotel se vuelve costoso. Un apartamento te permite dividir gastos sin sacrificar comodidad.</li>
-  <li><strong>Cocina Equipada:</strong> Poder preparar tu desayuno o una cena ligera no solo es saludable, sino que reduce drásticamente tu presupuesto de viaje.</li>
-  <li><strong>Libertad:</strong> Entras y sales sin pasar por un lobby de hotel, recibes visitas (según las reglas de la propiedad) y te sientes en tu propio espacio.</li>
-</ul>
-
-<h3>Qué buscar al reservar</h3>
-
-<p>Para evitar sorpresas desagradables, verifica siempre estos puntos:</p>
-<ol>
-  <li><strong>Conectividad:</strong> Pregunta por la velocidad del internet. En Hospelia garantizamos conexión estable para teletrabajo.</li>
-  <li><strong>Dotación Real:</strong> Asegúrate de que "cocina equipada" incluya ollas, sartenes y utensilios básicos. No hay nada peor que querer cocinar y no tener con qué.</li>
-  <li><strong>Reseñas y Verificación:</strong> Desconfía de precios absurdamente bajos en redes sociales. Busca propiedades con reseñas reales o gestionadas por empresas constituidas.</li>
-</ol>
-
-<h3>Seguridad ante todo</h3>
-
-<p>Lamentablemente, las estafas en alquileres vacacionales existen. Nunca realices giros a cuentas personales desconocidas sin verificar la propiedad. En Hospelia, ofrecemos múltiples métodos de pago seguros y atención personalizada para que tu única preocupación sea disfrutar de la Sultana del Valle.</p>`
+    content: `<p>Si visitas Cali por pocos días, un apartamento amoblado puede ser una alternativa a un hotel, especialmente cuando viajas con otras personas o necesitas cocina. Antes de pagar, verifica que la propiedad realmente acepte estancias cortas y que esté libre durante tus fechas.</p>
+<h2 id="disponibilidad">¿Hay alojamientos disponibles por días?</h2><p>El catálogo de Hospelia consultado el 31 de diciembre de 2026 mostraba únicamente alojamiento mensual disponible. La oferta puede cambiar: revisa la <a href="/destinos/apartamentos-por-dias-en-cali">página de disponibilidad por días</a> o consulta al equipo. No todos los anuncios mensuales permiten reservar noches sueltas.</p>
+<h2 id="comparar">Compara una cotización por noches</h2><p>Solicita el total para las mismas noches y número de viajeros: incluye los cargos obligatorios de aseo, estacionamiento y demás servicios cuando apliquen. Verifica la hora de entrada y salida, el inventario de camas y las reglas de visita. Si vas a trabajar desde allí, pide detalles sobre la conexión.</p>
+<h2 id="verificacion">Comprueba la unidad y el responsable antes de pagar</h2><p>Pide imágenes recientes de la unidad, identifica el responsable de la gestión y confirma el procedimiento de pago a través del canal oficial. Conserva las condiciones de la reserva y el comprobante. Consulta nuestra <a href="/blog/como-arrendar-apartamento-amoblado-cali">guía de verificación antes de arrendar</a>.</p>
+<h2 id="alternativa">¿Y si necesitas varias semanas?</h2><p>Compara una cotización por todo el periodo con una opción mensual. Confirma si el alojamiento permite esa duración y qué sucede si se modifican las fechas. Nuestra <a href="/blog/arriendo-amoblado-semana-o-mes-cali">guía de cotizaciones semanales y mensuales</a> explica cómo hacerlo; el <a href="/#propiedades/mensual">catálogo mensual</a> muestra los alojamientos actuales.</p>`
   },
   {
   slug: 'donde-hospedarse-en-cali-apartamento-amoblado',

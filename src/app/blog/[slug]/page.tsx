@@ -35,7 +35,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const canonical = absoluteSiteUrl(postPath(post))
   const image = post.cover ? absoluteSiteUrl(post.cover) : absoluteSiteUrl('/social-card')
   return {
-    title: post.title,
+    title: post.seoTitle ?? post.title,
     description: post.excerpt,
     alternates: { canonical },
     authors: [{ name: 'Hospelia', url: BASE_URL }],
@@ -47,6 +47,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       locale: 'es_CO',
       url: canonical,
       publishedTime: post.date,
+      modifiedTime: post.updatedAt ?? post.date,
       tags: post.tags,
       section: categoryLabels[post.category],
       images: [{ url: image, alt: post.coverAlt || post.title }],
@@ -147,6 +148,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
               <div className={styles.meta}>
                 <Link href={'/blog/categoria/' + post.category} className={styles.badge}>{category}</Link>
                 <time dateTime={post.date}>{fullDate.format(new Date(post.date))}</time>
+                {post.updatedAt && <time dateTime={post.updatedAt}>Actualizado: {shortDate.format(new Date(post.updatedAt))}</time>}
                 <span><Clock3 size={15} aria-hidden="true" /> {minutes} min de lectura</span>
               </div>
               <h1 id="article-title">{post.title}</h1>

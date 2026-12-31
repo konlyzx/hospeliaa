@@ -7,9 +7,9 @@ import type { Metadata } from "next";
 
 export const BASE_URL = "https://hospelia.co";
 export const SITE_NAME = "Hospelia";
-export const HOME_TITLE = "Apartamentos amoblados en Cali | Hospelia";
+export const HOME_TITLE = "Apartamentos amoblados en Cali por mes | Hospelia";
 export const HOME_DESCRIPTION =
-  "Encuentra apartamentos amoblados en Cali. Explora alojamientos verificados por zona y presupuesto y encuentra tu pr\u00f3xima estancia.";
+  "Encuentra apartamentos amoblados en Cali por mes. Compara zonas, precios y disponibilidad y solicita una reserva con Hospelia.";
 export const isIndexableEnvironment =
   process.env.NODE_ENV === "production" && process.env.VERCEL_ENV !== "preview";
 
@@ -100,11 +100,12 @@ export function getBlogPostingJsonLd(props: {
   excerpt: string;
   cover?: string;
   date: string;
+  updatedAt?: string;
   slug: string;
   tags?: string[];
   category?: string;
 }) {
-  const { title, excerpt, cover, date, slug, tags, category } = props;
+  const { title, excerpt, cover, date, updatedAt, slug, tags, category } = props;
   return {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
@@ -112,7 +113,7 @@ export function getBlogPostingJsonLd(props: {
     description: excerpt,
     image: cover ? [cover] : [],
     datePublished: date,
-    dateModified: date,
+    dateModified: updatedAt ?? date,
     author: {
       "@type": "Organization",
       name: "Hospelia",

@@ -25,11 +25,13 @@ export const editorialPosts: BlogPost[] = [
     title: "Arriendo amoblado en Cali: ¿por semana o por mes?",
     category: "guia",
     date: "2026-12-20",
+    updatedAt: "2026-12-31",
     excerpt: "Compara dos cotizaciones de arriendo amoblado en Cali con la misma fecha de salida: servicios, aseo, depósito, prórrogas y condiciones.",
     cover: "/img/blog/felt/arriendo-amoblado-semana-o-mes-cali.webp",
     coverAlt: "Dos calendarios de fieltro junto a una bolsa pequeña y equipaje para una estancia larga.",
     tags: ["arriendo por semana","arriendo mensual","apartamentos amoblados en Cali"],
     content: `      <p>Un precio mensual puede verse mejor que cuatro tarifas semanales, pero si te vas antes o el valor no incluye servicios, el resultado cambia. Antes de pedir una cifra, define las fechas reales en que vas a ocupar el apartamento y si tu salida podría moverse.</p>
+      <p>Como referencia, el catálogo de Hospelia disponible al 31 de diciembre de 2026 estaba compuesto por 28 alojamientos mensuales. Consulta el <a href="/blog/precio-apartamento-amoblado-mes-cali">desglose de precios mensuales por zona</a>; confirma cualquier estancia semanal directamente antes de reservar.</p>
       <h2 id="cotizacion">Pide una cotización que puedas comparar</h2>
       <ol><li>Escribe las fechas de llegada y salida y cuántas personas se alojarán. Pregunta si «mes» significa un mes calendario o un periodo fijo de noches.</li><li>Solicita el valor total para ese periodo, con impuestos o cargos si aplican, y qué incluye: servicios, internet, administración, aseo y parqueadero.</li><li>Pregunta cómo se mide el consumo si hay topes o cobros aparte. «Servicios incluidos» y «incluidos hasta un tope» no son equivalentes.</li><li>Separa los pagos que se devuelven de los que no. Si hay depósito, pide plazo de devolución, método y condiciones para descontar algún valor.</li><li>Confirma si puedes extender la estancia, cuánto cuesta hacerlo y cuánto antes tienes que avisar. No des por hecho que la misma unidad seguirá libre.</li></ol>
       <h2 id="ejemplo">Ejemplo: 26 noches, no cuatro semanas</h2>
