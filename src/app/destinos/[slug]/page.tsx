@@ -1,12 +1,11 @@
-import { wasiService } from '@/services/wasi'
+import { destinationCatalog, destinationOrder } from '@/lib/destination-catalog'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import VisitCounter from '@/app/components/VisitCounter'
 import PaginationControls from '@/app/components/ui/PaginationControls'
-import Header from '@/app/components/Header'
 import Footer from '@/app/components/Footer'
 
-export const dynamic = 'force-static'
+export const dynamic = 'force-dynamic'
 export const dynamicParams = false
 
 const FIELDS_MAX = 255
@@ -76,14 +75,20 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
 export default async function DestinoSlugPage(props: { params: Promise<{ slug: string }>, searchParams: Promise<{ page?: string, order?: string }> }) {
   const params = await props.params;
   const searchParams = await props.searchParams;
-  const page = parseInt(String(searchParams?.page || '1'), 10) || 1
+  const requestedPage = Number(searchParams?.page || 1)
   const take = 12
-  const skip = (page - 1) * take
-  const order = (searchParams?.order || 'created_at') as 'created_at' | 'sale_price' | 'rent_price' | 'visits'
+  const order = destinationOrder(searchParams?.order)
   const q = slugToQuery(params.slug)
-  const res = await wasiService.searchPropertiesByText(q, { scope: 3, id_availability: 1, take, skip, order: 'desc', order_by: order })
-  const keys = Object.keys(res).filter(k => !isNaN(parseInt(k)))
-  const items = keys.map(k => toDestProperty(res[k]))
+  let unavailable = false
+  const filtered = await destinationCatalog(params.slug, order).catch(() => {
+    unavailable = true
+    return []
+  })
+  const page = Math.min(Math.max(1, Number.isSafeInteger(requestedPage) ? requestedPage : 1), Math.max(1, Math.ceil(filtered.length / take)))
+  const skip = (page - 1) * take
+  const items = filtered.slice(skip, skip + take).map(toDestProperty)
+  const hasNext = skip + take < filtered.length
+  const isDaily = params.slug === 'apartamentos-por-dias-en-cali'
 
   return (
     <div className="bg-white min-h-screen">
@@ -97,9 +102,12 @@ export default async function DestinoSlugPage(props: { params: Promise<{ slug: s
         <div className="flex items-center justify-between mb-6">
           <h2 className="text-xl font-bold text-gray-900">Resultados</h2>
         </div>
-        <PaginationControls page={page} hasNext={items.length >= take} order={order} basePath={`/destinos/${params.slug}`} />
+        <PaginationControls page={page} hasNext={hasNext} order={order} basePath={`/destinos/${params.slug}`} />
         {items.length === 0 ? (
-          <div className="text-gray-600">No hay propiedades para este destino.</div>
+          <div className="text-gray-600">
+            <p>{unavailable ? 'No pudimos consultar la disponibilidad en este momento. Intenta de nuevo.' : isDaily ? 'No hay alojamientos disponibles por días en este momento.' : 'No hay alojamientos disponibles para este destino en este momento.'}</p>
+            {!unavailable && <Link className="text-blue-600 font-semibold inline-block mt-3" href="/#propiedades/mensual">Ver alquileres mensuales disponibles</Link>}
+          </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {items.map((p) => (
@@ -134,7 +142,7 @@ export default async function DestinoSlugPage(props: { params: Promise<{ slug: s
             ))}
           </div>
         )}
-        <PaginationControls page={page} hasNext={items.length >= take} order={order} basePath={`/destinos/${params.slug}`} />
+        <PaginationControls page={page} hasNext={hasNext} order={order} basePath={`/destinos/${params.slug}`} />
       </div>
       <Footer />
     </div>

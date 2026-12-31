@@ -17,28 +17,28 @@ const destinations = [
     title: 'Sur de Cali', 
     description: 'La zona de mayor desarrollo y valorización. Ideal para estudiantes y profesionales jóvenes.',
     features: ['Universidades', 'Zonas comerciales', 'Transporte público', 'Precios accesibles'],
-    avgPrice: '$900.000 - $1.800.000'
+    avgPrice: 'Consulta disponibilidad y precios'
   },
   { 
     slug: 'apartamentos-por-dias-en-cali', 
     title: 'Por Días', 
-    description: 'Opciones flexibles para estancias cortas. Perfectas para turismo y negocios temporales.',
-    features: ['Flexibilidad', 'Todo incluido', 'Sin compromiso', 'Cancelación gratuita'],
-    avgPrice: '$80.000 - $150.000 por noche'
+    description: 'Consulta las opciones disponibles para estancias cortas en Cali.',
+    features: ['Estancias cortas', 'Consulta disponibilidad'],
+    avgPrice: 'Consulta disponibilidad y precios'
   },
   { 
     slug: 'apartamentos-en-bochalema', 
     title: 'Bochalema', 
     description: 'Tranquilidad y naturaleza en una zona moderna. Cercanía a universidades y parques.',
     features: ['Seguridad', 'Áreas verdes', 'Universidades', 'Vida tranquila'],
-    avgPrice: '$800.000 - $1.500.000'
+    avgPrice: 'Consulta disponibilidad y precios'
   },
   { 
     slug: 'apartamentos-cerca-de-univalle', 
     title: 'Cerca de Univalle', 
     description: 'Ubicación estratégica cerca a la universidad. Perfecta para estudiantes y académicos.',
     features: ['Universidad del Valle', 'Transporte', 'Comercios', 'Vida estudiantil'],
-    avgPrice: '$700.000 - $1.400.000'
+    avgPrice: 'Consulta disponibilidad y precios'
   },
 ];
 
